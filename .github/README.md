@@ -5,6 +5,12 @@
 <b>🌐 <a href="https://selfhosted-templates.peng.ly">selfhosted-templates.peng.ly</a></b><br />
 </p>
 
+<p align="center">
+  <a href="https://selfhosted-templates.peng.ly">
+    <img src="screenshot.png" width="800" alt="The website's home page, where you pick your platform and get the URL to paste into it, above a row of icons from the apps in the list" />
+  </a>
+</p>
+
 ## Usage
 
 Find your platform, paste in the URL, and the apps show up in its list. If you need the full steps, click on its name.
