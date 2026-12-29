@@ -2,7 +2,7 @@ manifestVersion: 1.1
 id: selfhosted-ryot
 name: Ryot
 tagline: Track what you watch, read, play and train
-icon: https://raw.githubusercontent.com/IgnisDa/ryot/main/apps/frontend/public/icons/maskable_icon_x512.png
+icon: https://raw.githubusercontent.com/IgnisDa/ryot/main/kernel/client/public/icon-512.png
 category: media
 version: v10-df3dc3f
 port: 28880
