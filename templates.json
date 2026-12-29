@@ -4801,6 +4801,57 @@
     {
       "id": 135,
       "type": 3,
+      "title": "Vestigo",
+      "name": "vestigo",
+      "description": "Game tracker that keeps play time, sessions and achievements from Steam, Xbox, PlayStation, Nintendo and more in one place, with a page for every game and a year in review. Source: https://github.com/cmgfender/playtracker",
+      "categories": [
+        "Games"
+      ],
+      "platform": "linux",
+      "logo": "https://raw.githubusercontent.com/cmgfender/playtracker/main/public/icon-512.png",
+      "restart_policy": "unless-stopped",
+      "env": [
+        {
+          "name": "VESTIGO_PASSWORD",
+          "label": "Password (required)",
+          "description": "For signing in. There's no username. Change it here and redeploy if you forget it. Pick a long one, or generate it with: openssl rand -hex 16"
+        },
+        {
+          "name": "VESTIGO_PORT",
+          "label": "Host port for the web UI",
+          "default": "7720"
+        },
+        {
+          "name": "VESTIGO_TZ",
+          "label": "Timezone",
+          "description": "Like Europe/London. Decides which day your play counts on.",
+          "default": "UTC"
+        },
+        {
+          "name": "VESTIGO_TRUST_PROXY",
+          "label": "Behind a reverse proxy?",
+          "select": [
+            {
+              "text": "No",
+              "value": "false",
+              "default": true
+            },
+            {
+              "text": "Yes",
+              "value": "true"
+            }
+          ]
+        }
+      ],
+      "note": "Fill in the <b>password</b> before you deploy, since the stack won't start without it. Open <code>http://&lt;your-host&gt;:7720</code> (or whichever port you picked) and sign in with the password. Then connect Steam, Xbox, PlayStation or Nintendo in Settings, or add games by hand.<br><br>Everything is kept in the <code>vestigo-data</code> volume. Docs: <a href=\"https://github.com/cmgfender/playtracker#readme\" target=\"_blank\">github.com/cmgfender/playtracker</a>",
+      "repository": {
+        "url": "https://github.com/NotAFlightRisk/selfhosted-templates",
+        "stackfile": "apps/vestigo/compose.yml"
+      }
+    },
+    {
+      "id": 136,
+      "type": 3,
       "title": "Vikunja",
       "name": "vikunja",
       "description": "Task manager with lists, kanban boards, Gantt charts and tables. Has due dates, reminders, repeating tasks, labels, attachments and teams, works with CalDAV apps, and can import from TickTick, WeKan and Planka. Source: https://github.com/go-vikunja/vikunja",
@@ -4835,7 +4886,7 @@
       }
     },
     {
-      "id": 136,
+      "id": 137,
       "type": 3,
       "title": "Wakapi",
       "name": "wakapi",
@@ -4871,7 +4922,7 @@
       }
     },
     {
-      "id": 137,
+      "id": 138,
       "type": 3,
       "title": "Wallos",
       "name": "wallos",
@@ -4902,7 +4953,7 @@
       }
     },
     {
-      "id": 138,
+      "id": 139,
       "type": 3,
       "title": "Warracker",
       "name": "warracker",
@@ -4932,7 +4983,7 @@
       }
     },
     {
-      "id": 139,
+      "id": 140,
       "type": 3,
       "title": "Watcharr",
       "name": "watcharr",
@@ -4958,7 +5009,7 @@
       }
     },
     {
-      "id": 140,
+      "id": 141,
       "type": 3,
       "title": "WBO",
       "name": "wbo",
@@ -4984,7 +5035,7 @@
       }
     },
     {
-      "id": 141,
+      "id": 142,
       "type": 3,
       "title": "Yamtrack",
       "name": "yamtrack",
@@ -5021,7 +5072,7 @@
       }
     },
     {
-      "id": 142,
+      "id": 143,
       "type": 3,
       "title": "YOURLS",
       "name": "yourls",
@@ -5072,7 +5123,7 @@
       }
     },
     {
-      "id": 143,
+      "id": 144,
       "type": 3,
       "title": "Zipline",
       "name": "zipline",
