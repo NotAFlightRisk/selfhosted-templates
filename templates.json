@@ -3789,9 +3789,14 @@
       "restart_policy": "unless-stopped",
       "env": [
         {
+          "name": "RYOT_URL",
+          "label": "Address you'll open it on (required)",
+          "description": "The full address that goes in your browser, like http://192.168.1.20:8880 or https://ryot.example.com."
+        },
+        {
           "name": "RYOT_ADMIN_TOKEN",
           "label": "Admin token (required)",
-          "description": "For admin jobs through the API, like resetting someone's password. Pick a long one, or generate it with: openssl rand -hex 32"
+          "description": "Opens the page where you manage accounts. Keep it the same, as changing it signs everyone out. Pick a long one, or generate it with: openssl rand -hex 32"
         },
         {
           "name": "RYOT_DB_PASSWORD",
@@ -3804,18 +3809,12 @@
           "description": "Needed to search films and shows. Free from themoviedb.org under Settings --> API, the long API Read Access Token."
         },
         {
-          "name": "RYOT_URL",
-          "label": "Address you'll open it on",
-          "description": "Like http://192.168.1.20:8880. Links in notifications and password resets point here.",
-          "default": "http://localhost:8880"
-        },
-        {
           "name": "RYOT_PORT",
           "label": "Host port for the web UI",
           "default": "8880"
         }
       ],
-      "note": "Fill in the <b>admin token</b> and <b>database password</b> before you deploy, since the stack won't start without them. Open <code>http://&lt;your-host&gt;:8880</code> (or whichever port you picked) and sign up: the first account becomes the admin. Anyone who can reach it can sign up after that, so once you're in, add <code>RYOT_SIGNUPS</code> = <code>false</code> to the stack's environment variables and redeploy.<br><br>Anime, manga, podcasts and workouts work straight away, and books and music do once you switch the search source to Open Library or MusicBrainz (the default ones want API keys). Films and shows need the TMDB token.<br><br>Ryot sends page views and a few events to its developer's Umami analytics from your browser. To stop it, add <code>RYOT_TELEMETRY_OFF</code> = <code>true</code> to the stack's environment variables and redeploy. Everything lives in Postgres, in the <code>postgres-data</code> volume. Docs: <a href=\"https://docs.ryot.io\" target=\"_blank\">docs.ryot.io</a>",
+      "note": "Fill in the <b>address you'll open it on</b>, <b>admin token</b> and <b>database password</b> before you deploy, since the stack won't start without them. The address has to be exactly what's in your browser's address bar, with the <code>http://</code> or <code>https://</code> and the port if there is one, like <code>http://192.168.1.20:8880</code>. You can only sign in on that one. If it's wrong, or you move Ryot later, change <code>RYOT_URL</code> in the stack's environment variables and redeploy.<br><br>Open <code>http://&lt;your-host&gt;:8880</code> (or whichever port you picked) and sign up. When it asks to turn on Media and Fitness, press <b>Allow</b>, as they can't save anything until you do. It needs at least 1.5 GB of memory, and won't start with less.<br><br>Anyone who can reach it can sign up too, so once you're in, add <code>RYOT_SIGNUPS</code> = <code>false</code> to the stack's environment variables and redeploy. You can still invite people from <code>/instance-admin</code>, which is where you manage accounts, and it opens with your admin token.<br><br>Anime, manga, music, podcasts and workouts work straight away, and books do once you switch the search source to Open Library. Films and shows need the TMDB token.<br><br>Everything's in the <code>postgres-data</code> volume, apart from any files you upload, which are in <code>ryot-storage</code>. It asks each person before it sends usage stats to its developer. To turn that off for everyone, add <code>RYOT_TELEMETRY_OFF</code> = <code>true</code> to the stack's environment variables and redeploy.<br><br>If you're updating from v10, back up <code>postgres-data</code> first, because v11 converts it the first time it starts and you can't go back. Old passwords stop working, so open <code>/instance-admin</code>, then make everyone a reset link under Users. It shows the email address they sign in with now, which is <code>&lt;username&gt;@ryot.local</code> if they only had a username. Docs: <a href=\"https://docs.ryot.io\" target=\"_blank\">docs.ryot.io</a>",
       "repository": {
         "url": "https://github.com/NotAFlightRisk/selfhosted-templates",
         "stackfile": "apps/ryot/compose.yml"
