@@ -4,7 +4,7 @@ name: RSS-Bridge
 tagline: Make RSS feeds for sites that don't have one
 icon: https://avatars.githubusercontent.com/u/20958263?s=256
 category: files
-version: latest-01493ef
+version: latest-b195a29
 port: 23150
 path: ''
 description: |-

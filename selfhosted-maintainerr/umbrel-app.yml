@@ -4,7 +4,7 @@ name: Maintainerr
 tagline: Clear out films and shows nobody watches
 icon: https://raw.githubusercontent.com/Maintainerr/Maintainerr/development/apps/ui/public/logo.png
 category: media
-version: 3-a91fe7d
+version: 3-2c752ca
 port: 26246
 path: ''
 description: |-

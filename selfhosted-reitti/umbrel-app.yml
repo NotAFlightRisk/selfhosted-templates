@@ -4,7 +4,7 @@ name: Reitti
 tagline: Your own private location history, on a map
 icon: https://raw.githubusercontent.com/dedicatedcode/reitti/main/src/main/resources/static/img/logo-256x256.png
 category: automation
-version: 5-16b9d9d
+version: 5-fd06d39
 port: 28130
 path: ''
 description: |-

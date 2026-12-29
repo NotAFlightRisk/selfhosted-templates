@@ -4,7 +4,7 @@ services:
       APP_HOST: selfhosted-tolgee_tolgee_1
       APP_PORT: 8080
   tolgee:
-    image: tolgee/tolgee:latest@sha256:a85fb9aa173bff5ceaff27477e4d31620fa606f07cd745a87706a76c7f0ae831
+    image: tolgee/tolgee:latest@sha256:ffa1186da9b117a5c49a6438507aafc1a10833658d74cedf322b5509ca0bd7a1
     restart: unless-stopped
     environment:
       TOLGEE_AUTHENTICATION_ENABLED: 'true'

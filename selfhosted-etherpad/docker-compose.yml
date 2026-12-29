@@ -4,7 +4,7 @@ services:
       APP_HOST: selfhosted-etherpad_etherpad_1
       APP_PORT: 9001
   etherpad:
-    image: etherpad/etherpad:3@sha256:6120af0f1a8882c0927681eb9d54be257664b86a92a3b9bf0dd7ef5dbfecbffd
+    image: etherpad/etherpad:3@sha256:ab32a8f31cf49391625c3c16889db3da0c4f05080d5e956a5ce2fa43482699ef
     restart: unless-stopped
     environment:
       NODE_ENV: production

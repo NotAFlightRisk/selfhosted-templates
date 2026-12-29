@@ -4,7 +4,7 @@ name: RSSHub
 tagline: RSS feeds for thousands of sites without one
 icon: https://raw.githubusercontent.com/DIYgod/RSSHub/master/public/logo.png
 category: files
-version: latest-af6165d
+version: latest-8f0697a
 port: 21200
 path: ''
 description: |-

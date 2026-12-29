@@ -4,7 +4,7 @@ name: Rustrak
 tagline: Error tracking that works with the Sentry SDKs
 icon: https://raw.githubusercontent.com/rustrak/rustrak/main/apps/dashboard/public/apple-touch-icon.png
 category: developer
-version: latest-19201a9
+version: latest-dd28320
 port: 28420
 path: ''
 description: |-

@@ -4,7 +4,7 @@ name: Teable
 tagline: Spreadsheet-style database, like Airtable
 icon: https://raw.githubusercontent.com/teableio/teable/develop/apps/nextjs-app/public/images/favicon/favicon.svg
 category: developer
-version: latest-e32d794
+version: latest-c79b8d2
 port: 23500
 path: ''
 description: |-

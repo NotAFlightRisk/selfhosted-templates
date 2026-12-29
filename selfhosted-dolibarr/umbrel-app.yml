@@ -4,7 +4,7 @@ name: Dolibarr
 tagline: ERP and CRM for small businesses and freelancers
 icon: https://raw.githubusercontent.com/Dolibarr/dolibarr/develop/htdocs/theme/dolibarr_256x256_color.png
 category: finance
-version: 24-763ee7f
+version: 24-ce35166
 port: 28480
 path: ''
 description: |-

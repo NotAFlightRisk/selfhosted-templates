@@ -4,7 +4,7 @@ name: GLPI
 tagline: Keep track of IT kit and handle support tickets
 icon: https://avatars.githubusercontent.com/u/13361707?s=256
 category: files
-version: 12-bdb09ea
+version: 12-1f35522
 port: 29280
 path: ''
 description: |-

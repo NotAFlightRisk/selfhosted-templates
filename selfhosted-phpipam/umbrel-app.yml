@@ -4,7 +4,7 @@ name: phpIPAM
 tagline: Keep track of subnets, VLANs and IP addresses
 icon: https://raw.githubusercontent.com/phpipam/phpipam/master/public/css/images/favicon.png
 category: networking
-version: latest-d5a100e
+version: latest-0ddafac
 port: 29380
 path: ''
 description: |-

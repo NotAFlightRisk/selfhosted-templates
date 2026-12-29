@@ -4,7 +4,7 @@ services:
       APP_HOST: selfhosted-rustrak_rustrak_1
       APP_PORT: 8080
   rustrak:
-    image: rustrak/rustrak-server:latest@sha256:90cbebba61a88a279e1668b5bf04a156e1dab62084b9f3bf7ae7d904b355f5b2
+    image: rustrak/rustrak-server:latest@sha256:b6248791aee064efb4f17510b8b396e8b973a9b40c4e0d8d31d60972bb47afee
     restart: unless-stopped
     environment:
       CREATE_SUPERUSER: admin@example.com:${APP_PASSWORD}

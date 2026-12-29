@@ -4,7 +4,7 @@ services:
       APP_HOST: selfhosted-jupyterlab_jupyterlab_1
       APP_PORT: 8888
   jupyterlab:
-    image: quay.io/jupyter/scipy-notebook:latest@sha256:59a657e906c9ea8133c2f8cfd86d12978109ab0b2c964235deb3c7eff9a57d5f
+    image: quay.io/jupyter/scipy-notebook:latest@sha256:c5cdf01d7c38c4b9aa4dc3e54055eaba348eacecbfb24115b3cdf981e45364ef
     restart: unless-stopped
     volumes:
       - ${APP_DATA_DIR}/data/jupyterlab-jovyan:/home/jovyan

@@ -4,7 +4,7 @@ name: Firefly III
 tagline: See where your money goes, with budgets and reports
 icon: https://raw.githubusercontent.com/firefly-iii/firefly-iii/main/public/images/logo.png
 category: finance
-version: version-6-46f8108
+version: version-6-ceb6f08
 port: 28092
 path: ''
 description: |-

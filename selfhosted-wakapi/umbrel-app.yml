@@ -4,7 +4,7 @@ name: Wakapi
 tagline: See how long you spend coding, and on what
 icon: https://raw.githubusercontent.com/muety/wakapi/master/static/assets/images/icon-192x192.png
 category: developer
-version: 2-656ae14
+version: 2-fff1dc7
 port: 23100
 path: ''
 description: |-

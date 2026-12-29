@@ -4,7 +4,7 @@ services:
       APP_HOST: selfhosted-kener_kener_1
       APP_PORT: 3000
   kener:
-    image: rajnandan1/kener:latest@sha256:041e2e46567f1136261a6e6f83a4fa0f721f724ee82ea785f902d304ea6a27bf
+    image: rajnandan1/kener:latest@sha256:1547cab554bda8773d1ceeec6efad32cb50f7300805245c4323e6b5721b0573b
     restart: unless-stopped
     environment:
       ORIGIN: http://${DEVICE_DOMAIN_NAME}:${APP_PROXY_PORT}

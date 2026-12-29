@@ -4,7 +4,7 @@ name: Pulse
 tagline: Monitor Proxmox, Docker and servers on one page
 icon: https://raw.githubusercontent.com/rcourtman/Pulse/main/docs/images/pulse-logo.svg
 category: files
-version: 6-3e46057
+version: 6-744da2b
 port: 27655
 path: ''
 description: |-

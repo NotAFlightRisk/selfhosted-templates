@@ -4,7 +4,7 @@ name: Part-DB
 tagline: Know which drawer every electronic part is in
 icon: https://raw.githubusercontent.com/Part-DB/Part-DB-server/master/public/icon/apple-touch-icon.png
 category: files
-version: latest-cfd026c
+version: latest-381c72f
 port: 28280
 path: ''
 description: |-

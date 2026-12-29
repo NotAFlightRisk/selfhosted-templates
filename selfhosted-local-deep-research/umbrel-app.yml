@@ -4,7 +4,7 @@ name: Local Deep Research
 tagline: AI that researches a question and cites its sources
 icon: https://raw.githubusercontent.com/LearningCircuit/local-deep-research/main/src/local_deep_research/web/static/favicon.png
 category: ai
-version: latest-e0c8c23
+version: latest-ade82bf
 port: 25050
 path: ''
 description: |-

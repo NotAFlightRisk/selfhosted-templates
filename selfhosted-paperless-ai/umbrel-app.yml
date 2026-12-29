@@ -4,7 +4,7 @@ name: Paperless-AI
 tagline: AI that tags and titles your Paperless documents
 icon: https://raw.githubusercontent.com/clusterzx/paperless-ai/main/src/web/public/logo.png
 category: ai
-version: latest-7f6a76a
+version: latest-8955b9a
 port: 23900
 path: ''
 description: |-

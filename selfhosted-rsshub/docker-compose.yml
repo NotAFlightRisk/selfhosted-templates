@@ -4,7 +4,7 @@ services:
       APP_HOST: selfhosted-rsshub_rsshub_1
       APP_PORT: 1200
   rsshub:
-    image: diygod/rsshub:latest@sha256:f9134d5b7ab6443932a128a8de5d9a35a2140f795b027995a17c1b063316ae94
+    image: diygod/rsshub:latest@sha256:a8038811c4babced9c2cb01bdbb450551fd5565c2217ccd9e48d47839f40f840
     restart: unless-stopped
     environment:
       ACCESS_KEY: ''

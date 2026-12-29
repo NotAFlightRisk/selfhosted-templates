@@ -4,7 +4,7 @@ services:
       APP_HOST: selfhosted-nodebb_nodebb_1
       APP_PORT: 4567
   nodebb:
-    image: ghcr.io/nodebb/nodebb:4.x@sha256:f52347638050196093bdbcfec7ad576b2b1813a481da5b0808fe22fbb06bea13
+    image: ghcr.io/nodebb/nodebb:4.x@sha256:4596011d8e2ad7126e1636f0372768c51c3a8c0a5564070d1e51e4982e4d502f
     restart: unless-stopped
     environment:
       database: postgres

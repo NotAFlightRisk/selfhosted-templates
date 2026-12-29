@@ -4,7 +4,7 @@ name: Homelable
 tagline: Live map of everything on your home network
 icon: https://raw.githubusercontent.com/Pouzor/homelable/main/docs/logo/icon-512.svg
 category: networking
-version: latest-ce98810
+version: latest-b7917f8
 port: 23650
 path: ''
 description: |-

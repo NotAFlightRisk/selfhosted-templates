@@ -4,7 +4,7 @@ name: Trilium Notes
 tagline: Build a big, organised collection of notes
 icon: https://raw.githubusercontent.com/TriliumNext/Trilium/main/apps/client/src/assets/icon-color.svg
 category: files
-version: stable-03450ab
+version: stable-049b397
 port: 28350
 path: ''
 description: |-

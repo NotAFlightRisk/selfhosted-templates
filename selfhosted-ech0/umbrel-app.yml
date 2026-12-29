@@ -4,7 +4,7 @@ name: Ech0
 tagline: Personal microblog for short posts and photos
 icon: https://raw.githubusercontent.com/lin-snow/Ech0/main/web/public/android-chrome-512x512.png
 category: social
-version: latest-a1ef086
+version: latest-672d292
 port: 26277
 path: ''
 description: |-

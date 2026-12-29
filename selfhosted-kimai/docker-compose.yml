@@ -4,7 +4,7 @@ services:
       APP_HOST: selfhosted-kimai_kimai_1
       APP_PORT: 8001
   kimai:
-    image: kimai/kimai2:2@sha256:757118290f3b1a8434d58ceb8b7b1a00d36f94bb36288c902061f370f9c7d849
+    image: kimai/kimai2:2@sha256:c4d8358f14a17d3388bbbcc6e5e19ab3a884076557dce1004eae04b48473cc81
     restart: unless-stopped
     environment:
       DATABASE_URL: mysql://kimai:${KIMAI_DB_PASSWORD}@selfhosted-kimai-db:3306/kimai?charset=utf8mb4&serverVersion=11.4.0-MariaDB

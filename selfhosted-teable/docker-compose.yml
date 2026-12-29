@@ -4,7 +4,7 @@ services:
       APP_HOST: selfhosted-teable_teable_1
       APP_PORT: 3000
   teable:
-    image: ghcr.io/teableio/teable:latest@sha256:bcbfb2cdfe536032a69a3edae2c5ab725615f175006119f675b5cf6109012aae
+    image: ghcr.io/teableio/teable:latest@sha256:ac9d70487db6bc38c8079dbb4590a40b2a5f48d186de8b1fcd18db1a1d7ffb34
     restart: unless-stopped
     environment:
       PUBLIC_ORIGIN: http://${DEVICE_DOMAIN_NAME}:${APP_PROXY_PORT}

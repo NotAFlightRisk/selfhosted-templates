@@ -4,7 +4,7 @@ services:
       APP_HOST: selfhosted-rss-bridge_rss-bridge_1
       APP_PORT: 80
   rss-bridge:
-    image: rssbridge/rss-bridge:latest@sha256:0aa69a3e6323725313b0e6998b276b0d9b8fa809ef8729332ffab0f7388583bd
+    image: rssbridge/rss-bridge:latest@sha256:a7e7e03816b19b18a852ff1a38a5c211df45663427da97b22e323bc8df6445e3
     restart: unless-stopped
     environment:
       RSSBRIDGE_authentication_token: ''

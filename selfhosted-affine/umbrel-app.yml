@@ -4,7 +4,7 @@ name: AFFiNE
 tagline: Docs, whiteboards and databases in one workspace
 icon: https://raw.githubusercontent.com/toeverything/AFFiNE/canary/packages/frontend/core/public/favicon-192.png
 category: files
-version: stable-cf4c259
+version: stable-2b3feae
 port: 23010
 path: ''
 description: |-

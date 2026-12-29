@@ -4,7 +4,7 @@ name: jotty·page
 tagline: Checklists and notes, saved as Markdown files
 icon: https://raw.githubusercontent.com/fccview/jotty/main/public/app-icons/android-chrome-512x512.png
 category: files
-version: latest-6d5d490
+version: latest-3dec23f
 port: 21122
 path: ''
 description: |-

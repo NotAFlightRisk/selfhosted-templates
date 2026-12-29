@@ -4,7 +4,7 @@ name: Etherpad
 tagline: Write documents together in real time
 icon: https://raw.githubusercontent.com/ether/etherpad/develop/src/etherpad_icon.svg
 category: files
-version: 3-677b29e
+version: 3-2fad9d2
 port: 29001
 path: ''
 description: |-

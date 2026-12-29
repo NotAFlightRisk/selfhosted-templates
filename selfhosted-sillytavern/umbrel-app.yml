@@ -4,7 +4,7 @@ name: SillyTavern
 tagline: Chat with AI characters and write long stories
 icon: https://raw.githubusercontent.com/SillyTavern/SillyTavern/release/public/img/apple-icon-512x512.png
 category: ai
-version: latest-5de5128
+version: latest-91f6314
 port: 28030
 path: ''
 description: |-

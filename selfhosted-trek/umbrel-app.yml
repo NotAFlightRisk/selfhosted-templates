@@ -4,7 +4,7 @@ name: TREK
 tagline: Plan trips together on a map
 icon: https://raw.githubusercontent.com/liketrek/TREK/main/client/public/icons/icon.svg
 category: files
-version: 5-102b987
+version: 5-0d6c3a9
 port: 28099
 path: ''
 description: |-

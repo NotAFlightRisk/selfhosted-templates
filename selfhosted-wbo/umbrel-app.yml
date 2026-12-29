@@ -4,7 +4,7 @@ name: WBO
 tagline: Whiteboard that everyone can draw on at once
 icon: https://raw.githubusercontent.com/lovasoa/whitebophir/master/client-data/apple-touch-icon.png
 category: files
-version: latest-9e9b0e0
+version: latest-d142364
 port: 25001
 path: ''
 description: |-

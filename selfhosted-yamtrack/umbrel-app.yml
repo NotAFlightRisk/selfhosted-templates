@@ -4,7 +4,7 @@ name: Yamtrack
 tagline: Track films, shows, games, books and anime
 icon: https://raw.githubusercontent.com/FuzzyGrim/Yamtrack/dev/src/static/favicon/android-chrome-512x512.png
 category: media
-version: latest-7d6e195
+version: latest-48706d0
 port: 28700
 path: ''
 description: |-

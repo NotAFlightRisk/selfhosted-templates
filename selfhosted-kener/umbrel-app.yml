@@ -4,7 +4,7 @@ name: Kener
 tagline: Status page that does its own monitoring
 icon: https://raw.githubusercontent.com/rajnandan1/kener/main/static/logo.png
 category: files
-version: latest-1ba8d1e
+version: latest-02e6bc0
 port: 23700
 path: ''
 description: |-

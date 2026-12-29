@@ -4,7 +4,7 @@ services:
       APP_HOST: selfhosted-tududi_tududi_1
       APP_PORT: 3002
   tududi:
-    image: chrisvel/tududi:latest@sha256:d165e61db5b5cc6abf0e04954b8b71396fe2b49fd34caf03b9e0482dd3e17b57
+    image: chrisvel/tududi:latest@sha256:7cc68f9ec7c0ce2ed5e99622b6b4d7419288463853aeae9970dbeb8fb7a78f81
     restart: unless-stopped
     environment:
       TUDUDI_USER_EMAIL: admin@example.com

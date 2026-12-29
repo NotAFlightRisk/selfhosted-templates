@@ -4,7 +4,7 @@ name: SearXNG
 tagline: Private search that asks Google, Bing and the rest for you
 icon: https://raw.githubusercontent.com/searxng/searxng/master/searx/static/themes/simple/img/512.png
 category: files
-version: latest-67b52dc
+version: latest-22861ab
 port: 28460
 path: ''
 description: |-

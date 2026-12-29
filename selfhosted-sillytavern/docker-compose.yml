@@ -4,7 +4,7 @@ services:
       APP_HOST: selfhosted-sillytavern_sillytavern_1
       APP_PORT: 8000
   sillytavern:
-    image: ghcr.io/sillytavern/sillytavern:latest@sha256:fc2541b2407b435ba8d6cdb0a547fe99872ccd7a0adb3d66a5f2a6fc75dd6bfb
+    image: ghcr.io/sillytavern/sillytavern:latest@sha256:8fc9a039c77afeb9fa78beb0483428ba45ba7381f31561d17fcc2f80e77d18e7
     restart: unless-stopped
     environment:
       SILLYTAVERN_WHITELISTMODE: 'false'

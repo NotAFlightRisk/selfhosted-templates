@@ -4,7 +4,7 @@ name: Tolgee
 tagline: Translate your app's text, right in the app
 icon: https://raw.githubusercontent.com/tolgee/tolgee-platform/main/webapp/public/favicon.svg
 category: developer
-version: latest-7a95ac4
+version: latest-aea0644
 port: 28085
 path: ''
 description: |-

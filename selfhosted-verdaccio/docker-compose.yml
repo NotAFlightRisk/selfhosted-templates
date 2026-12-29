@@ -4,7 +4,7 @@ services:
       APP_HOST: selfhosted-verdaccio_verdaccio_1
       APP_PORT: 4873
   verdaccio:
-    image: verdaccio/verdaccio:7@sha256:246ec50392b5c89f78fd1b8670d047d264ee1ea392963b1b970309e57ece8b5a
+    image: verdaccio/verdaccio:7@sha256:066adb1fff3cb19118d2a67165f59b12cf32b2d54fbe23b67f657dc65c9ed7d3
     restart: unless-stopped
     volumes:
       - ${APP_DATA_DIR}/data/verdaccio-storage:/verdaccio/storage

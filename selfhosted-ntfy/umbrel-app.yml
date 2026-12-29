@@ -4,7 +4,7 @@ name: ntfy
 tagline: Send notifications to your phone from any script or app
 icon: https://raw.githubusercontent.com/binwiederhier/ntfy/main/web/public/static/images/ntfy.png
 category: automation
-version: v2-c056a72
+version: v2-a9139ec
 port: 28440
 path: ''
 description: |-

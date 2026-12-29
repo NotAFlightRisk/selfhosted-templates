@@ -4,7 +4,7 @@ name: JupyterLab
 tagline: Python notebooks for poking at data
 icon: https://raw.githubusercontent.com/jupyterlab/jupyterlab/main/packages/ui-components/style/icons/jupyter/jupyter.svg
 category: developer
-version: latest-dd7d45f
+version: latest-b942df0
 port: 28888
 path: ''
 description: |-

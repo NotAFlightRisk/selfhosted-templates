@@ -4,7 +4,7 @@ name: Mermaid Live Editor
 tagline: Write diagrams as text and see them as you type
 icon: https://raw.githubusercontent.com/mermaid-js/mermaid-live-editor/develop/static/favicon.svg
 category: developer
-version: latest-b45f464
+version: latest-ac74e0d
 port: 28980
 path: ''
 description: |-

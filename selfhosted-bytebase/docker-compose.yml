@@ -4,7 +4,7 @@ services:
       APP_HOST: selfhosted-bytebase_bytebase_1
       APP_PORT: 8080
   bytebase:
-    image: bytebase/bytebase:latest@sha256:6a368793c91f12d6ac634606746d16d902aed4ac1924010f0169d63ec6cc2e09
+    image: bytebase/bytebase:latest@sha256:6f4b2f3f4387b358d3fae1930aadae2d5999a4fe4fffb888e8f0464c0b12db03
     restart: unless-stopped
     environment:
       PG_URL: postgresql://bytebase:${BYTEBASE_DB_PASSWORD}@selfhosted-bytebase-postgres:5432/bytebase

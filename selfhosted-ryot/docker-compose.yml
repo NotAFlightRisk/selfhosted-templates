@@ -4,7 +4,7 @@ services:
       APP_HOST: selfhosted-ryot_ryot_1
       APP_PORT: 8000
   ryot:
-    image: ignisda/ryot:v10@sha256:9c3fd6f34fe395671d9f2a8156213ff52ba91e8ab0642ccf56775c2bf654b143
+    image: ignisda/ryot:v10@sha256:3fb34d00ba3c7f8bb30d8f169195cd30d6215a6f80a1d24677ba0bf00a1796b6
     restart: unless-stopped
     environment:
       DATABASE_URL: postgres://ryot:${RYOT_DB_PASSWORD}@selfhosted-ryot-postgres:5432/ryot

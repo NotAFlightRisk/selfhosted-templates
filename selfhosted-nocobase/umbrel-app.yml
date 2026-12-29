@@ -4,7 +4,7 @@ name: NocoBase
 tagline: Build internal tools without writing code
 icon: https://avatars.githubusercontent.com/u/66196787?s=256
 category: developer
-version: latest-8e1f4ea
+version: latest-65de89c
 port: 13000
 path: ''
 description: |-

@@ -4,7 +4,7 @@ services:
       APP_HOST: selfhosted-paperless-ai_paperless-ai_1
       APP_PORT: 3000
   paperless-ai:
-    image: clusterzx/paperless-ai:latest@sha256:7b2e0ebbcb908eeaf8565786fba6ed6490c440bdfdb5845ff5e1a527285fb9cd
+    image: clusterzx/paperless-ai:latest@sha256:6f8af41aa7dfd05ada62101ea409d7ebaa222b058e8a51f5eeaa79aa0eb6b293
     restart: unless-stopped
     volumes:
       - ${APP_DATA_DIR}/data/paperless-ai-data:/app/data

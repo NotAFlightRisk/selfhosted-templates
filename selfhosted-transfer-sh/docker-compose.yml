@@ -4,7 +4,7 @@ services:
       APP_HOST: selfhosted-transfer-sh_transfer-sh_1
       APP_PORT: 8080
   transfer-sh:
-    image: dutchcoders/transfer.sh:latest@sha256:a5f2ae66c292d1810f74f4577eff09d9c53ff9571dffcfbf096e7243373b610f
+    image: dutchcoders/transfer.sh:latest@sha256:e8789981e0b4db514558289b0f40077addfb34de62badfa5b08a8314a64d0bbb
     restart: unless-stopped
     environment:
       PROVIDER: local

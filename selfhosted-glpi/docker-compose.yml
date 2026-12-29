@@ -4,7 +4,7 @@ services:
       APP_HOST: selfhosted-glpi_glpi_1
       APP_PORT: 80
   glpi:
-    image: glpi/glpi:12@sha256:6fe8f06ff17efa166040753f7f0024d7a4368a68b271f97954aff7edc1b42553
+    image: glpi/glpi:12@sha256:888e80a530fb943cf94c096fce5feba2cad1296f4e27afb93698872ddec5785c
     restart: unless-stopped
     environment:
       GLPI_DB_HOST: selfhosted-glpi-db

@@ -28,7 +28,7 @@ services:
         aliases:
           - selfhosted-local-deep-research-local-deep-research
   searxng:
-    image: searxng/searxng:latest@sha256:12a3ae4fb007c08a874606c05d9ba6d1a54e071c7dd1774c7929b3a4e53c8464
+    image: searxng/searxng:latest@sha256:3acf92d20ca26cbeb1763c996aab1d231721b33bd7b2ff46320609b880edc9f6
     restart: unless-stopped
     security_opt:
       - no-new-privileges:true

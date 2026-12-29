@@ -4,7 +4,7 @@ services:
       APP_HOST: selfhosted-password-pusher_password-pusher_1
       APP_PORT: 5100
   password-pusher:
-    image: pglombardo/pwpush:2@sha256:1ff553ac3e305463e330a7e6ccccf66ed3e08d18fad90d549938f764558d24d0
+    image: pglombardo/pwpush:2@sha256:e20b99e5682bb9937fb1a3211942c7ad73f467ae0ac16ac3e44f18e654ab3e62
     restart: unless-stopped
     environment:
       PWPUSH_MASTER_KEY: ${PWPUSH_MASTER_KEY}

@@ -4,7 +4,7 @@ services:
       APP_HOST: selfhosted-phpipam_phpipam_1
       APP_PORT: 80
   phpipam:
-    image: phpipam/phpipam-www:latest@sha256:e8a03283cf32e9b9db7616373e1b6848e38b92ea050853b91fab8a9c54d87fd2
+    image: phpipam/phpipam-www:latest@sha256:b2dc112a05728e3b0e7c8b9b3521bc1b50427d1390550e227d5204faffc0e6e9
     restart: unless-stopped
     environment:
       TZ: Etc/UTC
@@ -22,7 +22,7 @@ services:
         aliases:
           - selfhosted-phpipam-phpipam
   cron:
-    image: phpipam/phpipam-cron:latest@sha256:81d1e7a6ed986a8e6ca3afdaebc94aa1ede1c083e5a42e25a077dd72d0a73686
+    image: phpipam/phpipam-cron:latest@sha256:67cc64b1be87d56c8167756bcaa48e1e0ff574ac3994b274be33263076ffe711
     restart: unless-stopped
     environment:
       TZ: Etc/UTC

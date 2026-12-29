@@ -4,7 +4,7 @@ name: Databasus
 tagline: Scheduled database backups, with one-click restores
 icon: https://raw.githubusercontent.com/databasus/databasus/main/assets/logo-square.svg
 category: developer
-version: latest-e92a760
+version: latest-07c6661
 port: 24005
 path: ''
 description: |-

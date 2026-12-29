@@ -4,7 +4,7 @@ name: transfer.sh
 tagline: Share files from the command line
 icon: https://avatars.githubusercontent.com/u/5444419?s=256
 category: files
-version: latest-0df33a4
+version: latest-4d88f7d
 port: 28075
 path: ''
 description: |-

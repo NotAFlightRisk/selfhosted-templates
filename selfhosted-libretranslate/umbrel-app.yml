@@ -4,7 +4,7 @@ name: LibreTranslate
 tagline: Translate text and documents on your own server
 icon: https://avatars.githubusercontent.com/u/77352747?s=256
 category: ai
-version: latest-e53c351
+version: latest-cb2bc97
 port: 25100
 path: ''
 description: |-

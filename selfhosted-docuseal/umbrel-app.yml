@@ -4,7 +4,7 @@ name: DocuSeal
 tagline: Get documents filled in and signed online
 icon: https://raw.githubusercontent.com/docusealco/docuseal/master/public/apple-icon-180x180.png
 category: files
-version: latest-e3e16ef
+version: latest-5630aa9
 port: 28620
 path: ''
 description: |-

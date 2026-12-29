@@ -4,7 +4,7 @@ services:
       APP_HOST: selfhosted-docuseal_docuseal_1
       APP_PORT: 3000
   docuseal:
-    image: docuseal/docuseal:latest@sha256:50775ac082f1abcea36460c52a88a7bf7fab3624c47cf74acb9754699f65c0dd
+    image: docuseal/docuseal:latest@sha256:6656895f8a5cb2c260844a823b7ed6159fc8e641eaf72f81a518d89f8d636de2
     restart: unless-stopped
     volumes:
       - ${APP_DATA_DIR}/data/docuseal-data:/data/docuseal

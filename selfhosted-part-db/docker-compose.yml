@@ -4,7 +4,7 @@ services:
       APP_HOST: selfhosted-part-db_part-db_1
       APP_PORT: 80
   part-db:
-    image: jbtronics/part-db1:latest@sha256:ab5459c4dc2743b97f3db7803be1301df3645e5bbe48a60a524128d88e2a0285
+    image: jbtronics/part-db1:latest@sha256:9dcdf6da71e5c16767ad19f8687acef9365eb1624408034b1cffd2836368e8db
     restart: unless-stopped
     environment:
       DATABASE_URL: sqlite:///%kernel.project_dir%/var/db/app.db

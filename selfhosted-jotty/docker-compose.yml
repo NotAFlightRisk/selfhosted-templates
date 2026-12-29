@@ -4,7 +4,7 @@ services:
       APP_HOST: selfhosted-jotty_jotty_1
       APP_PORT: 3000
   jotty:
-    image: ghcr.io/fccview/jotty:latest@sha256:120aa34a66ae5a496c9a56810737199a9df394b268ea657a9945537b8a93936a
+    image: ghcr.io/fccview/jotty:latest@sha256:69eb3713eca81a855453c41718bea2e7c192e71886d23dbb0b71acf2c8c73b91
     restart: unless-stopped
     environment:
       HTTPS: 'false'

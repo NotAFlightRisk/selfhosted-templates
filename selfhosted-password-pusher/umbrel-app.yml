@@ -4,7 +4,7 @@ name: Password Pusher
 tagline: Share passwords as links that expire
 icon: https://raw.githubusercontent.com/pglombardo/PasswordPusher/master/app/assets/images/android-icon-192x192.png
 category: files
-version: 2-10c2b5a
+version: 2-23c6b63
 port: 25150
 path: ''
 description: |-

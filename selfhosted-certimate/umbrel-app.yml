@@ -4,7 +4,7 @@ name: Certimate
 tagline: Get, renew and deploy SSL certificates automatically
 icon: https://raw.githubusercontent.com/certimate-go/certimate/main/ui/public/logo.svg
 category: automation
-version: v0.4-8106e80
+version: v0.4-658a3e4
 port: 28290
 path: ''
 description: |-

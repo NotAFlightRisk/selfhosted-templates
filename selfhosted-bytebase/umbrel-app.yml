@@ -4,7 +4,7 @@ name: Bytebase
 tagline: Review and roll out database changes as a team
 icon: https://raw.githubusercontent.com/bytebase/bytebase/main/frontend/src/assets/logo-icon.svg
 category: developer
-version: latest-dac7c63
+version: latest-83a383d
 port: 28093
 path: ''
 description: |-
