@@ -4,7 +4,7 @@ name: Ryot
 tagline: Track what you watch, read, play and train
 icon: https://raw.githubusercontent.com/IgnisDa/ryot/main/kernel/client/public/icon-512.png
 category: media
-version: v10-df3dc3f
+version: v11-a9c8759
 port: 28880
 path: ''
 description: |-
@@ -12,11 +12,17 @@ description: |-
 
   Umbrel makes up the password, and shows you it when you open the app.
 
-  Open `http://umbrel.local:28880` and sign up: the first account becomes the admin. Anyone who can reach it can sign up after that, so once you're in, add `USERS_ALLOW_REGISTRATION` = `false` to its environment variables and redeploy.
+  The address has to be exactly what's in your browser's address bar, with the `http://` or `https://` and the port if there is one, like `http://192.168.1.20:8880`. You can only sign in on that one. If it's wrong, or you move Ryot later, change `FRONTEND_URL` in its environment variables and redeploy.
 
-  Anime, manga, podcasts and workouts work straight away, and books and music do once you switch the search source to Open Library or MusicBrainz (the default ones want API keys). Films and shows need the TMDB token.
+  Open `http://umbrel.local:28880` and sign up. When it asks to turn on Media and Fitness, press **Allow**, as they can't save anything until you do. It needs at least 1.5 GB of memory, and won't start with less.
 
-  Ryot sends page views and a few events to its developer's Umami analytics from your browser. To stop it, add `DISABLE_TELEMETRY` = `true` to its environment variables and redeploy. Everything lives in Postgres, in the `postgres-data` folder.
+  Anyone who can reach it can sign up too, so once you're in, add `USERS_ALLOW_REGISTRATION` = `false` to its environment variables and redeploy. You can still invite people from `/instance-admin`, which is where you manage accounts, and it opens with your admin token.
+
+  Anime, manga, music, podcasts and workouts work straight away, and books do once you switch the search source to Open Library. Films and shows need the TMDB token.
+
+  Everything's in the `postgres-data` folder, apart from any files you upload, which are in `ryot-storage`. It asks each person before it sends usage stats to its developer. To turn that off for everyone, add `DISABLE_TELEMETRY` = `true` to its environment variables and redeploy.
+
+  If you're updating from v10, back up `postgres-data` first, because v11 converts it the first time it starts and you can't go back. Old passwords stop working, so open `/instance-admin`, then make everyone a reset link under Users. It shows the email address they sign in with now, which is `<username>@ryot.local` if they only had a username.
 
   `FRONTEND_URL` starts out as `http://umbrel.local:28880`, so change that if you open it on any other address.
 
@@ -34,16 +40,16 @@ deterministicPassword: true
 storage:
   dataRoot: data
 environment:
-  - name: MOVIES_AND_SHOWS_TMDB_ACCESS_TOKEN
-    services:
-      - ryot
-    default: ''
-    note: TMDB read access token. Needed to search films and shows. Free from themoviedb.org under Settings --> API, the long API Read Access Token.
   - name: FRONTEND_URL
     services:
       - ryot
     default: http://umbrel.local:28880
-    note: Address you'll open it on. Like http://192.168.1.20:8880. Links in notifications and password resets point here.
+    note: Address you'll open it on. The full address that goes in your browser, like http://192.168.1.20:8880 or https://ryot.example.com.
+  - name: RYOT_PLUGIN__RYOT__MEDIA__TMDB_ACCESS_TOKEN
+    services:
+      - ryot
+    default: ''
+    note: TMDB read access token. Needed to search films and shows. Free from themoviedb.org under Settings --> API, the long API Read Access Token.
   - name: USERS_ALLOW_REGISTRATION
     services:
       - ryot

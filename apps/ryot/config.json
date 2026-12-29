@@ -3,8 +3,8 @@
   "id": "ryot",
   "available": true,
   "name": "Ryot",
-  "tipi_version": 6,
-  "version": "v10",
+  "tipi_version": 7,
+  "version": "v11",
   "short_desc": "Track what you watch, read, play and train",
   "author": "IgnisDa",
   "source": "https://github.com/IgnisDa/ryot",
@@ -29,7 +29,7 @@
       "label": "Admin token",
       "type": "password",
       "required": true,
-      "hint": "For admin jobs through the API, like resetting someone's password. Pick a long one, or generate it with: openssl rand -hex 32"
+      "hint": "Opens the page where you manage accounts. Keep it the same, as changing it signs everyone out. Pick a long one, or generate it with: openssl rand -hex 32"
     },
     {
       "env_variable": "RYOT_DB_PASSWORD",

@@ -4,15 +4,17 @@ services:
       APP_HOST: selfhosted-ryot_ryot_1
       APP_PORT: 8000
   ryot:
-    image: ignisda/ryot:v10@sha256:3fb34d00ba3c7f8bb30d8f169195cd30d6215a6f80a1d24677ba0bf00a1796b6
+    image: ignisda/ryot:v11@sha256:9f6119c0854d7c45da32a0bce441aea0cd6768efb096107dfe8c11e9c605b6ee
     restart: unless-stopped
     environment:
       DATABASE_URL: postgres://ryot:${RYOT_DB_PASSWORD}@selfhosted-ryot-postgres:5432/ryot
       SERVER_ADMIN_ACCESS_TOKEN: ${APP_PASSWORD}
       FRONTEND_URL: http://${DEVICE_DOMAIN_NAME}:${APP_PROXY_PORT}
-      MOVIES_AND_SHOWS_TMDB_ACCESS_TOKEN: ''
+      RYOT_PLUGIN__RYOT__MEDIA__TMDB_ACCESS_TOKEN: ''
       USERS_ALLOW_REGISTRATION: 'true'
       DISABLE_TELEMETRY: 'false'
+    volumes:
+      - ${APP_DATA_DIR}/data/ryot-storage:/home/ryot/storage
     depends_on:
       postgres:
         condition: service_healthy
