@@ -3785,7 +3785,7 @@
         "Productivity"
       ],
       "platform": "linux",
-      "logo": "https://raw.githubusercontent.com/IgnisDa/ryot/main/apps/frontend/public/icons/maskable_icon_x512.png",
+      "logo": "https://raw.githubusercontent.com/IgnisDa/ryot/main/kernel/client/public/icon-512.png",
       "restart_policy": "unless-stopped",
       "env": [
         {
