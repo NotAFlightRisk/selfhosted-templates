@@ -1,0 +1,16 @@
+services:
+  vestigo:
+    image: ghcr.io/cmgfender/vestigo:latest
+    restart: unless-stopped
+    ports:
+      - "${VESTIGO_PORT:-7720}:7720"
+    environment:
+      TZ: ${VESTIGO_TZ:-UTC}
+      VESTIGO_PASSWORD: ${VESTIGO_PASSWORD:?Set a password to sign in with}
+      VESTIGO_TRUST_PROXY: ${VESTIGO_TRUST_PROXY:-false}
+    volumes:
+      - vestigo-data:/data
+    healthcheck: { interval: 10s }
+
+volumes:
+  vestigo-data:

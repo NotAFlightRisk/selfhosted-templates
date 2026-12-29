@@ -1,0 +1,37 @@
+name: Vestigo
+tagline: Track what you play on every console and PC
+description: >-
+  Game tracker that keeps play time, sessions and achievements from Steam, Xbox, PlayStation,
+  Nintendo and more in one place, with a page for every game and a year in review.
+categories: [Games]
+source: https://github.com/cmgfender/playtracker
+docs: https://github.com/cmgfender/playtracker#readme
+logo: https://raw.githubusercontent.com/cmgfender/playtracker/main/public/icon-512.png
+
+web:
+  service: vestigo
+  port: 7720
+
+settings:
+  VESTIGO_PASSWORD:
+    label: Password
+    help: For signing in. There's no username. Change it here and redeploy if you forget it.
+    password: hex 16
+  VESTIGO_PORT:
+    label: Host port for the web UI
+  VESTIGO_TZ:
+    label: Timezone
+    help: Like Europe/London. Decides which day your play counts on.
+  VESTIGO_TRUST_PROXY:
+    label: Behind a reverse proxy?
+    options: { "false": "No", "true": "Yes" }
+    proxied: "true"
+
+login:
+  password: VESTIGO_PASSWORD
+
+note: |
+  Open {url} and sign in with the password. Then connect Steam, Xbox, PlayStation or Nintendo in
+  Settings, or add games by hand.
+
+  Everything is kept in the `vestigo-data` volume.
