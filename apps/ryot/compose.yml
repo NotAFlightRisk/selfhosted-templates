@@ -1,16 +1,18 @@
 services:
   ryot:
-    image: ignisda/ryot:v10
+    image: ignisda/ryot:v11
     restart: unless-stopped
     ports:
       - "${RYOT_PORT:-8880}:8000"
     environment:
       DATABASE_URL: postgres://ryot:${RYOT_DB_PASSWORD:?Set a database password}@postgres:5432/ryot
       SERVER_ADMIN_ACCESS_TOKEN: ${RYOT_ADMIN_TOKEN:?Set an admin token}
-      FRONTEND_URL: ${RYOT_URL:-http://localhost:8880}
-      MOVIES_AND_SHOWS_TMDB_ACCESS_TOKEN: ${RYOT_TMDB_TOKEN:-}
+      FRONTEND_URL: ${RYOT_URL:?Set the address you'll open it on}
+      RYOT_PLUGIN__RYOT__MEDIA__TMDB_ACCESS_TOKEN: ${RYOT_TMDB_TOKEN:-}
       USERS_ALLOW_REGISTRATION: ${RYOT_SIGNUPS:-true}
       DISABLE_TELEMETRY: ${RYOT_TELEMETRY_OFF:-false}
+    volumes:
+      - ryot-storage:/home/ryot/storage
     depends_on:
       postgres:
         condition: service_healthy
@@ -31,4 +33,5 @@ services:
       retries: 5
 
 volumes:
+  ryot-storage:
   postgres-data:
