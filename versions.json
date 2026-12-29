@@ -535,6 +535,10 @@
     "hash": "b325975495e90a4b1e4786bbd9a6a3be6c11344b3606bb4454f8a8d1d0fc7f79",
     "version": 4
   },
+  "vestigo": {
+    "hash": "f6914e9a847af56f9ca8b9f68ff01b9ce0ed1f0c841de0de7fdbc6454c03aa48",
+    "version": 1
+  },
   "vikunja": {
     "hash": "f54b6dd21cd9e630b4de0d5fc715e62acc57eee03a7ba650abdda0780147926c",
     "version": 1

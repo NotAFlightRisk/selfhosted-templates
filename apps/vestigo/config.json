@@ -1,0 +1,58 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "vestigo",
+  "available": true,
+  "name": "Vestigo",
+  "tipi_version": 1,
+  "version": "latest",
+  "short_desc": "Track what you play on every console and PC",
+  "author": "cmgfender",
+  "source": "https://github.com/cmgfender/playtracker",
+  "website": "https://selfhosted-templates.peng.ly/vestigo",
+  "categories": [
+    "utilities"
+  ],
+  "port": 7720,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": [
+    {
+      "env_variable": "VESTIGO_PASSWORD",
+      "label": "Password",
+      "type": "password",
+      "required": true,
+      "hint": "For signing in. There's no username. Change it here and redeploy if you forget it. Pick a long one, or generate it with: openssl rand -hex 16"
+    },
+    {
+      "env_variable": "VESTIGO_TZ",
+      "label": "Timezone",
+      "type": "text",
+      "required": false,
+      "hint": "Like Europe/London. Decides which day your play counts on.",
+      "default": "UTC"
+    },
+    {
+      "env_variable": "VESTIGO_TRUST_PROXY",
+      "label": "Behind a reverse proxy?",
+      "type": "text",
+      "required": false,
+      "default": "false",
+      "options": [
+        {
+          "value": "false",
+          "label": "No"
+        },
+        {
+          "value": "true",
+          "label": "Yes"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+manifestVersion: 1.1
+id: selfhosted-vestigo
+name: Vestigo
+tagline: Track what you play on every console and PC
+icon: https://raw.githubusercontent.com/cmgfender/playtracker/main/public/icon-512.png
+category: files
+version: latest-8213d17
+port: 27720
+path: ''
+description: |-
+  Game tracker that keeps play time, sessions and achievements from Steam, Xbox, PlayStation, Nintendo and more in one place, with a page for every game and a year in review.
+
+  Umbrel makes up the password, and shows you it when you open the app.
+
+  Open `http://umbrel.local:27720` and sign in with the password. Then connect Steam, Xbox, PlayStation or Nintendo in Settings, or add games by hand.
+
+  Everything is kept in the `vestigo-data` folder.
+
+  Umbrel asks for your Umbrel password before it opens an app. To let other people or other apps in, right-click its icon, open Settings and turn off **Require Umbrel login**. Its environment variables are in there too, under Advanced.
+
+  Docs: https://github.com/cmgfender/playtracker#readme
+developer: cmgfender
+website: https://selfhosted-templates.peng.ly/vestigo
+repo: https://github.com/cmgfender/playtracker
+support: https://github.com/NotAFlightRisk/selfhosted-templates/issues
+gallery: []
+dependencies: []
+releaseNotes: ''
+deterministicPassword: true
+storage:
+  dataRoot: data
+environment:
+  - name: VESTIGO_PASSWORD
+    services:
+      - vestigo
+    default: made by Umbrel
+    note: Password. For signing in. There's no username. Change it here and redeploy if you forget it.
+  - name: TZ
+    services:
+      - vestigo
+    default: UTC
+    note: Timezone. Like Europe/London. Decides which day your play counts on.
+  - name: VESTIGO_TRUST_PROXY
+    services:
+      - vestigo
+    default: 'true'
+    note: Behind a reverse proxy?
+    options:
+      - 'false'
+      - 'true'

@@ -1,0 +1,18 @@
+services:
+  vestigo:
+    image: ghcr.io/cmgfender/vestigo:latest
+    restart: unless-stopped
+    environment:
+      TZ: ${VESTIGO_TZ:-UTC}
+      VESTIGO_PASSWORD: ${VESTIGO_PASSWORD:?Set a password to sign in with}
+      VESTIGO_TRUST_PROXY: ${VESTIGO_TRUST_PROXY:-false}
+    volumes:
+      - ${APP_DATA_DIR}/data/vestigo-data:/data
+    healthcheck:
+      interval: 10s
+    x-runtipi:
+      is_main: true
+      internal_port: 7720
+x-runtipi:
+  schema_version: 2
+  overrides: []

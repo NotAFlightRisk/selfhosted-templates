@@ -1,0 +1,16 @@
+services:
+  app_proxy:
+    environment:
+      APP_HOST: selfhosted-vestigo_vestigo_1
+      APP_PORT: 7720
+  vestigo:
+    image: ghcr.io/cmgfender/vestigo:latest@sha256:9d4cd00de8a8a01da12480702ee68ee04d746ac81dbce3bbe1a2a5f17f6e089c
+    restart: unless-stopped
+    environment:
+      TZ: UTC
+      VESTIGO_PASSWORD: ${APP_PASSWORD}
+      VESTIGO_TRUST_PROXY: 'true'
+    volumes:
+      - ${APP_DATA_DIR}/data/vestigo-data:/data
+    healthcheck:
+      interval: 10s
