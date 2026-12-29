@@ -1,0 +1,40 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "dashy",
+  "available": true,
+  "name": "Dashy",
+  "tipi_version": 1,
+  "version": "4.x",
+  "short_desc": "Start page with links to all your apps, and whether they're up",
+  "author": "lissy93",
+  "source": "https://github.com/lissy93/dashy",
+  "website": "https://selfhosted-templates.peng.ly/dashy",
+  "categories": [
+    "utilities"
+  ],
+  "port": 4000,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": [
+    {
+      "env_variable": "DASHY_USERNAME",
+      "label": "Username",
+      "type": "text",
+      "required": false,
+      "default": "admin"
+    },
+    {
+      "env_variable": "DASHY_PASSWORD",
+      "label": "Password",
+      "type": "password",
+      "required": false,
+      "hint": "Leave it blank for no login. Pick a long one, or generate it with: openssl rand -hex 16"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+services:
+  app_proxy:
+    environment:
+      APP_HOST: selfhosted-dashy_dashy_1
+      APP_PORT: 8080
+  dashy:
+    image: lissy93/dashy:4.x@sha256:e2fdf98a3f77352af931d96208140e5c045ff06543f03386e846297a34bfe575
+    restart: unless-stopped
+    command:
+      - sh
+      - -c
+      - '[ -e user-data/conf.yml ] || cp dist/conf.yml user-data/; exec node server.js'
+    environment:
+      BASIC_AUTH_USERNAME: admin
+      BASIC_AUTH_PASSWORD: ''
+      ENABLE_HTTP_AUTH: 'true'
+    volumes:
+      - ${APP_DATA_DIR}/data/dashy-data:/app/user-data
+    healthcheck:
+      interval: 10s

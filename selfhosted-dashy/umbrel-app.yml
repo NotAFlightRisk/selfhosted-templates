@@ -1,0 +1,45 @@
+manifestVersion: 1.1
+id: selfhosted-dashy
+name: Dashy
+tagline: Start page with links to all your apps, and whether they're up
+icon: https://raw.githubusercontent.com/lissy93/dashy/master/public/web-icons/dashy-pwa_192x192.png
+category: files
+version: 4.x-9384985
+port: 24000
+path: ''
+description: |-
+  Dashboard for everything you run, with your links sorted into sections. It can check whether each one's up, and has widgets, themes, icon packs and instant search. You can edit it all in the browser, or in one YAML file.
+
+  Open `http://umbrel.local:24000` and there's an example dashboard to start from. To add your own links, click the spanner in the top right, then Edit Mode. Press Save to Disk when you're done, since Save Locally only keeps your changes in that browser.
+
+  Without a password, anyone who can open it can also change it, and use it to reach other things on your network. So set one unless you trust everyone who can get to it. Your browser asks for it, so there's no login page. To change it later, edit it in its environment variables and redeploy.
+
+  If you'd rather give people their own logins, add them to the config like the docs say, then restart it. They're used instead of the username and password here, and everyone gets asked twice, first by the browser and then by Dashy.
+
+  It doesn't send any usage stats, but it does look on GitHub for updates when it starts, and gets some of its icons from Font Awesome. The example dashboard also loads pictures of Dashy's sponsors, until you delete that section.
+
+  It's all in the `dashy-data` folder. Your dashboard is `conf.yml`, and each time you save, the old one goes in `config-backups`.
+
+  Umbrel asks for your Umbrel password before it opens an app. To let other people or other apps in, right-click its icon, open Settings and turn off **Require Umbrel login**. Its environment variables are in there too, under Advanced.
+
+  Docs: https://dashy.to/docs
+developer: lissy93
+website: https://selfhosted-templates.peng.ly/dashy
+repo: https://github.com/lissy93/dashy
+support: https://github.com/NotAFlightRisk/selfhosted-templates/issues
+gallery: []
+dependencies: []
+releaseNotes: ''
+storage:
+  dataRoot: data
+environment:
+  - name: BASIC_AUTH_USERNAME
+    services:
+      - dashy
+    default: admin
+    note: Username.
+  - name: BASIC_AUTH_PASSWORD
+    services:
+      - dashy
+    default: ''
+    note: Password. Leave it blank for no login.

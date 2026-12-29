@@ -1,0 +1,22 @@
+services:
+  dashy:
+    image: lissy93/dashy:4.x
+    restart: unless-stopped
+    command:
+      - sh
+      - -c
+      - '[ -e user-data/conf.yml ] || cp dist/conf.yml user-data/; exec node server.js'
+    environment:
+      BASIC_AUTH_USERNAME: ${DASHY_USERNAME:-admin}
+      BASIC_AUTH_PASSWORD: ${DASHY_PASSWORD:-}
+      ENABLE_HTTP_AUTH: 'true'
+    volumes:
+      - ${APP_DATA_DIR}/data/dashy-data:/app/user-data
+    healthcheck:
+      interval: 10s
+    x-runtipi:
+      is_main: true
+      internal_port: 8080
+x-runtipi:
+  schema_version: 2
+  overrides: []
