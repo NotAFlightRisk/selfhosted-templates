@@ -1,0 +1,26 @@
+services:
+  semaphore:
+    image: semaphoreui/semaphore:latest
+    restart: unless-stopped
+    ports:
+      - "${SEMAPHORE_WEB_PORT:-3850}:3000"
+    environment:
+      SEMAPHORE_DB_DIALECT: sqlite
+      SEMAPHORE_ADMIN: ${SEMAPHORE_ADMIN:-admin}
+      SEMAPHORE_ADMIN_NAME: Admin
+      SEMAPHORE_ADMIN_EMAIL: admin@localhost
+      SEMAPHORE_ADMIN_PASSWORD: ${SEMAPHORE_ADMIN_PASSWORD:?Set a password}
+      SEMAPHORE_SCHEDULE_TIMEZONE: ${SEMAPHORE_SCHEDULE_TIMEZONE:-UTC}
+    volumes:
+      - semaphore-config:/etc/semaphore
+      - semaphore-data:/var/lib/semaphore
+    healthcheck:
+      test: wget -q -O /dev/null http://127.0.0.1:3000/api/ping
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 1m
+
+volumes:
+  semaphore-config:
+  semaphore-data:
