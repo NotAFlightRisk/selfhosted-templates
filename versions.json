@@ -195,6 +195,10 @@
     "hash": "c0d896349dc765f193f018a93140cbbd6b5873ad556ff58f6979108f3d6f02f7",
     "version": 4
   },
+  "joplin-server": {
+    "hash": "e329dc8eef5c5b02570afd7f1e4133fb40579761edc93cfe41a74fd6ca6c4a33",
+    "version": 1
+  },
   "jotty": {
     "hash": "e8744b212f3c106a17da3c659c215047bf0e60e05398757c80d2c5efdfa60bea",
     "version": 4

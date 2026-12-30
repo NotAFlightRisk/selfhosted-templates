@@ -1,0 +1,48 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "joplin-server",
+  "available": true,
+  "name": "Joplin Server",
+  "tipi_version": 1,
+  "version": "latest",
+  "short_desc": "Sync and share your Joplin notes through your own server",
+  "author": "laurent22",
+  "source": "https://github.com/laurent22/joplin",
+  "website": "https://selfhosted-templates.peng.ly/joplin-server",
+  "categories": [
+    "utilities"
+  ],
+  "port": 22300,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": [
+    {
+      "env_variable": "JOPLIN_SERVER_ADMIN_PASSWORD",
+      "label": "Admin password",
+      "type": "password",
+      "required": true,
+      "hint": "Only used the first time it starts. Pick a long one, or generate it with: openssl rand -hex 16"
+    },
+    {
+      "env_variable": "JOPLIN_SERVER_DB_PASSWORD",
+      "label": "Database password",
+      "type": "random",
+      "encoding": "hex",
+      "min": 64
+    },
+    {
+      "env_variable": "JOPLIN_SERVER_MAX_TIME_DRIFT",
+      "label": "How far out the clock can be",
+      "type": "text",
+      "required": false,
+      "hint": "In milliseconds. 0 skips the check. This is JOPLIN_SERVER_MAX_TIME_DRIFT in the notes.",
+      "default": "2000"
+    }
+  ]
+}

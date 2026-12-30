@@ -1,0 +1,36 @@
+services:
+  joplin-server:
+    image: joplin/server:latest
+    restart: unless-stopped
+    environment:
+      APP_BASE_URL: ${APP_PROTOCOL}://${APP_DOMAIN}
+      DEFAULT_ADMIN_PASSWORD: ${JOPLIN_SERVER_ADMIN_PASSWORD:?Set an admin password}
+      MAX_TIME_DRIFT: ${JOPLIN_SERVER_MAX_TIME_DRIFT:-2000}
+      DB_CLIENT: pg
+      POSTGRES_HOST: db
+      POSTGRES_DATABASE: joplin
+      POSTGRES_USER: joplin
+      POSTGRES_PASSWORD: ${JOPLIN_SERVER_DB_PASSWORD:?Set a database password}
+    depends_on:
+      db:
+        condition: service_healthy
+    x-runtipi:
+      is_main: true
+      internal_port: 22300
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: joplin
+      POSTGRES_USER: joplin
+      POSTGRES_PASSWORD: ${JOPLIN_SERVER_DB_PASSWORD:?Set a database password}
+    volumes:
+      - ${APP_DATA_DIR}/data/joplin-server-db:/var/lib/postgresql/data
+    healthcheck:
+      test: pg_isready -U joplin
+      interval: 5s
+      timeout: 5s
+      retries: 20
+x-runtipi:
+  schema_version: 2
+  overrides: []

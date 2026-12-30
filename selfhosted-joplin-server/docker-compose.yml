@@ -1,0 +1,42 @@
+services:
+  app_proxy:
+    environment:
+      APP_HOST: selfhosted-joplin-server_joplin-server_1
+      APP_PORT: 22300
+  joplin-server:
+    image: joplin/server:latest@sha256:389203934a6cd710742db0d760be0a71e0fe18777a7f6851dd6bfca6372fb232
+    restart: unless-stopped
+    environment:
+      APP_BASE_URL: http://${DEVICE_DOMAIN_NAME}:${APP_PROXY_PORT}
+      DEFAULT_ADMIN_PASSWORD: ${APP_PASSWORD}
+      MAX_TIME_DRIFT: '2000'
+      DB_CLIENT: pg
+      POSTGRES_HOST: selfhosted-joplin-server-db
+      POSTGRES_DATABASE: joplin
+      POSTGRES_USER: joplin
+      POSTGRES_PASSWORD: ${JOPLIN_SERVER_DB_PASSWORD}
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      default:
+        aliases:
+          - selfhosted-joplin-server-joplin-server
+  db:
+    image: postgres:17-alpine@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: joplin
+      POSTGRES_USER: joplin
+      POSTGRES_PASSWORD: ${JOPLIN_SERVER_DB_PASSWORD}
+    volumes:
+      - ${APP_DATA_DIR}/data/joplin-server-db:/var/lib/postgresql/data
+    healthcheck:
+      test: pg_isready -U joplin
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    networks:
+      default:
+        aliases:
+          - selfhosted-joplin-server-db
