@@ -1,0 +1,69 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "ghost",
+  "available": true,
+  "name": "Ghost",
+  "tipi_version": 1,
+  "version": "6",
+  "short_desc": "Publish a blog, and email it out to your subscribers",
+  "author": "TryGhost",
+  "source": "https://github.com/TryGhost/Ghost",
+  "website": "https://selfhosted-templates.peng.ly/ghost",
+  "categories": [
+    "utilities"
+  ],
+  "port": 2368,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": [
+    {
+      "env_variable": "GHOST_DB_PASSWORD",
+      "label": "Database password",
+      "type": "random",
+      "encoding": "hex",
+      "min": 64
+    },
+    {
+      "env_variable": "GHOST_MAIL_HOST",
+      "label": "Mail server",
+      "type": "text",
+      "required": false,
+      "hint": "This is GHOST_MAIL_HOST in the notes."
+    },
+    {
+      "env_variable": "GHOST_MAIL_PORT",
+      "label": "Mail server port",
+      "type": "text",
+      "required": false,
+      "hint": "This is GHOST_MAIL_PORT in the notes.",
+      "default": "587"
+    },
+    {
+      "env_variable": "GHOST_MAIL_USER",
+      "label": "Mail username",
+      "type": "text",
+      "required": false,
+      "hint": "This is GHOST_MAIL_USER in the notes."
+    },
+    {
+      "env_variable": "GHOST_MAIL_PASSWORD",
+      "label": "Mail password",
+      "type": "password",
+      "required": false,
+      "hint": "This is GHOST_MAIL_PASSWORD in the notes."
+    },
+    {
+      "env_variable": "GHOST_MAIL_FROM",
+      "label": "Address to send mail from",
+      "type": "text",
+      "required": false,
+      "hint": "This is GHOST_MAIL_FROM in the notes."
+    }
+  ]
+}

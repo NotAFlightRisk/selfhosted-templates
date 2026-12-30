@@ -1,0 +1,44 @@
+services:
+  ghost:
+    image: ghost:6
+    restart: unless-stopped
+    environment:
+      url: ${APP_PROTOCOL}://${APP_DOMAIN}
+      database__client: mysql
+      database__connection__host: db
+      database__connection__database: ghost
+      database__connection__user: ghost
+      database__connection__password: ${GHOST_DB_PASSWORD:?Set a database password}
+      security__staffDeviceVerification: ${GHOST_MAIL_HOST:+true}
+      mail__transport: ${GHOST_MAIL_HOST:+SMTP}
+      mail__options__host: ${GHOST_MAIL_HOST:-}
+      mail__options__port: ${GHOST_MAIL_PORT:-587}
+      mail__options__auth__user: ${GHOST_MAIL_USER:-}
+      mail__options__auth__pass: ${GHOST_MAIL_PASSWORD:-}
+      mail__from: ${GHOST_MAIL_FROM:-}
+    volumes:
+      - ${APP_DATA_DIR}/data/ghost-content:/var/lib/ghost/content
+    depends_on:
+      db:
+        condition: service_healthy
+    x-runtipi:
+      is_main: true
+      internal_port: 2368
+  db:
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: ghost
+      MYSQL_USER: ghost
+      MYSQL_PASSWORD: ${GHOST_DB_PASSWORD:?Set a database password}
+      MYSQL_RANDOM_ROOT_PASSWORD: 'yes'
+    volumes:
+      - ${APP_DATA_DIR}/data/ghost-db:/var/lib/mysql
+    healthcheck:
+      test: mysqladmin ping -h 127.0.0.1 -u ghost -p"$$MYSQL_PASSWORD"
+      interval: 5s
+      timeout: 5s
+      retries: 30
+x-runtipi:
+  schema_version: 2
+  overrides: []

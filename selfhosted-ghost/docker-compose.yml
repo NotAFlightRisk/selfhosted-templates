@@ -1,0 +1,50 @@
+services:
+  app_proxy:
+    environment:
+      APP_HOST: selfhosted-ghost_ghost_1
+      APP_PORT: 2368
+  ghost:
+    image: ghost:6@sha256:a120d3f6c0ee507c36246d6e911bc43f2e88f49a829f6cca714d1365ada55a4b
+    restart: unless-stopped
+    environment:
+      url: http://${DEVICE_DOMAIN_NAME}:${APP_PROXY_PORT}
+      database__client: mysql
+      database__connection__host: selfhosted-ghost-db
+      database__connection__database: ghost
+      database__connection__user: ghost
+      database__connection__password: ${GHOST_DB_PASSWORD}
+      security__staffDeviceVerification: ${GHOST_MAIL_HOST:+true}
+      mail__transport: ${GHOST_MAIL_HOST:+SMTP}
+      mail__options__host: ''
+      mail__options__port: '587'
+      mail__options__auth__user: ''
+      mail__options__auth__pass: ''
+      mail__from: ''
+    volumes:
+      - ${APP_DATA_DIR}/data/ghost-content:/var/lib/ghost/content
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      default:
+        aliases:
+          - selfhosted-ghost-ghost
+  db:
+    image: mysql:8.4@sha256:40cbe63f35f4ebcf8261d4bf3eceabce8a7d0043fef38b36315206a0c91a60ea
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: ghost
+      MYSQL_USER: ghost
+      MYSQL_PASSWORD: ${GHOST_DB_PASSWORD}
+      MYSQL_RANDOM_ROOT_PASSWORD: 'yes'
+    volumes:
+      - ${APP_DATA_DIR}/data/ghost-db:/var/lib/mysql
+    healthcheck:
+      test: mysqladmin ping -h 127.0.0.1 -u ghost -p"$$MYSQL_PASSWORD"
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    networks:
+      default:
+        aliases:
+          - selfhosted-ghost-db

@@ -1,0 +1,77 @@
+manifestVersion: 1.1
+id: selfhosted-ghost
+name: Ghost
+tagline: Publish a blog, and email it out to your subscribers
+icon: https://avatars.githubusercontent.com/u/2178663?s=256
+category: files
+version: 6-ef86bb7
+port: 22368
+path: ''
+description: |-
+  Blog and newsletter platform with a really nice editor. People can subscribe to get your posts by email, and you can keep some of them for members, or charge for them through Stripe.
+
+  The address has to be exactly what you'll type in the browser, like `http://192.168.1.20:2368` or `https://blog.example.com`. If it's wrong, logging in fails with _Request made from incorrect origin_. To fix that, or to move to your own domain later, change `url` in its environment variables and redeploy. With an `https` address, your reverse proxy needs to send `X-Forwarded-Proto`, or the page just redirects forever.
+
+  Then open `/ghost` on that address straight away, as whoever gets there first makes the owner's account.
+
+  Nobody can subscribe until it can send email. For that, add `mail__options__host`, `mail__options__auth__user` and `mail__options__auth__pass` to its environment variables (plus `mail__options__port` if it isn't 587), and `mail__from` for the address it's sent from. Emails to subscribers come from `noreply@` your site's domain instead, so your mail server has to allow that one too. Once mail's on, Ghost also emails you a code when you log in on a new device. Sending out newsletters needs a Mailgun account, which goes in Ghost's own settings.
+
+  Each time it starts, Ghost sends ghost.org your site's address and how many posts it has, for their Explore directory. You can turn that off under Settings --> Ghost Explore. Your visitors' browsers get a couple of scripts from jsDelivr too, for the search and subscribe buttons.
+
+  Your pictures and themes are in the `ghost-content` folder, and your posts and subscribers are in `ghost-db`, so back up both.
+
+  `url` starts out as `http://umbrel.local:22368`, so change that if you open it on any other address.
+
+  Umbrel asks for your Umbrel password before it opens an app. To let other people or other apps in, right-click its icon, open Settings and turn off **Require Umbrel login**. Its environment variables are in there too, under Advanced.
+
+  Docs: https://docs.ghost.org
+developer: TryGhost
+website: https://selfhosted-templates.peng.ly/ghost
+repo: https://github.com/TryGhost/Ghost
+support: https://github.com/NotAFlightRisk/selfhosted-templates/issues
+gallery: []
+dependencies: []
+releaseNotes: ''
+storage:
+  dataRoot: data
+environment:
+  - name: url
+    services:
+      - ghost
+    default: http://umbrel.local:22368
+    note: Address you'll open it on. Exactly what you'll type in the browser, port included, like http://192.168.1.20:2368 or https://blog.example.com. You can't log in on any other one.
+  - name: mail__options__host
+    services:
+      - ghost
+    default: ''
+    note: Mail server.
+  - name: mail__options__port
+    services:
+      - ghost
+    default: '587'
+    note: Mail server port.
+  - name: mail__options__auth__user
+    services:
+      - ghost
+    default: ''
+    note: Mail username.
+  - name: mail__options__auth__pass
+    services:
+      - ghost
+    default: ''
+    note: Mail password.
+  - name: mail__from
+    services:
+      - ghost
+    default: ''
+    note: Address to send mail from.
+  - name: security__staffDeviceVerification
+    services:
+      - ghost
+    default: ''
+    note: Set this to true once you've filled in mail__options__host.
+  - name: mail__transport
+    services:
+      - ghost
+    default: ''
+    note: Set this to SMTP once you've filled in mail__options__host.

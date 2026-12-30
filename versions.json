@@ -155,6 +155,10 @@
     "hash": "438266805c685581cb39a81e4d40390763f99f76fe844e260d2e61d74fdc7fd3",
     "version": 1
   },
+  "ghost": {
+    "hash": "0e717065c92013d53eb9c03ee360b501aa38e1db9fc73cd31c360370554ccacb",
+    "version": 1
+  },
   "gitea": {
     "hash": "78debdd00d7380334cbc9518084720c30ba574bb2e3ddadca97da7343a200a6c",
     "version": 1
