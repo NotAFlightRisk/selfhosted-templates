@@ -1,0 +1,49 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "semaphore",
+  "available": true,
+  "name": "Semaphore UI",
+  "tipi_version": 1,
+  "version": "latest",
+  "short_desc": "Run Ansible, Terraform and scripts from your browser",
+  "author": "semaphoreui",
+  "source": "https://github.com/semaphoreui/semaphore",
+  "website": "https://selfhosted-templates.peng.ly/semaphore",
+  "categories": [
+    "automation",
+    "development"
+  ],
+  "port": 3850,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": [
+    {
+      "env_variable": "SEMAPHORE_ADMIN",
+      "label": "Admin username",
+      "type": "text",
+      "required": false,
+      "default": "admin"
+    },
+    {
+      "env_variable": "SEMAPHORE_ADMIN_PASSWORD",
+      "label": "Admin password",
+      "type": "password",
+      "required": true,
+      "hint": "Only used the first time it starts. After that, change it in Semaphore. Pick a long one, or generate it with: openssl rand -hex 16"
+    },
+    {
+      "env_variable": "SEMAPHORE_SCHEDULE_TIMEZONE",
+      "label": "Time zone for schedules",
+      "type": "text",
+      "required": false,
+      "hint": "Like Europe/London",
+      "default": "UTC"
+    }
+  ]
+}

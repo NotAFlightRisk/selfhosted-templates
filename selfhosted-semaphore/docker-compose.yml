@@ -1,0 +1,24 @@
+services:
+  app_proxy:
+    environment:
+      APP_HOST: selfhosted-semaphore_semaphore_1
+      APP_PORT: 3000
+  semaphore:
+    image: semaphoreui/semaphore:latest@sha256:354676eb4ccf7e0cf136a68bbe59d1bce1dce63d286af84cb212177eecb6e33e
+    restart: unless-stopped
+    environment:
+      SEMAPHORE_DB_DIALECT: sqlite
+      SEMAPHORE_ADMIN: admin
+      SEMAPHORE_ADMIN_NAME: Admin
+      SEMAPHORE_ADMIN_EMAIL: admin@localhost
+      SEMAPHORE_ADMIN_PASSWORD: ${APP_PASSWORD}
+      SEMAPHORE_SCHEDULE_TIMEZONE: UTC
+    volumes:
+      - ${APP_DATA_DIR}/data/semaphore-config:/etc/semaphore
+      - ${APP_DATA_DIR}/data/semaphore-data:/var/lib/semaphore
+    healthcheck:
+      test: wget -q -O /dev/null http://127.0.0.1:3000/api/ping
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 1m

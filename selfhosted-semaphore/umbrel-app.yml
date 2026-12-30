@@ -1,0 +1,52 @@
+manifestVersion: 1.1
+id: selfhosted-semaphore
+name: Semaphore UI
+tagline: Run Ansible, Terraform and scripts from your browser
+icon: https://raw.githubusercontent.com/semaphoreui/semaphore/develop/web/public/favicon.svg
+category: automation
+version: latest-51211da
+port: 23850
+path: ''
+description: |-
+  Web UI for Ansible, Terraform, OpenTofu and shell scripts. Point it at a Git repo, then run things with a click or on a schedule, and see the logs of every run. Your team can use it without seeing the SSH keys and passwords.
+
+  Umbrel makes up the password, and shows you it when you open the app.
+
+  Open `http://umbrel.local:23850` and log in with the admin username and password you set. They only count the first time it starts, so to change the password later, do it in Semaphore. It offers to make a demo project, which is a quick way to see how it all fits together.
+
+  Your playbooks and scripts come from a Git repo, so add that first, then a key for it if it's private. Ansible, Terraform, OpenTofu and Terragrunt are already in there. Tasks run inside the Semaphore container, so `localhost` is the container and not your host. To manage your host, add it to an inventory by its IP, with an SSH key.
+
+  This has the keys to your servers, so don't put it on the open internet, and use HTTPS if you're getting to it from outside. A few extras, like runners for a single project, need a paid licence.
+
+  Your projects are in the `semaphore-data` folder, and the key that unlocks their saved passwords is in `semaphore-config`. You need both to restore a backup.
+
+  Umbrel asks for your Umbrel password before it opens an app. To let other people or other apps in, right-click its icon, open Settings and turn off **Require Umbrel login**. Its environment variables are in there too, under Advanced.
+
+  Docs: https://semaphoreui.com/docs/
+developer: semaphoreui
+website: https://selfhosted-templates.peng.ly/semaphore
+repo: https://github.com/semaphoreui/semaphore
+support: https://github.com/NotAFlightRisk/selfhosted-templates/issues
+gallery: []
+dependencies: []
+releaseNotes: ''
+defaultUsername: admin
+deterministicPassword: true
+storage:
+  dataRoot: data
+environment:
+  - name: SEMAPHORE_ADMIN
+    services:
+      - semaphore
+    default: admin
+    note: Admin username.
+  - name: SEMAPHORE_ADMIN_PASSWORD
+    services:
+      - semaphore
+    default: made by Umbrel
+    note: Admin password. Only used the first time it starts. After that, change it in Semaphore.
+  - name: SEMAPHORE_SCHEDULE_TIMEZONE
+    services:
+      - semaphore
+    default: UTC
+    note: Time zone for schedules. Like Europe/London

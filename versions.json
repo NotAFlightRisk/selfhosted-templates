@@ -435,6 +435,10 @@
     "hash": "a90ed83a71fbe41f98b1c34b2aaff5bb32f60b92b4ce626ca4e03a6631d8a4e6",
     "version": 4
   },
+  "semaphore": {
+    "hash": "c49aef377b05883d3079934e7ee741fa49ca4f9dc5f1019592320ad24d421a3f",
+    "version": 1
+  },
   "sillytavern": {
     "hash": "819828f47b5ff868e4dc3addc244a7a44b499c96ec40208896d20365a37e246b",
     "version": 4

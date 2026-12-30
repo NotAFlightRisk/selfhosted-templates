@@ -149,6 +149,7 @@
   "rustrak/rustrak-server:latest": "sha256:b6248791aee064efb4f17510b8b396e8b973a9b40c4e0d8d31d60972bb47afee",
   "s1t5/mailarchiver:latest": "sha256:e68d6b3f347bfd7101c495e1109c13923e4157a6cca4222a9cdd566a5a97816c",
   "searxng/searxng:latest": "sha256:3acf92d20ca26cbeb1763c996aab1d231721b33bd7b2ff46320609b880edc9f6",
+  "semaphoreui/semaphore:latest": "sha256:354676eb4ccf7e0cf136a68bbe59d1bce1dce63d286af84cb212177eecb6e33e",
   "sismics/docs:latest": "sha256:c6653dfe0d4917b1ae7bdfe8d3a2a716dc1684d706c0983dd78b6f2797ce36ad",
   "sissbruecker/linkding:latest": "sha256:e35cb50e0581178f245125ffaa909c565416c94c9f22ace305a7d234a4345522",
   "sn0wl1n/ech0:latest": "sha256:d2861b77ef24fc2dbef84024fb8d74f0978166148283e2a33a70a1162c733417",
