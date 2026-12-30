@@ -1,0 +1,15 @@
+services:
+  homarr:
+    image: ghcr.io/homarr-labs/homarr:v2
+    restart: unless-stopped
+    ports:
+      - "${HOMARR_PORT:-7575}:7575"
+    environment:
+      SECRET_ENCRYPTION_KEY: ${HOMARR_SECRET:?Set an encryption key}
+    volumes:
+      - homarr-data:/appdata
+    healthcheck:
+      interval: 10s
+
+volumes:
+  homarr-data:
