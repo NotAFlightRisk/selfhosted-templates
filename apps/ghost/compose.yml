@@ -1,0 +1,46 @@
+services:
+  ghost:
+    image: ghost:6
+    restart: unless-stopped
+    ports:
+      - "${GHOST_PORT:-2368}:2368"
+    environment:
+      url: ${GHOST_URL:?Set the address you'll open it on}
+      database__client: mysql
+      database__connection__host: db
+      database__connection__database: ghost
+      database__connection__user: ghost
+      database__connection__password: ${GHOST_DB_PASSWORD:?Set a database password}
+      # emails a code when someone logs in on a new device, so it's off until there's a mail server
+      security__staffDeviceVerification: ${GHOST_MAIL_HOST:+true}
+      mail__transport: ${GHOST_MAIL_HOST:+SMTP}
+      mail__options__host: ${GHOST_MAIL_HOST:-}
+      mail__options__port: ${GHOST_MAIL_PORT:-587}
+      mail__options__auth__user: ${GHOST_MAIL_USER:-}
+      mail__options__auth__pass: ${GHOST_MAIL_PASSWORD:-}
+      mail__from: ${GHOST_MAIL_FROM:-}
+    volumes:
+      - ghost-content:/var/lib/ghost/content
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: ghost
+      MYSQL_USER: ghost
+      MYSQL_PASSWORD: ${GHOST_DB_PASSWORD:?Set a database password}
+      MYSQL_RANDOM_ROOT_PASSWORD: "yes"
+    volumes:
+      - ghost-db:/var/lib/mysql
+    healthcheck:
+      test: mysqladmin ping -h 127.0.0.1 -u ghost -p"$$MYSQL_PASSWORD"
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+volumes:
+  ghost-content:
+  ghost-db:
