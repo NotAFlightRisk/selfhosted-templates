@@ -18,13 +18,13 @@ Find your platform, paste in the URL, and the apps show up in its list. If you n
 <!-- platforms -->
 | Platform | Apps | Where to go | What to paste |
 | --- | --- | --- | --- |
-| [Portainer](https://selfhosted-templates.peng.ly/portainer) | 145 | Settings --> App Templates | `https://selfhosted-templates.peng.ly/templates.json` |
-| [Dockhand](https://selfhosted-templates.peng.ly/dockhand) | 145 | Templates --> Sources --> Add source | `https://selfhosted-templates.peng.ly/templates.json` |
-| [Arcane](https://selfhosted-templates.peng.ly/arcane) | 145 | Templates --> Registries --> Add Registry | `https://selfhosted-templates.peng.ly/arcane.json` |
-| [Dokploy](https://selfhosted-templates.peng.ly/dokploy) | 145 | Create --> Template --> Template source | `https://selfhosted-templates.peng.ly/dokploy` |
-| [CapRover](https://selfhosted-templates.peng.ly/caprover) | 139 | Apps --> Create App --> One-Click App | `https://selfhosted-templates.peng.ly/caprover` |
-| [Runtipi](https://selfhosted-templates.peng.ly/runtipi) | 144 | Settings --> App Stores --> Add appstore | `https://selfhosted-templates.peng.ly/runtipi.git` |
-| [Umbrel](https://selfhosted-templates.peng.ly/umbrel) | 144 | App Store --> three dots --> Community App Stores | `https://selfhosted-templates.peng.ly/umbrel.git` |
+| [Portainer](https://selfhosted-templates.peng.ly/portainer) | 147 | Settings --> App Templates | `https://selfhosted-templates.peng.ly/templates.json` |
+| [Dockhand](https://selfhosted-templates.peng.ly/dockhand) | 147 | Templates --> Sources --> Add source | `https://selfhosted-templates.peng.ly/templates.json` |
+| [Arcane](https://selfhosted-templates.peng.ly/arcane) | 147 | Templates --> Registries --> Add Registry | `https://selfhosted-templates.peng.ly/arcane.json` |
+| [Dokploy](https://selfhosted-templates.peng.ly/dokploy) | 147 | Create --> Template --> Template source | `https://selfhosted-templates.peng.ly/dokploy` |
+| [CapRover](https://selfhosted-templates.peng.ly/caprover) | 141 | Apps --> Create App --> One-Click App | `https://selfhosted-templates.peng.ly/caprover` |
+| [Runtipi](https://selfhosted-templates.peng.ly/runtipi) | 146 | Settings --> App Stores --> Add appstore | `https://selfhosted-templates.peng.ly/runtipi.git` |
+| [Umbrel](https://selfhosted-templates.peng.ly/umbrel) | 146 | App Store --> three dots --> Community App Stores | `https://selfhosted-templates.peng.ly/umbrel.git` |
 | [ZimaOS](https://selfhosted-templates.peng.ly/zimaos) | 59 | App Store --> gear by Community store --> + | `https://selfhosted-templates.peng.ly/zimaos/store.json` |
 | [CasaOS](https://selfhosted-templates.peng.ly/casaos) | 59 | App Store --> number of apps (top right) --> More apps | `https://selfhosted-templates.peng.ly/casaos.zip` |
 <!-- /platforms -->
@@ -109,6 +109,7 @@ The `.env` starts with how to get going, then says what each setting is for. Fil
 | <img src="https://raw.githubusercontent.com/gristlabs/grist-core/main/static/icons/favicon.png" width="16" alt="" /> [Grist](https://github.com/gristlabs/grist-core) | Spreadsheet that works like a database | ZimaOS, CasaOS |
 | <img src="https://raw.githubusercontent.com/halo-dev/halo/main/ui/src/assets/logo.png" width="16" alt="" /> [Halo](https://github.com/halo-dev/halo) | Website and blog you run from a web console | ZimaOS, CasaOS |
 | <img src="https://avatars.githubusercontent.com/u/13053880" width="16" alt="" /> [Healthchecks](https://github.com/healthchecks/healthchecks) | Get told when a backup or scheduled job doesn't run | ZimaOS, CasaOS |
+| <img src="https://raw.githubusercontent.com/homarr-labs/homarr/dev/apps/nextjs/public/logo/logo.png" width="16" alt="" /> [Homarr](https://github.com/homarr-labs/homarr) | Start page for all your apps, with live widgets | ZimaOS, CasaOS |
 | <img src="https://raw.githubusercontent.com/sysadminsmedia/homebox/main/frontend/public/pwa-512x512.png" width="16" alt="" /> [Homebox](https://github.com/sysadminsmedia/homebox) | Keep track of everything you own, and where you put it | ZimaOS, CasaOS |
 | <img src="https://raw.githubusercontent.com/Pouzor/homelable/main/docs/logo/icon-512.svg" width="16" alt="" /> [Homelable](https://github.com/Pouzor/homelable) | Live map of everything on your home network | ZimaOS, CasaOS |
 | <img src="https://raw.githubusercontent.com/JellyStat/Jellystat-UI/main/public/icon-b-512.png" width="16" alt="" /> [Jellystat](https://github.com/JellyStat/Jellystat) | See who watched what on Jellyfin and Emby | CapRover, ZimaOS, CasaOS |
@@ -207,6 +208,7 @@ The `.env` starts with how to get going, then says what each setting is for. Fil
 | <img src="https://raw.githubusercontent.com/sassanix/Warracker/main/frontend/img/favicon-512x512.png" width="16" alt="" /> [Warracker](https://github.com/sassanix/Warracker) | Never lose a receipt or miss a warranty | ZimaOS, CasaOS |
 | <img src="https://raw.githubusercontent.com/sbondCo/Watcharr/dev/static/logo-sqre.png" width="16" alt="" /> [Watcharr](https://github.com/sbondCo/Watcharr) | Keep a list of what you've watched |  |
 | <img src="https://raw.githubusercontent.com/lovasoa/whitebophir/master/client-data/apple-touch-icon.png" width="16" alt="" /> [WBO](https://github.com/lovasoa/whitebophir) | Whiteboard that everyone can draw on at once |  |
+| <img src="https://avatars.githubusercontent.com/u/276006?s=256" width="16" alt="" /> [WordPress](https://github.com/WordPress/WordPress) | Build a website or blog, with thousands of themes and plugins | ZimaOS, CasaOS |
 | <img src="https://raw.githubusercontent.com/FuzzyGrim/Yamtrack/dev/src/static/favicon/android-chrome-512x512.png" width="16" alt="" /> [Yamtrack](https://github.com/FuzzyGrim/Yamtrack) | Track films, shows, games, books and anime | ZimaOS, CasaOS |
 | <img src="https://raw.githubusercontent.com/YOURLS/YOURLS/master/images/favicon.svg" width="16" alt="" /> [YOURLS](https://github.com/YOURLS/YOURLS) | Make your own short links, with click stats | ZimaOS, CasaOS |
 | <img src="https://raw.githubusercontent.com/diced/zipline/trunk/public/favicon-512x512.png" width="16" alt="" /> [Zipline](https://github.com/diced/zipline) | Host your screenshots and files, with short links | ZimaOS, CasaOS |

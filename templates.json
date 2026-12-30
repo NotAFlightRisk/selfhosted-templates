@@ -1558,6 +1558,36 @@
     {
       "id": 45,
       "type": 3,
+      "title": "Homarr",
+      "name": "homarr",
+      "description": "Start page for everything you host. You build it by dragging things around in the browser, and it has widgets that show what's going on in apps like Jellyfin, Sonarr, Pi-hole and Home Assistant. Source: https://github.com/homarr-labs/homarr",
+      "categories": [
+        "Dashboard"
+      ],
+      "platform": "linux",
+      "logo": "https://raw.githubusercontent.com/homarr-labs/homarr/dev/apps/nextjs/public/logo/logo.png",
+      "restart_policy": "unless-stopped",
+      "env": [
+        {
+          "name": "HOMARR_SECRET",
+          "label": "Encryption key (required)",
+          "description": "Locks up the passwords and API keys you give Homarr. Keep it the same when you redeploy, or it can't read them. Generate one with: openssl rand -hex 32"
+        },
+        {
+          "name": "HOMARR_PORT",
+          "label": "Host port for the web UI",
+          "default": "7575"
+        }
+      ],
+      "note": "Fill in the <b>encryption key</b> before you deploy, since the stack won't start without it. Open <code>http://&lt;your-host&gt;:7575</code> (or whichever port you picked) and press Get started. Whoever gets there first makes the admin account, so do it straight away. After that you need a login to see anything, unless you make a board public, and new people can only join if you add or invite them under Manage --&gt; Users.<br><br>The setup helps you add your apps and makes a first board from them. When it asks for an app's address, use your host's IP or name and not <code>localhost</code>, which is the Homarr container itself.<br><br>It can't see your other containers, so the setup says that Docker is unavailable and you add your apps by hand. That's on purpose, since anything that can use the Docker socket has full control of your host.<br><br>It sends anonymous usage stats to homarr.dev, unless you turn that off on the first page of the setup, or later in the settings. The Assistant is on to begin with too, and what you ask it goes to homarr.dev as well, but you can switch it off or use your own provider. App icons load from jsDelivr.<br><br>Your boards, users and settings are all in the <code>homarr-data</code> volume. If you back it up, keep the encryption key with it. Docs: <a href=\"https://homarr.dev/docs/getting-started/\" target=\"_blank\">homarr.dev/docs/getting-started</a>",
+      "repository": {
+        "url": "https://github.com/NotAFlightRisk/selfhosted-templates",
+        "stackfile": "apps/homarr/compose.yml"
+      }
+    },
+    {
+      "id": 46,
+      "type": 3,
       "title": "Homebox",
       "name": "homebox",
       "description": "Home inventory for keeping tabs on your things, from tools to insurance papers. Give each one a place, photos, receipts, serial numbers and warranty dates, print QR code labels for your boxes, and get a nudge when something needs looking after. Source: https://github.com/sysadminsmedia/homebox",
@@ -1592,7 +1622,7 @@
       }
     },
     {
-      "id": 46,
+      "id": 47,
       "type": 3,
       "title": "Homelable",
       "name": "homelable",
@@ -1634,7 +1664,7 @@
       }
     },
     {
-      "id": 47,
+      "id": 48,
       "type": 3,
       "title": "Jellystat",
       "name": "jellystat",
@@ -1670,7 +1700,7 @@
       }
     },
     {
-      "id": 48,
+      "id": 49,
       "type": 3,
       "title": "jotty·page",
       "name": "jotty",
@@ -1695,7 +1725,7 @@
       }
     },
     {
-      "id": 49,
+      "id": 50,
       "type": 3,
       "title": "JupyterLab",
       "name": "jupyterlab",
@@ -1721,7 +1751,7 @@
       }
     },
     {
-      "id": 50,
+      "id": 51,
       "type": 3,
       "title": "Kanboard",
       "name": "kanboard",
@@ -1747,7 +1777,7 @@
       }
     },
     {
-      "id": 51,
+      "id": 52,
       "type": 3,
       "title": "Kaneo",
       "name": "kaneo",
@@ -1788,7 +1818,7 @@
       }
     },
     {
-      "id": 52,
+      "id": 53,
       "type": 3,
       "title": "Karakeep",
       "name": "karakeep",
@@ -1835,7 +1865,7 @@
       }
     },
     {
-      "id": 53,
+      "id": 54,
       "type": 3,
       "title": "Kener",
       "name": "kener",
@@ -1870,7 +1900,7 @@
       }
     },
     {
-      "id": 54,
+      "id": 55,
       "type": 3,
       "title": "Kimai",
       "name": "kimai",
@@ -1912,7 +1942,7 @@
       }
     },
     {
-      "id": 55,
+      "id": 56,
       "type": 3,
       "title": "KitchenOwl",
       "name": "kitchenowl",
@@ -1943,7 +1973,7 @@
       }
     },
     {
-      "id": 56,
+      "id": 57,
       "type": 3,
       "title": "Langflow",
       "name": "langflow",
@@ -1980,7 +2010,7 @@
       }
     },
     {
-      "id": 57,
+      "id": 58,
       "type": 3,
       "title": "LibreChat",
       "name": "librechat",
@@ -2006,7 +2036,7 @@
       }
     },
     {
-      "id": 58,
+      "id": 59,
       "type": 3,
       "title": "LibreTranslate",
       "name": "libretranslate",
@@ -2038,7 +2068,7 @@
       }
     },
     {
-      "id": 59,
+      "id": 60,
       "type": 3,
       "title": "LinkAce",
       "name": "linkace",
@@ -2074,7 +2104,7 @@
       }
     },
     {
-      "id": 60,
+      "id": 61,
       "type": 3,
       "title": "linkding",
       "name": "linkding",
@@ -2110,7 +2140,7 @@
       }
     },
     {
-      "id": 61,
+      "id": 62,
       "type": 3,
       "title": "Linkwarden",
       "name": "linkwarden",
@@ -2166,7 +2196,7 @@
       }
     },
     {
-      "id": 62,
+      "id": 63,
       "type": 3,
       "title": "listmonk",
       "name": "listmonk",
@@ -2207,7 +2237,7 @@
       }
     },
     {
-      "id": 63,
+      "id": 64,
       "type": 3,
       "title": "Livebook",
       "name": "livebook",
@@ -2243,7 +2273,7 @@
       }
     },
     {
-      "id": 64,
+      "id": 65,
       "type": 3,
       "title": "Local Deep Research",
       "name": "local-deep-research",
@@ -2269,7 +2299,7 @@
       }
     },
     {
-      "id": 65,
+      "id": 66,
       "type": 3,
       "title": "LubeLogger",
       "name": "lubelogger",
@@ -2301,7 +2331,7 @@
       }
     },
     {
-      "id": 66,
+      "id": 67,
       "type": 3,
       "title": "Mail Archiver",
       "name": "mail-archiver",
@@ -2348,7 +2378,7 @@
       }
     },
     {
-      "id": 67,
+      "id": 68,
       "type": 3,
       "title": "Maintainerr",
       "name": "maintainerr",
@@ -2379,7 +2409,7 @@
       }
     },
     {
-      "id": 68,
+      "id": 69,
       "type": 3,
       "title": "marimo",
       "name": "marimo",
@@ -2415,7 +2445,7 @@
       }
     },
     {
-      "id": 69,
+      "id": 70,
       "type": 3,
       "title": "Mathesar",
       "name": "mathesar",
@@ -2446,7 +2476,7 @@
       }
     },
     {
-      "id": 70,
+      "id": 71,
       "type": 3,
       "title": "Mealie",
       "name": "mealie",
@@ -2483,7 +2513,7 @@
       }
     },
     {
-      "id": 71,
+      "id": 72,
       "type": 3,
       "title": "Memos",
       "name": "memos",
@@ -2508,7 +2538,7 @@
       }
     },
     {
-      "id": 72,
+      "id": 73,
       "type": 3,
       "title": "Mermaid Live Editor",
       "name": "mermaid-live-editor",
@@ -2534,7 +2564,7 @@
       }
     },
     {
-      "id": 73,
+      "id": 74,
       "type": 3,
       "title": "Miniflux",
       "name": "miniflux",
@@ -2597,7 +2627,7 @@
       }
     },
     {
-      "id": 74,
+      "id": 75,
       "type": 3,
       "title": "MyIP",
       "name": "myip",
@@ -2628,7 +2658,7 @@
       }
     },
     {
-      "id": 75,
+      "id": 76,
       "type": 3,
       "title": "n8n",
       "name": "n8n",
@@ -2686,7 +2716,7 @@
       }
     },
     {
-      "id": 76,
+      "id": 77,
       "type": 3,
       "title": "NocoBase",
       "name": "nocobase",
@@ -2722,7 +2752,7 @@
       }
     },
     {
-      "id": 77,
+      "id": 78,
       "type": 3,
       "title": "NocoDB",
       "name": "nocodb",
@@ -2764,7 +2794,7 @@
       }
     },
     {
-      "id": 78,
+      "id": 79,
       "type": 3,
       "title": "Node-RED",
       "name": "node-red",
@@ -2807,7 +2837,7 @@
       }
     },
     {
-      "id": 79,
+      "id": 80,
       "type": 3,
       "title": "NodeBB",
       "name": "nodebb",
@@ -2838,7 +2868,7 @@
       }
     },
     {
-      "id": 80,
+      "id": 81,
       "type": 3,
       "title": "Nogon",
       "name": "nogon",
@@ -2874,7 +2904,7 @@
       }
     },
     {
-      "id": 81,
+      "id": 82,
       "type": 3,
       "title": "NoteDiscovery",
       "name": "notediscovery",
@@ -2910,7 +2940,7 @@
       }
     },
     {
-      "id": 82,
+      "id": 83,
       "type": 3,
       "title": "ntfy",
       "name": "ntfy",
@@ -2969,7 +2999,7 @@
       }
     },
     {
-      "id": 83,
+      "id": 84,
       "type": 3,
       "title": "OmniTools",
       "name": "omnitools",
@@ -2996,7 +3026,7 @@
       }
     },
     {
-      "id": 84,
+      "id": 85,
       "type": 3,
       "title": "OneDev",
       "name": "onedev",
@@ -3027,7 +3057,7 @@
       }
     },
     {
-      "id": 85,
+      "id": 86,
       "type": 3,
       "title": "Open Notebook",
       "name": "open-notebook",
@@ -3069,7 +3099,7 @@
       }
     },
     {
-      "id": 86,
+      "id": 87,
       "type": 3,
       "title": "Opengist",
       "name": "opengist",
@@ -3100,7 +3130,7 @@
       }
     },
     {
-      "id": 87,
+      "id": 88,
       "type": 3,
       "title": "openGym",
       "name": "opengym",
@@ -3131,7 +3161,7 @@
       }
     },
     {
-      "id": 88,
+      "id": 89,
       "type": 3,
       "title": "OpenList",
       "name": "openlist",
@@ -3158,7 +3188,7 @@
       }
     },
     {
-      "id": 89,
+      "id": 90,
       "type": 3,
       "title": "Paperless-AI",
       "name": "paperless-ai",
@@ -3184,7 +3214,7 @@
       }
     },
     {
-      "id": 90,
+      "id": 91,
       "type": 3,
       "title": "Paperless-ngx",
       "name": "paperless-ngx",
@@ -3232,7 +3262,7 @@
       }
     },
     {
-      "id": 91,
+      "id": 92,
       "type": 3,
       "title": "Papra",
       "name": "papra",
@@ -3268,7 +3298,7 @@
       }
     },
     {
-      "id": 92,
+      "id": 93,
       "type": 3,
       "title": "Part-DB",
       "name": "part-db",
@@ -3303,7 +3333,7 @@
       }
     },
     {
-      "id": 93,
+      "id": 94,
       "type": 3,
       "title": "Password Pusher",
       "name": "password-pusher",
@@ -3339,7 +3369,7 @@
       }
     },
     {
-      "id": 94,
+      "id": 95,
       "type": 3,
       "title": "phpIPAM",
       "name": "phpipam",
@@ -3376,7 +3406,7 @@
       }
     },
     {
-      "id": 95,
+      "id": 96,
       "type": 3,
       "title": "PicoShare",
       "name": "picoshare",
@@ -3406,7 +3436,7 @@
       }
     },
     {
-      "id": 96,
+      "id": 97,
       "type": 3,
       "title": "Pinry",
       "name": "pinry",
@@ -3447,7 +3477,7 @@
       }
     },
     {
-      "id": 97,
+      "id": 98,
       "type": 3,
       "title": "PLANKA",
       "name": "planka",
@@ -3499,7 +3529,7 @@
       }
     },
     {
-      "id": 98,
+      "id": 99,
       "type": 3,
       "title": "PlantUML Server",
       "name": "plantuml-server",
@@ -3525,7 +3555,7 @@
       }
     },
     {
-      "id": 99,
+      "id": 100,
       "type": 3,
       "title": "PsiTransfer",
       "name": "psitransfer",
@@ -3560,7 +3590,7 @@
       }
     },
     {
-      "id": 100,
+      "id": 101,
       "type": 3,
       "title": "Pulse",
       "name": "pulse",
@@ -3586,7 +3616,7 @@
       }
     },
     {
-      "id": 101,
+      "id": 102,
       "type": 3,
       "title": "Readeck",
       "name": "readeck",
@@ -3612,7 +3642,7 @@
       }
     },
     {
-      "id": 102,
+      "id": 103,
       "type": 3,
       "title": "Reitti",
       "name": "reitti",
@@ -3643,7 +3673,7 @@
       }
     },
     {
-      "id": 103,
+      "id": 104,
       "type": 3,
       "title": "RSS-Bridge",
       "name": "rss-bridge",
@@ -3674,7 +3704,7 @@
       }
     },
     {
-      "id": 104,
+      "id": 105,
       "type": 3,
       "title": "RSSHub",
       "name": "rsshub",
@@ -3705,7 +3735,7 @@
       }
     },
     {
-      "id": 105,
+      "id": 106,
       "type": 3,
       "title": "RustFS",
       "name": "rustfs",
@@ -3746,7 +3776,7 @@
       }
     },
     {
-      "id": 106,
+      "id": 107,
       "type": 3,
       "title": "Rustrak",
       "name": "rustrak",
@@ -3810,7 +3840,7 @@
       }
     },
     {
-      "id": 107,
+      "id": 108,
       "type": 3,
       "title": "Ryot",
       "name": "ryot",
@@ -3857,7 +3887,7 @@
       }
     },
     {
-      "id": 108,
+      "id": 109,
       "type": 3,
       "title": "SearXNG",
       "name": "searxng",
@@ -3888,7 +3918,7 @@
       }
     },
     {
-      "id": 109,
+      "id": 110,
       "type": 3,
       "title": "Seerr",
       "name": "seerr",
@@ -3919,7 +3949,7 @@
       }
     },
     {
-      "id": 110,
+      "id": 111,
       "type": 3,
       "title": "Semaphore UI",
       "name": "semaphore",
@@ -3961,7 +3991,7 @@
       }
     },
     {
-      "id": 111,
+      "id": 112,
       "type": 3,
       "title": "SillyTavern",
       "name": "sillytavern",
@@ -3996,7 +4026,7 @@
       }
     },
     {
-      "id": 112,
+      "id": 113,
       "type": 3,
       "title": "SilverBullet",
       "name": "silverbullet",
@@ -4023,7 +4053,7 @@
       }
     },
     {
-      "id": 113,
+      "id": 114,
       "type": 3,
       "title": "SiYuan",
       "name": "siyuan",
@@ -4061,7 +4091,7 @@
       }
     },
     {
-      "id": 114,
+      "id": 115,
       "type": 3,
       "title": "SnapOtter",
       "name": "snapotter",
@@ -4093,7 +4123,7 @@
       }
     },
     {
-      "id": 115,
+      "id": 116,
       "type": 3,
       "title": "SnappyMail",
       "name": "snappymail",
@@ -4118,7 +4148,7 @@
       }
     },
     {
-      "id": 116,
+      "id": 117,
       "type": 3,
       "title": "Snipe-IT",
       "name": "snipe-it",
@@ -4165,7 +4195,7 @@
       }
     },
     {
-      "id": 117,
+      "id": 118,
       "type": 3,
       "title": "SparkyFitness",
       "name": "sparkyfitness",
@@ -4215,7 +4245,7 @@
       }
     },
     {
-      "id": 118,
+      "id": 119,
       "type": 3,
       "title": "Spliit",
       "name": "spliit",
@@ -4245,7 +4275,7 @@
       }
     },
     {
-      "id": 119,
+      "id": 120,
       "type": 3,
       "title": "Spoolman",
       "name": "spoolman",
@@ -4270,7 +4300,7 @@
       }
     },
     {
-      "id": 120,
+      "id": 121,
       "type": 3,
       "title": "Stirling PDF",
       "name": "stirling-pdf",
@@ -4306,7 +4336,7 @@
       }
     },
     {
-      "id": 121,
+      "id": 122,
       "type": 3,
       "title": "Super Productivity",
       "name": "super-productivity",
@@ -4332,7 +4362,7 @@
       }
     },
     {
-      "id": 122,
+      "id": 123,
       "type": 3,
       "title": "Sure",
       "name": "sure",
@@ -4367,7 +4397,7 @@
       }
     },
     {
-      "id": 123,
+      "id": 124,
       "type": 3,
       "title": "Syncthing",
       "name": "syncthing",
@@ -4410,7 +4440,7 @@
       }
     },
     {
-      "id": 124,
+      "id": 125,
       "type": 3,
       "title": "Tandoor Recipes",
       "name": "tandoor",
@@ -4451,7 +4481,7 @@
       }
     },
     {
-      "id": 125,
+      "id": 126,
       "type": 3,
       "title": "Teable",
       "name": "teable",
@@ -4493,7 +4523,7 @@
       }
     },
     {
-      "id": 126,
+      "id": 127,
       "type": 3,
       "title": "Teedy",
       "name": "teedy",
@@ -4524,7 +4554,7 @@
       }
     },
     {
-      "id": 127,
+      "id": 128,
       "type": 3,
       "title": "Termix",
       "name": "termix",
@@ -4550,7 +4580,7 @@
       }
     },
     {
-      "id": 128,
+      "id": 129,
       "type": 3,
       "title": "Tolgee",
       "name": "tolgee",
@@ -4586,7 +4616,7 @@
       }
     },
     {
-      "id": 129,
+      "id": 130,
       "type": 3,
       "title": "transfer.sh",
       "name": "transfer-sh",
@@ -4628,7 +4658,7 @@
       }
     },
     {
-      "id": 130,
+      "id": 131,
       "type": 3,
       "title": "TREK",
       "name": "trek",
@@ -4676,7 +4706,7 @@
       }
     },
     {
-      "id": 131,
+      "id": 132,
       "type": 3,
       "title": "Trilium Notes",
       "name": "trilium",
@@ -4702,7 +4732,7 @@
       }
     },
     {
-      "id": 132,
+      "id": 133,
       "type": 3,
       "title": "tududi",
       "name": "tududi",
@@ -4749,7 +4779,7 @@
       }
     },
     {
-      "id": 133,
+      "id": 134,
       "type": 3,
       "title": "Umami",
       "name": "umami",
@@ -4790,7 +4820,7 @@
       }
     },
     {
-      "id": 134,
+      "id": 135,
       "type": 3,
       "title": "Uptime Kuma",
       "name": "uptime-kuma",
@@ -4815,7 +4845,7 @@
       }
     },
     {
-      "id": 135,
+      "id": 136,
       "type": 3,
       "title": "Verdaccio",
       "name": "verdaccio",
@@ -4841,7 +4871,7 @@
       }
     },
     {
-      "id": 136,
+      "id": 137,
       "type": 3,
       "title": "Vestigo",
       "name": "vestigo",
@@ -4892,7 +4922,7 @@
       }
     },
     {
-      "id": 137,
+      "id": 138,
       "type": 3,
       "title": "Vikunja",
       "name": "vikunja",
@@ -4928,7 +4958,7 @@
       }
     },
     {
-      "id": 138,
+      "id": 139,
       "type": 3,
       "title": "Wakapi",
       "name": "wakapi",
@@ -4964,7 +4994,7 @@
       }
     },
     {
-      "id": 139,
+      "id": 140,
       "type": 3,
       "title": "Wallos",
       "name": "wallos",
@@ -4995,7 +5025,7 @@
       }
     },
     {
-      "id": 140,
+      "id": 141,
       "type": 3,
       "title": "Warracker",
       "name": "warracker",
@@ -5025,7 +5055,7 @@
       }
     },
     {
-      "id": 141,
+      "id": 142,
       "type": 3,
       "title": "Watcharr",
       "name": "watcharr",
@@ -5051,7 +5081,7 @@
       }
     },
     {
-      "id": 142,
+      "id": 143,
       "type": 3,
       "title": "WBO",
       "name": "wbo",
@@ -5077,7 +5107,44 @@
       }
     },
     {
-      "id": 143,
+      "id": 144,
+      "type": 3,
+      "title": "WordPress",
+      "name": "wordpress",
+      "description": "Website builder and blog that runs a good chunk of the web. Write posts and lay out pages in the browser, and there's a theme or plugin for nearly everything else. This one runs on MariaDB. Source: https://github.com/WordPress/WordPress",
+      "categories": [
+        "CMS",
+        "Web"
+      ],
+      "platform": "linux",
+      "logo": "https://avatars.githubusercontent.com/u/276006?s=256",
+      "restart_policy": "unless-stopped",
+      "env": [
+        {
+          "name": "WORDPRESS_DB_PASSWORD",
+          "label": "Database password (required)",
+          "description": "Keep it the same when you redeploy, or WordPress can't reach its database. Generate one with: openssl rand -hex 32"
+        },
+        {
+          "name": "WORDPRESS_UPLOAD_LIMIT",
+          "label": "Biggest upload",
+          "description": "Like 64M or 1G",
+          "default": "64M"
+        },
+        {
+          "name": "WORDPRESS_WEB_PORT",
+          "label": "Host port for the web UI",
+          "default": "8720"
+        }
+      ],
+      "note": "Fill in the <b>database password</b> before you deploy, since the stack won't start without it. Open <code>http://&lt;your-host&gt;:8720</code> (or whichever port you picked), pick a language and make your admin account. Whoever gets there first can do that, so don't leave it. Your dashboard is at <code>/wp-admin</code> after that.<br><br>WordPress remembers the address you set it up on and uses it in every link, so use the one you're keeping. To move it later, say to your own domain, change both addresses under Settings --&gt; General just before you switch, or you'll be sent back to the old one. If it's behind a reverse proxy with HTTPS, the proxy needs to send <code>X-Forwarded-Proto</code>.<br><br>WordPress keeps itself up to date, and you update themes and plugins from the dashboard. Redeploying only updates PHP and the web server.<br><br>It checks wordpress.org for updates, which tells them your site's address and what versions you're on. Profile pictures come from Gravatar, and you can turn those off under Settings --&gt; Discussion.<br><br>Your uploads, themes and plugins are in the <code>wordpress-data</code> volume, and your posts and settings are in <code>wordpress-db</code>, so back up both. Docs: <a href=\"https://wordpress.org/documentation/\" target=\"_blank\">wordpress.org/documentation</a>",
+      "repository": {
+        "url": "https://github.com/NotAFlightRisk/selfhosted-templates",
+        "stackfile": "apps/wordpress/compose.yml"
+      }
+    },
+    {
+      "id": 145,
       "type": 3,
       "title": "Yamtrack",
       "name": "yamtrack",
@@ -5114,7 +5181,7 @@
       }
     },
     {
-      "id": 144,
+      "id": 146,
       "type": 3,
       "title": "YOURLS",
       "name": "yourls",
@@ -5165,7 +5232,7 @@
       }
     },
     {
-      "id": 145,
+      "id": 147,
       "type": 3,
       "title": "Zipline",
       "name": "zipline",
