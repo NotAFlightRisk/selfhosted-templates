@@ -1,0 +1,20 @@
+services:
+  sftpgo:
+    image: drakkan/sftpgo:v2
+    restart: unless-stopped
+    ports:
+      - "${SFTPGO_WEB_PORT:-8740}:8080"
+      - "${SFTPGO_SFTP_PORT:-2022}:2022"
+    volumes:
+      - sftpgo-files:/srv/sftpgo
+      - sftpgo-data:/var/lib/sftpgo
+    healthcheck:
+      test: sftpgo ping
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+volumes:
+  sftpgo-files:
+  sftpgo-data:
