@@ -1302,6 +1302,37 @@
     {
       "id": 38,
       "type": 3,
+      "title": "Forgejo",
+      "name": "forgejo",
+      "description": "Host your own Git repos, with issues, pull requests, wikis, project boards and package registries, on something light enough for a small server. It started as a copy of Gitea, and is what Codeberg runs on. Source: https://codeberg.org/forgejo/forgejo",
+      "categories": [
+        "Development",
+        "Project Management"
+      ],
+      "platform": "linux",
+      "logo": "https://codeberg.org/forgejo/forgejo/raw/branch/forgejo/assets/logo.svg",
+      "restart_policy": "unless-stopped",
+      "env": [
+        {
+          "name": "FORGEJO_PORT",
+          "label": "Host port for the web UI",
+          "default": "3260"
+        },
+        {
+          "name": "FORGEJO_SSH_PORT",
+          "label": "Host port for Git over SSH",
+          "default": "2224"
+        }
+      ],
+      "note": "Open <code>http://&lt;your-host&gt;:3260</code> (or whichever port you picked) straight away, since whoever gets there first sets it up. Leave the database and the ports as they are, and check that the base URL is the address you'll really use. Then make your admin account under <b>Administrator account settings</b> at the bottom.<br><br>Nobody else can sign up unless you untick <b>Disable self-registration</b> on that page, but you can add people yourself later. Anyone who can reach it can see public repos without logging in, and there's a box to stop that too.<br><br>Git over SSH is on port 2224 (or whichever you picked), once you've added a key in your settings. If you move Forgejo to a new address later, add <code>FORGEJO__server__ROOT_URL</code> to the stack's environment variables, like <code>https://git.example.com/</code>, or the links will keep the old one.<br><br>This is their long-term version, 15, which gets fixes until July 2027. Repos, the database and settings are all in the <code>forgejo-data</code> volume. Forgejo Actions needs a runner, which isn't included. It looks up release.forgejo.org to check for new versions, unless you untick that during setup. Docs: <a href=\"https://forgejo.org/docs/v15.0/\" target=\"_blank\">forgejo.org/docs/v15.0</a>",
+      "repository": {
+        "url": "https://github.com/NotAFlightRisk/selfhosted-templates",
+        "stackfile": "apps/forgejo/compose.yml"
+      }
+    },
+    {
+      "id": 39,
+      "type": 3,
       "title": "FreshRSS",
       "name": "freshrss",
       "description": "RSS reader that collects your feeds and remembers what you've read. Has categories, filters, search, sharing and keyboard shortcuts, can scrape sites with no feed, and syncs with most of the RSS apps for phones and desktops. Source: https://github.com/FreshRSS/FreshRSS",
@@ -1326,7 +1357,7 @@
       }
     },
     {
-      "id": 39,
+      "id": 40,
       "type": 3,
       "title": "Gitea",
       "name": "gitea",
@@ -1357,7 +1388,7 @@
       }
     },
     {
-      "id": 40,
+      "id": 41,
       "type": 3,
       "title": "GLPI",
       "name": "glpi",
@@ -1388,7 +1419,7 @@
       }
     },
     {
-      "id": 41,
+      "id": 42,
       "type": 3,
       "title": "Gotify",
       "name": "gotify",
@@ -1425,7 +1456,7 @@
       }
     },
     {
-      "id": 42,
+      "id": 43,
       "type": 3,
       "title": "Grist",
       "name": "grist",
@@ -1456,7 +1487,7 @@
       }
     },
     {
-      "id": 43,
+      "id": 44,
       "type": 3,
       "title": "Halo",
       "name": "halo",
@@ -1493,7 +1524,7 @@
       }
     },
     {
-      "id": 44,
+      "id": 45,
       "type": 3,
       "title": "Healthchecks",
       "name": "healthchecks",
@@ -1556,7 +1587,7 @@
       }
     },
     {
-      "id": 45,
+      "id": 46,
       "type": 3,
       "title": "Homarr",
       "name": "homarr",
@@ -1586,7 +1617,7 @@
       }
     },
     {
-      "id": 46,
+      "id": 47,
       "type": 3,
       "title": "Homebox",
       "name": "homebox",
@@ -1622,7 +1653,7 @@
       }
     },
     {
-      "id": 47,
+      "id": 48,
       "type": 3,
       "title": "Homelable",
       "name": "homelable",
@@ -1664,7 +1695,7 @@
       }
     },
     {
-      "id": 48,
+      "id": 49,
       "type": 3,
       "title": "Jellystat",
       "name": "jellystat",
@@ -1700,7 +1731,7 @@
       }
     },
     {
-      "id": 49,
+      "id": 50,
       "type": 3,
       "title": "jotty·page",
       "name": "jotty",
@@ -1725,7 +1756,7 @@
       }
     },
     {
-      "id": 50,
+      "id": 51,
       "type": 3,
       "title": "JupyterLab",
       "name": "jupyterlab",
@@ -1751,7 +1782,7 @@
       }
     },
     {
-      "id": 51,
+      "id": 52,
       "type": 3,
       "title": "Kanboard",
       "name": "kanboard",
@@ -1777,7 +1808,7 @@
       }
     },
     {
-      "id": 52,
+      "id": 53,
       "type": 3,
       "title": "Kaneo",
       "name": "kaneo",
@@ -1818,7 +1849,7 @@
       }
     },
     {
-      "id": 53,
+      "id": 54,
       "type": 3,
       "title": "Karakeep",
       "name": "karakeep",
@@ -1865,7 +1896,7 @@
       }
     },
     {
-      "id": 54,
+      "id": 55,
       "type": 3,
       "title": "Kener",
       "name": "kener",
@@ -1900,7 +1931,7 @@
       }
     },
     {
-      "id": 55,
+      "id": 56,
       "type": 3,
       "title": "Kimai",
       "name": "kimai",
@@ -1942,7 +1973,7 @@
       }
     },
     {
-      "id": 56,
+      "id": 57,
       "type": 3,
       "title": "KitchenOwl",
       "name": "kitchenowl",
@@ -1973,7 +2004,7 @@
       }
     },
     {
-      "id": 57,
+      "id": 58,
       "type": 3,
       "title": "Langflow",
       "name": "langflow",
@@ -2010,7 +2041,7 @@
       }
     },
     {
-      "id": 58,
+      "id": 59,
       "type": 3,
       "title": "LibreChat",
       "name": "librechat",
@@ -2036,7 +2067,7 @@
       }
     },
     {
-      "id": 59,
+      "id": 60,
       "type": 3,
       "title": "LibreTranslate",
       "name": "libretranslate",
@@ -2068,7 +2099,7 @@
       }
     },
     {
-      "id": 60,
+      "id": 61,
       "type": 3,
       "title": "LinkAce",
       "name": "linkace",
@@ -2104,7 +2135,7 @@
       }
     },
     {
-      "id": 61,
+      "id": 62,
       "type": 3,
       "title": "linkding",
       "name": "linkding",
@@ -2140,7 +2171,7 @@
       }
     },
     {
-      "id": 62,
+      "id": 63,
       "type": 3,
       "title": "Linkwarden",
       "name": "linkwarden",
@@ -2196,7 +2227,7 @@
       }
     },
     {
-      "id": 63,
+      "id": 64,
       "type": 3,
       "title": "listmonk",
       "name": "listmonk",
@@ -2237,7 +2268,7 @@
       }
     },
     {
-      "id": 64,
+      "id": 65,
       "type": 3,
       "title": "Livebook",
       "name": "livebook",
@@ -2273,7 +2304,7 @@
       }
     },
     {
-      "id": 65,
+      "id": 66,
       "type": 3,
       "title": "Local Deep Research",
       "name": "local-deep-research",
@@ -2299,7 +2330,7 @@
       }
     },
     {
-      "id": 66,
+      "id": 67,
       "type": 3,
       "title": "LubeLogger",
       "name": "lubelogger",
@@ -2331,7 +2362,7 @@
       }
     },
     {
-      "id": 67,
+      "id": 68,
       "type": 3,
       "title": "Mail Archiver",
       "name": "mail-archiver",
@@ -2378,7 +2409,7 @@
       }
     },
     {
-      "id": 68,
+      "id": 69,
       "type": 3,
       "title": "Maintainerr",
       "name": "maintainerr",
@@ -2409,7 +2440,7 @@
       }
     },
     {
-      "id": 69,
+      "id": 70,
       "type": 3,
       "title": "marimo",
       "name": "marimo",
@@ -2445,7 +2476,7 @@
       }
     },
     {
-      "id": 70,
+      "id": 71,
       "type": 3,
       "title": "Mathesar",
       "name": "mathesar",
@@ -2476,7 +2507,7 @@
       }
     },
     {
-      "id": 71,
+      "id": 72,
       "type": 3,
       "title": "Mealie",
       "name": "mealie",
@@ -2513,7 +2544,7 @@
       }
     },
     {
-      "id": 72,
+      "id": 73,
       "type": 3,
       "title": "Memos",
       "name": "memos",
@@ -2538,7 +2569,7 @@
       }
     },
     {
-      "id": 73,
+      "id": 74,
       "type": 3,
       "title": "Mermaid Live Editor",
       "name": "mermaid-live-editor",
@@ -2564,7 +2595,7 @@
       }
     },
     {
-      "id": 74,
+      "id": 75,
       "type": 3,
       "title": "Miniflux",
       "name": "miniflux",
@@ -2627,7 +2658,7 @@
       }
     },
     {
-      "id": 75,
+      "id": 76,
       "type": 3,
       "title": "MyIP",
       "name": "myip",
@@ -2658,7 +2689,7 @@
       }
     },
     {
-      "id": 76,
+      "id": 77,
       "type": 3,
       "title": "n8n",
       "name": "n8n",
@@ -2716,7 +2747,7 @@
       }
     },
     {
-      "id": 77,
+      "id": 78,
       "type": 3,
       "title": "NocoBase",
       "name": "nocobase",
@@ -2752,7 +2783,7 @@
       }
     },
     {
-      "id": 78,
+      "id": 79,
       "type": 3,
       "title": "NocoDB",
       "name": "nocodb",
@@ -2794,7 +2825,7 @@
       }
     },
     {
-      "id": 79,
+      "id": 80,
       "type": 3,
       "title": "Node-RED",
       "name": "node-red",
@@ -2837,7 +2868,7 @@
       }
     },
     {
-      "id": 80,
+      "id": 81,
       "type": 3,
       "title": "NodeBB",
       "name": "nodebb",
@@ -2868,7 +2899,7 @@
       }
     },
     {
-      "id": 81,
+      "id": 82,
       "type": 3,
       "title": "Nogon",
       "name": "nogon",
@@ -2904,7 +2935,7 @@
       }
     },
     {
-      "id": 82,
+      "id": 83,
       "type": 3,
       "title": "NoteDiscovery",
       "name": "notediscovery",
@@ -2940,7 +2971,7 @@
       }
     },
     {
-      "id": 83,
+      "id": 84,
       "type": 3,
       "title": "ntfy",
       "name": "ntfy",
@@ -2999,7 +3030,7 @@
       }
     },
     {
-      "id": 84,
+      "id": 85,
       "type": 3,
       "title": "OmniTools",
       "name": "omnitools",
@@ -3026,7 +3057,7 @@
       }
     },
     {
-      "id": 85,
+      "id": 86,
       "type": 3,
       "title": "OneDev",
       "name": "onedev",
@@ -3057,7 +3088,7 @@
       }
     },
     {
-      "id": 86,
+      "id": 87,
       "type": 3,
       "title": "Open Notebook",
       "name": "open-notebook",
@@ -3099,7 +3130,7 @@
       }
     },
     {
-      "id": 87,
+      "id": 88,
       "type": 3,
       "title": "Opengist",
       "name": "opengist",
@@ -3130,7 +3161,7 @@
       }
     },
     {
-      "id": 88,
+      "id": 89,
       "type": 3,
       "title": "openGym",
       "name": "opengym",
@@ -3161,7 +3192,7 @@
       }
     },
     {
-      "id": 89,
+      "id": 90,
       "type": 3,
       "title": "OpenList",
       "name": "openlist",
@@ -3188,7 +3219,7 @@
       }
     },
     {
-      "id": 90,
+      "id": 91,
       "type": 3,
       "title": "Paperless-AI",
       "name": "paperless-ai",
@@ -3214,7 +3245,7 @@
       }
     },
     {
-      "id": 91,
+      "id": 92,
       "type": 3,
       "title": "Paperless-ngx",
       "name": "paperless-ngx",
@@ -3262,7 +3293,7 @@
       }
     },
     {
-      "id": 92,
+      "id": 93,
       "type": 3,
       "title": "Papra",
       "name": "papra",
@@ -3298,7 +3329,7 @@
       }
     },
     {
-      "id": 93,
+      "id": 94,
       "type": 3,
       "title": "Part-DB",
       "name": "part-db",
@@ -3333,7 +3364,7 @@
       }
     },
     {
-      "id": 94,
+      "id": 95,
       "type": 3,
       "title": "Password Pusher",
       "name": "password-pusher",
@@ -3369,7 +3400,7 @@
       }
     },
     {
-      "id": 95,
+      "id": 96,
       "type": 3,
       "title": "phpIPAM",
       "name": "phpipam",
@@ -3406,7 +3437,7 @@
       }
     },
     {
-      "id": 96,
+      "id": 97,
       "type": 3,
       "title": "PicoShare",
       "name": "picoshare",
@@ -3436,7 +3467,7 @@
       }
     },
     {
-      "id": 97,
+      "id": 98,
       "type": 3,
       "title": "Pinry",
       "name": "pinry",
@@ -3477,7 +3508,7 @@
       }
     },
     {
-      "id": 98,
+      "id": 99,
       "type": 3,
       "title": "PLANKA",
       "name": "planka",
@@ -3529,7 +3560,7 @@
       }
     },
     {
-      "id": 99,
+      "id": 100,
       "type": 3,
       "title": "PlantUML Server",
       "name": "plantuml-server",
@@ -3555,7 +3586,7 @@
       }
     },
     {
-      "id": 100,
+      "id": 101,
       "type": 3,
       "title": "PsiTransfer",
       "name": "psitransfer",
@@ -3590,7 +3621,7 @@
       }
     },
     {
-      "id": 101,
+      "id": 102,
       "type": 3,
       "title": "Pulse",
       "name": "pulse",
@@ -3616,7 +3647,7 @@
       }
     },
     {
-      "id": 102,
+      "id": 103,
       "type": 3,
       "title": "Readeck",
       "name": "readeck",
@@ -3642,7 +3673,7 @@
       }
     },
     {
-      "id": 103,
+      "id": 104,
       "type": 3,
       "title": "Reitti",
       "name": "reitti",
@@ -3673,7 +3704,7 @@
       }
     },
     {
-      "id": 104,
+      "id": 105,
       "type": 3,
       "title": "RSS-Bridge",
       "name": "rss-bridge",
@@ -3704,7 +3735,7 @@
       }
     },
     {
-      "id": 105,
+      "id": 106,
       "type": 3,
       "title": "RSSHub",
       "name": "rsshub",
@@ -3735,7 +3766,7 @@
       }
     },
     {
-      "id": 106,
+      "id": 107,
       "type": 3,
       "title": "RustFS",
       "name": "rustfs",
@@ -3776,7 +3807,7 @@
       }
     },
     {
-      "id": 107,
+      "id": 108,
       "type": 3,
       "title": "Rustrak",
       "name": "rustrak",
@@ -3840,7 +3871,7 @@
       }
     },
     {
-      "id": 108,
+      "id": 109,
       "type": 3,
       "title": "Ryot",
       "name": "ryot",
@@ -3887,7 +3918,7 @@
       }
     },
     {
-      "id": 109,
+      "id": 110,
       "type": 3,
       "title": "SearXNG",
       "name": "searxng",
@@ -3918,7 +3949,7 @@
       }
     },
     {
-      "id": 110,
+      "id": 111,
       "type": 3,
       "title": "Seerr",
       "name": "seerr",
@@ -3949,7 +3980,7 @@
       }
     },
     {
-      "id": 111,
+      "id": 112,
       "type": 3,
       "title": "Semaphore UI",
       "name": "semaphore",
@@ -3991,7 +4022,7 @@
       }
     },
     {
-      "id": 112,
+      "id": 113,
       "type": 3,
       "title": "SFTPGo",
       "name": "sftpgo",
@@ -4022,7 +4053,7 @@
       }
     },
     {
-      "id": 113,
+      "id": 114,
       "type": 3,
       "title": "SillyTavern",
       "name": "sillytavern",
@@ -4057,7 +4088,7 @@
       }
     },
     {
-      "id": 114,
+      "id": 115,
       "type": 3,
       "title": "SilverBullet",
       "name": "silverbullet",
@@ -4084,7 +4115,7 @@
       }
     },
     {
-      "id": 115,
+      "id": 116,
       "type": 3,
       "title": "SiYuan",
       "name": "siyuan",
@@ -4122,7 +4153,7 @@
       }
     },
     {
-      "id": 116,
+      "id": 117,
       "type": 3,
       "title": "SnapOtter",
       "name": "snapotter",
@@ -4154,7 +4185,7 @@
       }
     },
     {
-      "id": 117,
+      "id": 118,
       "type": 3,
       "title": "SnappyMail",
       "name": "snappymail",
@@ -4179,7 +4210,7 @@
       }
     },
     {
-      "id": 118,
+      "id": 119,
       "type": 3,
       "title": "Snipe-IT",
       "name": "snipe-it",
@@ -4226,7 +4257,7 @@
       }
     },
     {
-      "id": 119,
+      "id": 120,
       "type": 3,
       "title": "SparkyFitness",
       "name": "sparkyfitness",
@@ -4276,7 +4307,7 @@
       }
     },
     {
-      "id": 120,
+      "id": 121,
       "type": 3,
       "title": "Spliit",
       "name": "spliit",
@@ -4306,7 +4337,7 @@
       }
     },
     {
-      "id": 121,
+      "id": 122,
       "type": 3,
       "title": "Spoolman",
       "name": "spoolman",
@@ -4331,7 +4362,7 @@
       }
     },
     {
-      "id": 122,
+      "id": 123,
       "type": 3,
       "title": "Stirling PDF",
       "name": "stirling-pdf",
@@ -4367,7 +4398,7 @@
       }
     },
     {
-      "id": 123,
+      "id": 124,
       "type": 3,
       "title": "Super Productivity",
       "name": "super-productivity",
@@ -4393,7 +4424,7 @@
       }
     },
     {
-      "id": 124,
+      "id": 125,
       "type": 3,
       "title": "Sure",
       "name": "sure",
@@ -4428,7 +4459,7 @@
       }
     },
     {
-      "id": 125,
+      "id": 126,
       "type": 3,
       "title": "Syncthing",
       "name": "syncthing",
@@ -4471,7 +4502,7 @@
       }
     },
     {
-      "id": 126,
+      "id": 127,
       "type": 3,
       "title": "Tandoor Recipes",
       "name": "tandoor",
@@ -4512,7 +4543,7 @@
       }
     },
     {
-      "id": 127,
+      "id": 128,
       "type": 3,
       "title": "Teable",
       "name": "teable",
@@ -4554,7 +4585,7 @@
       }
     },
     {
-      "id": 128,
+      "id": 129,
       "type": 3,
       "title": "Teedy",
       "name": "teedy",
@@ -4585,7 +4616,7 @@
       }
     },
     {
-      "id": 129,
+      "id": 130,
       "type": 3,
       "title": "Termix",
       "name": "termix",
@@ -4611,7 +4642,7 @@
       }
     },
     {
-      "id": 130,
+      "id": 131,
       "type": 3,
       "title": "Tolgee",
       "name": "tolgee",
@@ -4647,7 +4678,7 @@
       }
     },
     {
-      "id": 131,
+      "id": 132,
       "type": 3,
       "title": "transfer.sh",
       "name": "transfer-sh",
@@ -4689,7 +4720,7 @@
       }
     },
     {
-      "id": 132,
+      "id": 133,
       "type": 3,
       "title": "TREK",
       "name": "trek",
@@ -4737,7 +4768,7 @@
       }
     },
     {
-      "id": 133,
+      "id": 134,
       "type": 3,
       "title": "Trilium Notes",
       "name": "trilium",
@@ -4763,7 +4794,7 @@
       }
     },
     {
-      "id": 134,
+      "id": 135,
       "type": 3,
       "title": "tududi",
       "name": "tududi",
@@ -4810,7 +4841,7 @@
       }
     },
     {
-      "id": 135,
+      "id": 136,
       "type": 3,
       "title": "Umami",
       "name": "umami",
@@ -4851,7 +4882,7 @@
       }
     },
     {
-      "id": 136,
+      "id": 137,
       "type": 3,
       "title": "Uptime Kuma",
       "name": "uptime-kuma",
@@ -4876,7 +4907,7 @@
       }
     },
     {
-      "id": 137,
+      "id": 138,
       "type": 3,
       "title": "Verdaccio",
       "name": "verdaccio",
@@ -4902,7 +4933,7 @@
       }
     },
     {
-      "id": 138,
+      "id": 139,
       "type": 3,
       "title": "Vestigo",
       "name": "vestigo",
@@ -4953,7 +4984,7 @@
       }
     },
     {
-      "id": 139,
+      "id": 140,
       "type": 3,
       "title": "Vikunja",
       "name": "vikunja",
@@ -4989,7 +5020,7 @@
       }
     },
     {
-      "id": 140,
+      "id": 141,
       "type": 3,
       "title": "Wakapi",
       "name": "wakapi",
@@ -5025,7 +5056,7 @@
       }
     },
     {
-      "id": 141,
+      "id": 142,
       "type": 3,
       "title": "Wallos",
       "name": "wallos",
@@ -5056,7 +5087,7 @@
       }
     },
     {
-      "id": 142,
+      "id": 143,
       "type": 3,
       "title": "Warracker",
       "name": "warracker",
@@ -5086,7 +5117,7 @@
       }
     },
     {
-      "id": 143,
+      "id": 144,
       "type": 3,
       "title": "Watcharr",
       "name": "watcharr",
@@ -5112,7 +5143,7 @@
       }
     },
     {
-      "id": 144,
+      "id": 145,
       "type": 3,
       "title": "WBO",
       "name": "wbo",
@@ -5138,7 +5169,7 @@
       }
     },
     {
-      "id": 145,
+      "id": 146,
       "type": 3,
       "title": "WordPress",
       "name": "wordpress",
@@ -5175,7 +5206,7 @@
       }
     },
     {
-      "id": 146,
+      "id": 147,
       "type": 3,
       "title": "Yamtrack",
       "name": "yamtrack",
@@ -5212,7 +5243,7 @@
       }
     },
     {
-      "id": 147,
+      "id": 148,
       "type": 3,
       "title": "YOURLS",
       "name": "yourls",
@@ -5263,7 +5294,7 @@
       }
     },
     {
-      "id": 148,
+      "id": 149,
       "type": 3,
       "title": "Zipline",
       "name": "zipline",
