@@ -3921,6 +3921,48 @@
     {
       "id": 110,
       "type": 3,
+      "title": "Semaphore UI",
+      "name": "semaphore",
+      "description": "Web UI for Ansible, Terraform, OpenTofu and shell scripts. Point it at a Git repo, then run things with a click or on a schedule, and see the logs of every run. Your team can use it without seeing the SSH keys and passwords. Source: https://github.com/semaphoreui/semaphore",
+      "categories": [
+        "Automation",
+        "Development"
+      ],
+      "platform": "linux",
+      "logo": "https://raw.githubusercontent.com/semaphoreui/semaphore/develop/web/public/favicon.svg",
+      "restart_policy": "unless-stopped",
+      "env": [
+        {
+          "name": "SEMAPHORE_ADMIN",
+          "label": "Admin username",
+          "default": "admin"
+        },
+        {
+          "name": "SEMAPHORE_ADMIN_PASSWORD",
+          "label": "Admin password (required)",
+          "description": "Only used the first time it starts. After that, change it in Semaphore. Pick a long one, or generate it with: openssl rand -hex 16"
+        },
+        {
+          "name": "SEMAPHORE_SCHEDULE_TIMEZONE",
+          "label": "Time zone for schedules",
+          "description": "Like Europe/London",
+          "default": "UTC"
+        },
+        {
+          "name": "SEMAPHORE_WEB_PORT",
+          "label": "Host port for the web UI",
+          "default": "3850"
+        }
+      ],
+      "note": "Fill in the <b>admin password</b> before you deploy, since the stack won't start without it. Open <code>http://&lt;your-host&gt;:3850</code> (or whichever port you picked) and log in with the admin username and password you set. They only count the first time it starts, so to change the password later, do it in Semaphore. It offers to make a demo project, which is a quick way to see how it all fits together.<br><br>Your playbooks and scripts come from a Git repo, so add that first, then a key for it if it's private. Ansible, Terraform, OpenTofu and Terragrunt are already in there. Tasks run inside the Semaphore container, so <code>localhost</code> is the container and not your host. To manage your host, add it to an inventory by its IP, with an SSH key.<br><br>This has the keys to your servers, so don't put it on the open internet, and use HTTPS if you're getting to it from outside. A few extras, like runners for a single project, need a paid licence.<br><br>Your projects are in the <code>semaphore-data</code> volume, and the key that unlocks their saved passwords is in <code>semaphore-config</code>. You need both to restore a backup. Docs: <a href=\"https://semaphoreui.com/docs/\" target=\"_blank\">semaphoreui.com/docs</a>",
+      "repository": {
+        "url": "https://github.com/NotAFlightRisk/selfhosted-templates",
+        "stackfile": "apps/semaphore/compose.yml"
+      }
+    },
+    {
+      "id": 111,
+      "type": 3,
       "title": "SillyTavern",
       "name": "sillytavern",
       "description": "Chat frontend for LLMs, built for character roleplay and long-running stories: character cards, group chats, lorebooks, prompt presets and extensions, with OpenAI, Claude, Gemini, OpenRouter, Ollama, KoboldCpp and plenty more as the backend. Source: https://github.com/SillyTavern/SillyTavern",
@@ -3954,7 +3996,7 @@
       }
     },
     {
-      "id": 111,
+      "id": 112,
       "type": 3,
       "title": "SilverBullet",
       "name": "silverbullet",
@@ -3981,7 +4023,7 @@
       }
     },
     {
-      "id": 112,
+      "id": 113,
       "type": 3,
       "title": "SiYuan",
       "name": "siyuan",
@@ -4019,7 +4061,7 @@
       }
     },
     {
-      "id": 113,
+      "id": 114,
       "type": 3,
       "title": "SnapOtter",
       "name": "snapotter",
@@ -4051,7 +4093,7 @@
       }
     },
     {
-      "id": 114,
+      "id": 115,
       "type": 3,
       "title": "SnappyMail",
       "name": "snappymail",
@@ -4076,7 +4118,7 @@
       }
     },
     {
-      "id": 115,
+      "id": 116,
       "type": 3,
       "title": "Snipe-IT",
       "name": "snipe-it",
@@ -4123,7 +4165,7 @@
       }
     },
     {
-      "id": 116,
+      "id": 117,
       "type": 3,
       "title": "SparkyFitness",
       "name": "sparkyfitness",
@@ -4173,7 +4215,7 @@
       }
     },
     {
-      "id": 117,
+      "id": 118,
       "type": 3,
       "title": "Spliit",
       "name": "spliit",
@@ -4203,7 +4245,7 @@
       }
     },
     {
-      "id": 118,
+      "id": 119,
       "type": 3,
       "title": "Spoolman",
       "name": "spoolman",
@@ -4228,7 +4270,7 @@
       }
     },
     {
-      "id": 119,
+      "id": 120,
       "type": 3,
       "title": "Stirling PDF",
       "name": "stirling-pdf",
@@ -4264,7 +4306,7 @@
       }
     },
     {
-      "id": 120,
+      "id": 121,
       "type": 3,
       "title": "Super Productivity",
       "name": "super-productivity",
@@ -4290,7 +4332,7 @@
       }
     },
     {
-      "id": 121,
+      "id": 122,
       "type": 3,
       "title": "Sure",
       "name": "sure",
@@ -4325,7 +4367,7 @@
       }
     },
     {
-      "id": 122,
+      "id": 123,
       "type": 3,
       "title": "Syncthing",
       "name": "syncthing",
@@ -4368,7 +4410,7 @@
       }
     },
     {
-      "id": 123,
+      "id": 124,
       "type": 3,
       "title": "Tandoor Recipes",
       "name": "tandoor",
@@ -4409,7 +4451,7 @@
       }
     },
     {
-      "id": 124,
+      "id": 125,
       "type": 3,
       "title": "Teable",
       "name": "teable",
@@ -4451,7 +4493,7 @@
       }
     },
     {
-      "id": 125,
+      "id": 126,
       "type": 3,
       "title": "Teedy",
       "name": "teedy",
@@ -4482,7 +4524,7 @@
       }
     },
     {
-      "id": 126,
+      "id": 127,
       "type": 3,
       "title": "Termix",
       "name": "termix",
@@ -4508,7 +4550,7 @@
       }
     },
     {
-      "id": 127,
+      "id": 128,
       "type": 3,
       "title": "Tolgee",
       "name": "tolgee",
@@ -4544,7 +4586,7 @@
       }
     },
     {
-      "id": 128,
+      "id": 129,
       "type": 3,
       "title": "transfer.sh",
       "name": "transfer-sh",
@@ -4586,7 +4628,7 @@
       }
     },
     {
-      "id": 129,
+      "id": 130,
       "type": 3,
       "title": "TREK",
       "name": "trek",
@@ -4634,7 +4676,7 @@
       }
     },
     {
-      "id": 130,
+      "id": 131,
       "type": 3,
       "title": "Trilium Notes",
       "name": "trilium",
@@ -4660,7 +4702,7 @@
       }
     },
     {
-      "id": 131,
+      "id": 132,
       "type": 3,
       "title": "tududi",
       "name": "tududi",
@@ -4707,7 +4749,7 @@
       }
     },
     {
-      "id": 132,
+      "id": 133,
       "type": 3,
       "title": "Umami",
       "name": "umami",
@@ -4748,7 +4790,7 @@
       }
     },
     {
-      "id": 133,
+      "id": 134,
       "type": 3,
       "title": "Uptime Kuma",
       "name": "uptime-kuma",
@@ -4773,7 +4815,7 @@
       }
     },
     {
-      "id": 134,
+      "id": 135,
       "type": 3,
       "title": "Verdaccio",
       "name": "verdaccio",
@@ -4799,7 +4841,7 @@
       }
     },
     {
-      "id": 135,
+      "id": 136,
       "type": 3,
       "title": "Vestigo",
       "name": "vestigo",
@@ -4850,7 +4892,7 @@
       }
     },
     {
-      "id": 136,
+      "id": 137,
       "type": 3,
       "title": "Vikunja",
       "name": "vikunja",
@@ -4886,7 +4928,7 @@
       }
     },
     {
-      "id": 137,
+      "id": 138,
       "type": 3,
       "title": "Wakapi",
       "name": "wakapi",
@@ -4922,7 +4964,7 @@
       }
     },
     {
-      "id": 138,
+      "id": 139,
       "type": 3,
       "title": "Wallos",
       "name": "wallos",
@@ -4953,7 +4995,7 @@
       }
     },
     {
-      "id": 139,
+      "id": 140,
       "type": 3,
       "title": "Warracker",
       "name": "warracker",
@@ -4983,7 +5025,7 @@
       }
     },
     {
-      "id": 140,
+      "id": 141,
       "type": 3,
       "title": "Watcharr",
       "name": "watcharr",
@@ -5009,7 +5051,7 @@
       }
     },
     {
-      "id": 141,
+      "id": 142,
       "type": 3,
       "title": "WBO",
       "name": "wbo",
@@ -5035,7 +5077,7 @@
       }
     },
     {
-      "id": 142,
+      "id": 143,
       "type": 3,
       "title": "Yamtrack",
       "name": "yamtrack",
@@ -5072,7 +5114,7 @@
       }
     },
     {
-      "id": 143,
+      "id": 144,
       "type": 3,
       "title": "YOURLS",
       "name": "yourls",
@@ -5123,7 +5165,7 @@
       }
     },
     {
-      "id": 144,
+      "id": 145,
       "type": 3,
       "title": "Zipline",
       "name": "zipline",
