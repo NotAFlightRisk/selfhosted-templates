@@ -147,6 +147,10 @@
     "hash": "bc4837c2a6bf8324b250ed7b4c7d3955cb4c8dfa05e79bc30e1e69376bd2ed3f",
     "version": 4
   },
+  "forgejo": {
+    "hash": "c9ed70d181abe2eedff6f54e678dbc82dd17308c9077718f7acd8d63a4e351a3",
+    "version": 1
+  },
   "freshrss": {
     "hash": "438266805c685581cb39a81e4d40390763f99f76fe844e260d2e61d74fdc7fd3",
     "version": 1

@@ -1,0 +1,43 @@
+manifestVersion: 1.1
+id: selfhosted-forgejo
+name: Forgejo
+tagline: Community-run Git server, with issues and pull requests
+icon: https://codeberg.org/forgejo/forgejo/raw/branch/forgejo/assets/logo.svg
+category: developer
+version: 15-964b34a
+port: 23260
+path: ''
+description: |-
+  Host your own Git repos, with issues, pull requests, wikis, project boards and package registries, on something light enough for a small server. It started as a copy of Gitea, and is what Codeberg runs on.
+
+  Open `http://umbrel.local:23260` straight away, since whoever gets there first sets it up. Leave the database and the ports as they are, and check that the base URL is the address you'll really use. Then make your admin account under **Administrator account settings** at the bottom.
+
+  Nobody else can sign up unless you untick **Disable self-registration** on that page, but you can add people yourself later. Anyone who can reach it can see public repos without logging in, and there's a box to stop that too.
+
+  Git over SSH is on port 2224 (or whichever you picked), once you've added a key in your settings. If you move Forgejo to a new address later, add `FORGEJO__server__ROOT_URL` to its environment variables, like `https://git.example.com/`, or the links will keep the old one.
+
+  This is their long-term version, 15, which gets fixes until July 2027. Repos, the database and settings are all in the `forgejo-data` folder. Forgejo Actions needs a runner, which isn't included. It looks up release.forgejo.org to check for new versions, unless you untick that during setup.
+
+  Umbrel asks for your Umbrel password before it opens an app. To let other people or other apps in, right-click its icon, open Settings and turn off **Require Umbrel login**. Its environment variables are in there too, under Advanced.
+
+  Docs: https://forgejo.org/docs/v15.0/
+developer: forgejo
+website: https://selfhosted-templates.peng.ly/forgejo
+repo: https://codeberg.org/forgejo/forgejo
+support: https://github.com/NotAFlightRisk/selfhosted-templates/issues
+gallery: []
+dependencies: []
+releaseNotes: ''
+storage:
+  dataRoot: data
+environment:
+  - name: FORGEJO__server__SSH_PORT
+    services:
+      - forgejo
+    default: '2224'
+    note: Host port for Git over SSH.
+  - name: FORGEJO__server__ROOT_URL
+    services:
+      - forgejo
+    default: ''
+    note: Address you'll open it on. Like https://git.example.com/. Only for moving it to a new address after it's set up.

@@ -1,0 +1,41 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "forgejo",
+  "available": true,
+  "name": "Forgejo",
+  "tipi_version": 1,
+  "version": "15",
+  "short_desc": "Community-run Git server, with issues and pull requests",
+  "author": "forgejo",
+  "source": "https://codeberg.org/forgejo/forgejo",
+  "website": "https://selfhosted-templates.peng.ly/forgejo",
+  "categories": [
+    "development",
+    "utilities"
+  ],
+  "port": 3260,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": [
+    {
+      "env_variable": "FORGEJO_SSH_PORT",
+      "label": "Host port for Git over SSH",
+      "type": "text",
+      "required": false,
+      "default": "2224"
+    },
+    {
+      "env_variable": "FORGEJO__server__ROOT_URL",
+      "label": "Address you'll open it on",
+      "type": "text",
+      "required": false,
+      "hint": "Like https://git.example.com/. Only for moving it to a new address after it's set up. This is FORGEJO__server__ROOT_URL in the notes."
+    }
+  ]
+}

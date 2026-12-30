@@ -14,6 +14,7 @@
   "chrisvel/tududi:latest": "sha256:7cc68f9ec7c0ce2ed5e99622b6b4d7419288463853aeae9970dbeb8fb7a78f81",
   "cloudreve/cloudreve:v4": "sha256:a71c51548f8c6795cd4d9a7a069768a3ffccf7494003bd05594f683a25232deb",
   "clusterzx/paperless-ai:latest": "sha256:6f8af41aa7dfd05ada62101ea409d7ebaa222b058e8a51f5eeaa79aa0eb6b293",
+  "codeberg.org/forgejo/forgejo:15": "sha256:bdd1a2a2f684d323e865dfcfa0344ce2c84a9b2a0565b7721d18b1ca79080749",
   "codeberg.org/readeck/readeck:latest": "sha256:1bc8b0ad2c43fff8bababce4b586e5eaa1a0ad835abdbfadeeaef3330956d90d",
   "codewithcj/sparkyfitness:latest": "sha256:5678987c437a6b4eee5b1a129072f2d83c19df026b33d4d14f9c938c32e39291",
   "codewithcj/sparkyfitness_server:latest": "sha256:203328fd7aaf8c50af13a0900ce5c72735749e27ec6a1173b9c1631a8fbf17c7",
