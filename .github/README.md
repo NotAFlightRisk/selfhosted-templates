@@ -18,13 +18,13 @@ Find your platform, paste in the URL, and the apps show up in its list. If you n
 <!-- platforms -->
 | Platform | Apps | Where to go | What to paste |
 | --- | --- | --- | --- |
-| [Portainer](https://selfhosted-templates.peng.ly/portainer) | 151 | Settings --> App Templates | `https://selfhosted-templates.peng.ly/templates.json` |
-| [Dockhand](https://selfhosted-templates.peng.ly/dockhand) | 151 | Templates --> Sources --> Add source | `https://selfhosted-templates.peng.ly/templates.json` |
-| [Arcane](https://selfhosted-templates.peng.ly/arcane) | 151 | Templates --> Registries --> Add Registry | `https://selfhosted-templates.peng.ly/arcane.json` |
-| [Dokploy](https://selfhosted-templates.peng.ly/dokploy) | 151 | Create --> Template --> Template source | `https://selfhosted-templates.peng.ly/dokploy` |
-| [CapRover](https://selfhosted-templates.peng.ly/caprover) | 145 | Apps --> Create App --> One-Click App | `https://selfhosted-templates.peng.ly/caprover` |
-| [Runtipi](https://selfhosted-templates.peng.ly/runtipi) | 150 | Settings --> App Stores --> Add appstore | `https://selfhosted-templates.peng.ly/runtipi.git` |
-| [Umbrel](https://selfhosted-templates.peng.ly/umbrel) | 150 | App Store --> three dots --> Community App Stores | `https://selfhosted-templates.peng.ly/umbrel.git` |
+| [Portainer](https://selfhosted-templates.peng.ly/portainer) | 152 | Settings --> App Templates | `https://selfhosted-templates.peng.ly/templates.json` |
+| [Dockhand](https://selfhosted-templates.peng.ly/dockhand) | 152 | Templates --> Sources --> Add source | `https://selfhosted-templates.peng.ly/templates.json` |
+| [Arcane](https://selfhosted-templates.peng.ly/arcane) | 152 | Templates --> Registries --> Add Registry | `https://selfhosted-templates.peng.ly/arcane.json` |
+| [Dokploy](https://selfhosted-templates.peng.ly/dokploy) | 152 | Create --> Template --> Template source | `https://selfhosted-templates.peng.ly/dokploy` |
+| [CapRover](https://selfhosted-templates.peng.ly/caprover) | 146 | Apps --> Create App --> One-Click App | `https://selfhosted-templates.peng.ly/caprover` |
+| [Runtipi](https://selfhosted-templates.peng.ly/runtipi) | 151 | Settings --> App Stores --> Add appstore | `https://selfhosted-templates.peng.ly/runtipi.git` |
+| [Umbrel](https://selfhosted-templates.peng.ly/umbrel) | 151 | App Store --> three dots --> Community App Stores | `https://selfhosted-templates.peng.ly/umbrel.git` |
 | [ZimaOS](https://selfhosted-templates.peng.ly/zimaos) | 61 | App Store --> gear by Community store --> + | `https://selfhosted-templates.peng.ly/zimaos/store.json` |
 | [CasaOS](https://selfhosted-templates.peng.ly/casaos) | 61 | App Store --> number of apps (top right) --> More apps | `https://selfhosted-templates.peng.ly/casaos.zip` |
 <!-- /platforms -->
@@ -104,6 +104,7 @@ The `.env` starts with how to get going, then says what each setting is for. Fil
 | <img src="https://raw.githubusercontent.com/dullage/flatnotes/develop/client/assets/apple-touch-icon.png" width="16" alt="" /> [flatnotes](https://github.com/dullage/flatnotes) | Notes app that's just a folder of Markdown files | ZimaOS, CasaOS |
 | <img src="https://codeberg.org/forgejo/forgejo/raw/branch/forgejo/assets/logo.svg" width="16" alt="" /> [Forgejo](https://codeberg.org/forgejo/forgejo) | Community-run Git server, with issues and pull requests |  |
 | <img src="https://raw.githubusercontent.com/FreshRSS/FreshRSS/edge/p/themes/icons/favicon-256.png" width="16" alt="" /> [FreshRSS](https://github.com/FreshRSS/FreshRSS) | Read all your RSS feeds in one place |  |
+| <img src="https://avatars.githubusercontent.com/u/2178663?s=256" width="16" alt="" /> [Ghost](https://github.com/TryGhost/Ghost) | Publish a blog, and email it out to your subscribers | ZimaOS, CasaOS |
 | <img src="https://raw.githubusercontent.com/go-gitea/gitea/main/assets/logo.svg" width="16" alt="" /> [Gitea](https://github.com/go-gitea/gitea) | Host your own Git repos, with issues and pull requests |  |
 | <img src="https://avatars.githubusercontent.com/u/13361707?s=256" width="16" alt="" /> [GLPI](https://github.com/glpi-project/glpi) | Keep track of IT kit and handle support tickets | ZimaOS, CasaOS |
 | <img src="https://raw.githubusercontent.com/gotify/server/master/ui/public/static/mstile-310x310.png" width="16" alt="" /> [Gotify](https://github.com/gotify/server) | Send yourself messages from scripts, servers and apps | ZimaOS, CasaOS |
