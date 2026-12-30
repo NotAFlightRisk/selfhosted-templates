@@ -287,6 +287,10 @@
     "hash": "c76d180c0c1f5f654e8a2f4070c8f817c5246c81665e928d022d319b31949f67",
     "version": 4
   },
+  "matomo": {
+    "hash": "5721418b5df25d6e842d4ede0618c1df35549dff52c6a2502064100aae73348f",
+    "version": 1
+  },
   "mealie": {
     "hash": "604290449839420da0119344718110a1a1c7a0297fdf5050bf84d7a22c573a28",
     "version": 1
