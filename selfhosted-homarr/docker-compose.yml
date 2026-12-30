@@ -1,0 +1,14 @@
+services:
+  app_proxy:
+    environment:
+      APP_HOST: selfhosted-homarr_homarr_1
+      APP_PORT: 7575
+  homarr:
+    image: ghcr.io/homarr-labs/homarr:v2@sha256:b0b3ce2b5c025331b78c899938eefc56e073bfe973cb387a0d44957cf60ef33a
+    restart: unless-stopped
+    environment:
+      SECRET_ENCRYPTION_KEY: ${HOMARR_SECRET}
+    volumes:
+      - ${APP_DATA_DIR}/data/homarr-data:/appdata
+    healthcheck:
+      interval: 10s

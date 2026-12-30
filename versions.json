@@ -175,6 +175,10 @@
     "hash": "e0002041fca25118ae201fab55893173265ec1c73e21908c9a2ae240fed64c75",
     "version": 1
   },
+  "homarr": {
+    "hash": "5b7a409cc2b096ff1b8905bf9eb559ada6cdec05f145b80d8edf2a94520bb882",
+    "version": 1
+  },
   "homebox": {
     "hash": "8911c55b6e2a3fd6a82b29bb36d2b21e351cff61d7c07003d318a799bf3ad57b",
     "version": 1
@@ -566,6 +570,10 @@
   "wbo": {
     "hash": "ecdc62f69aec35102a2280999fcfc05d0a716cdf20577e60705b3326e75e7359",
     "version": 4
+  },
+  "wordpress": {
+    "hash": "25a09735a45676e65e067e84d2544c6add55ea959eb302fb3d937723b22bcb0e",
+    "version": 1
   },
   "yamtrack": {
     "hash": "1d7273d9fdf393fc08414976c827d3610304ec5020675a90128febfd6622848c",

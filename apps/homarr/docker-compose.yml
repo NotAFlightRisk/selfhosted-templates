@@ -1,0 +1,16 @@
+services:
+  homarr:
+    image: ghcr.io/homarr-labs/homarr:v2
+    restart: unless-stopped
+    environment:
+      SECRET_ENCRYPTION_KEY: ${HOMARR_SECRET:?Set an encryption key}
+    volumes:
+      - ${APP_DATA_DIR}/data/homarr-data:/appdata
+    healthcheck:
+      interval: 10s
+    x-runtipi:
+      is_main: true
+      internal_port: 7575
+x-runtipi:
+  schema_version: 2
+  overrides: []

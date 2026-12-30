@@ -1,0 +1,48 @@
+services:
+  wordpress:
+    image: wordpress:7
+    restart: unless-stopped
+    environment:
+      WORDPRESS_DB_HOST: db
+      WORDPRESS_DB_NAME: wordpress
+      WORDPRESS_DB_USER: wordpress
+      WORDPRESS_DB_PASSWORD: ${WORDPRESS_DB_PASSWORD:?Set a database password}
+      UPLOAD_LIMIT: ${WORDPRESS_UPLOAD_LIMIT:-64M}
+    command:
+      - sh
+      - -c
+      - |
+        printf 'upload_max_filesize=%s\npost_max_size=%s\n' "$$UPLOAD_LIMIT" "$$UPLOAD_LIMIT" > "$$PHP_INI_DIR/conf.d/uploads.ini"
+        exec docker-entrypoint.sh apache2-foreground
+    volumes:
+      - ${APP_DATA_DIR}/data/wordpress-data:/var/www/html
+    healthcheck:
+      test: curl -fsS -o /dev/null http://127.0.0.1/wp-cron.php
+      interval: 1m
+      timeout: 30s
+      retries: 3
+      start_period: 1m
+    depends_on:
+      db:
+        condition: service_healthy
+    x-runtipi:
+      is_main: true
+      internal_port: 80
+  db:
+    image: mariadb:11.4
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: wordpress
+      MARIADB_USER: wordpress
+      MARIADB_PASSWORD: ${WORDPRESS_DB_PASSWORD:?Set a database password}
+      MARIADB_RANDOM_ROOT_PASSWORD: '1'
+    volumes:
+      - ${APP_DATA_DIR}/data/wordpress-db:/var/lib/mysql
+    healthcheck:
+      test: mariadb-admin ping -h 127.0.0.1 -u wordpress -p"$$MARIADB_PASSWORD"
+      interval: 5s
+      timeout: 5s
+      retries: 20
+x-runtipi:
+  schema_version: 2
+  overrides: []

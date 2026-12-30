@@ -58,6 +58,7 @@
   "ghcr.io/gamosoft/notediscovery:latest": "sha256:40b9573a4ee08df9c7a251b7b48c2a30a2ddf2cc1d49fa4e1b28d166a199ccfe",
   "ghcr.io/gchq/cyberchef:11": "sha256:a9a35401a497fa2319d920e06b9e9bfeecb19b99fc9331ce21a5eefc61256c87",
   "ghcr.io/hargata/lubelogger:latest": "sha256:cdfd841eea84b652cca5401dc7edfca9f400970ab472025246f92323b2ce36e1",
+  "ghcr.io/homarr-labs/homarr:v2": "sha256:b0b3ce2b5c025331b78c899938eefc56e073bfe973cb387a0d44957cf60ef33a",
   "ghcr.io/jeffvli/feishin:1": "sha256:6c75a4d3b99065ac245e2eb2b693fde3e5f2a6fe41c9e255da4fcb8948071965",
   "ghcr.io/jellystat/jellystat-api-core:latest": "sha256:20fb0c6d4a2cfcb8032846f3979f9f470b067eac3efeb89aa4f7eefd7a79ae57",
   "ghcr.io/karakeep-app/karakeep-chrome:release": "sha256:262d67285177e3cb00dd3746a5eb863330847f4826fb1888624396eeea6a78fc",
@@ -165,5 +166,6 @@
   "valkey/valkey:9-alpine": "sha256:63acba13b60aa26caba528dd1db935fc635607daf043cd49f76162187059784c",
   "verdaccio/verdaccio:7": "sha256:066adb1fff3cb19118d2a67165f59b12cf32b2d54fbe23b67f657dc65c9ed7d3",
   "vikunja/vikunja:2": "sha256:16a1048ae97df4a591b5f58e7481445c96a1fbc66bf63c0d76533259612f200a",
+  "wordpress:7": "sha256:02ef7e6591ddaf2d34d17412c4b2119a49097a125739e59ff4cac4c7866e47e8",
   "yourls:1": "sha256:3d82a209390147e8493cfc7ac36e4d28fd0d8a822aadd92ab9598a4d18156cf9"
 }

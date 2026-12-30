@@ -1,0 +1,41 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "wordpress",
+  "available": true,
+  "name": "WordPress",
+  "tipi_version": 1,
+  "version": "7",
+  "short_desc": "Build a website or blog, with thousands of themes and plugins",
+  "author": "WordPress",
+  "source": "https://github.com/WordPress/WordPress",
+  "website": "https://selfhosted-templates.peng.ly/wordpress",
+  "categories": [
+    "utilities"
+  ],
+  "port": 8720,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": [
+    {
+      "env_variable": "WORDPRESS_DB_PASSWORD",
+      "label": "Database password",
+      "type": "random",
+      "encoding": "hex",
+      "min": 64
+    },
+    {
+      "env_variable": "WORDPRESS_UPLOAD_LIMIT",
+      "label": "Biggest upload",
+      "type": "text",
+      "required": false,
+      "hint": "Like 64M or 1G",
+      "default": "64M"
+    }
+  ]
+}
