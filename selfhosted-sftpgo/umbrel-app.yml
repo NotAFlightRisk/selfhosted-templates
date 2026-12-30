@@ -1,0 +1,33 @@
+manifestVersion: 1.1
+id: selfhosted-sftpgo
+name: SFTPGo
+tagline: SFTP server with a web page for sharing files
+icon: https://raw.githubusercontent.com/drakkan/sftpgo/main/static/img/logo.png
+category: files
+version: v2-e8a0ff4
+port: 28740
+path: ''
+description: |-
+  File server that people can use over SFTP or in their browser. Everyone gets their own login and folder, and can share files with a link. The files can stay on your server or go in S3, Google Cloud or Azure.
+
+  Open `http://umbrel.local:28740` and make your admin account. Whoever gets there first can do that, so do it straight away.
+
+  The admin can't have files of its own, so next go to Users and add one, even if it's only for you. Users log in at the normal address, and the admin's login is at `/web/admin`. For SFTP, connect to your host on the SFTP port with the same username and password, or add a public key to the user.
+
+  The web page is plain HTTP, so put it behind a reverse proxy with HTTPS if you're going to use it from outside. A proxy like that doesn't cover SFTP, which has its own encryption and needs its port open. FTP and WebDAV are switched off.
+
+  Files are in the `sftpgo-files` folder, in a folder for each user. Your users and settings are in `sftpgo-data`, along with the server's SSH keys. If those go missing, SFTP apps will warn everyone that the server has changed.
+
+  Umbrel asks for your Umbrel password before it opens an app. To let other people or other apps in, right-click its icon, open Settings and turn off **Require Umbrel login**.
+
+  Docs: https://docs.sftpgo.com/
+developer: drakkan
+website: https://selfhosted-templates.peng.ly/sftpgo
+repo: https://github.com/drakkan/sftpgo
+support: https://github.com/NotAFlightRisk/selfhosted-templates/issues
+gallery: []
+dependencies: []
+releaseNotes: ''
+storage:
+  dataRoot: data
+environment: []

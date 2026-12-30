@@ -1,0 +1,33 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "sftpgo",
+  "available": true,
+  "name": "SFTPGo",
+  "tipi_version": 1,
+  "version": "v2",
+  "short_desc": "SFTP server with a web page for sharing files",
+  "author": "drakkan",
+  "source": "https://github.com/drakkan/sftpgo",
+  "website": "https://selfhosted-templates.peng.ly/sftpgo",
+  "categories": [
+    "utilities"
+  ],
+  "port": 8740,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": [
+    {
+      "env_variable": "SFTPGO_SFTP_PORT",
+      "label": "Host port for SFTP",
+      "type": "text",
+      "required": false,
+      "default": "2022"
+    }
+  ]
+}

@@ -30,6 +30,7 @@
   "docuseal/docuseal:latest": "sha256:6656895f8a5cb2c260844a823b7ed6159fc8e641eaf72f81a518d89f8d636de2",
   "dolibarr/dolibarr:24": "sha256:e99d28ab21eac13e46ee708c351a061e651bda1c432d59f133816954281b8cd7",
   "donetick/donetick:latest": "sha256:2a9bc9ef5e874d74351b8711d2950bb4cd7df83ab24cf6cbab5f97b1450a5673",
+  "drakkan/sftpgo:v2": "sha256:0696fa76dce518256ab2defbe64be3a2cc8ec3c64e419069ba35a877cc3f236a",
   "dullage/flatnotes:v5": "sha256:ca4b40ee7491aabf6b52bbb20ab140145cb96981d4b3fe96ab1e797ac6cd93e5",
   "dutchcoders/transfer.sh:latest": "sha256:e8789981e0b4db514558289b0f40077addfb34de62badfa5b08a8314a64d0bbb",
   "espocrm/espocrm:10": "sha256:d2cd685f3e88578d302be67af95bcd3fa2a55f4f3e2e05fb44be7544e49843fd",

@@ -1,0 +1,19 @@
+services:
+  app_proxy:
+    environment:
+      APP_HOST: selfhosted-sftpgo_sftpgo_1
+      APP_PORT: 8080
+  sftpgo:
+    image: drakkan/sftpgo:v2@sha256:0696fa76dce518256ab2defbe64be3a2cc8ec3c64e419069ba35a877cc3f236a
+    restart: unless-stopped
+    volumes:
+      - ${APP_DATA_DIR}/data/sftpgo-files:/srv/sftpgo
+      - ${APP_DATA_DIR}/data/sftpgo-data:/var/lib/sftpgo
+    healthcheck:
+      test: sftpgo ping
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    ports:
+      - 2022:2022

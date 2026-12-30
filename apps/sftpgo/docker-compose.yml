@@ -1,0 +1,21 @@
+services:
+  sftpgo:
+    image: drakkan/sftpgo:v2
+    restart: unless-stopped
+    volumes:
+      - ${APP_DATA_DIR}/data/sftpgo-files:/srv/sftpgo
+      - ${APP_DATA_DIR}/data/sftpgo-data:/var/lib/sftpgo
+    healthcheck:
+      test: sftpgo ping
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    ports:
+      - ${SFTPGO_SFTP_PORT:-2022}:2022
+    x-runtipi:
+      is_main: true
+      internal_port: 8080
+x-runtipi:
+  schema_version: 2
+  overrides: []
