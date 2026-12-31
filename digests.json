@@ -105,6 +105,7 @@
   "ghcr.io/usekaneo/kaneo:2": "sha256:eb007eff4e3f699556adf9763782bda876f912844e3defa8e65a1dda1ce5622e",
   "ghcr.io/we-promise/sure:stable": "sha256:e0b7770bfcbeb6ea02a9508bd53b12ee20822c1c43111c7e73a204210ab99d67",
   "ghost:6": "sha256:a120d3f6c0ee507c36246d6e911bc43f2e88f49a829f6cca714d1365ada55a4b",
+  "ghostfolio/ghostfolio:3": "sha256:b1f78e8a57daf18249863816177b75a94622ffad14c46ee81c15ed4d048ff0db",
   "gitea/gitea:28": "sha256:619803f3608fee9d3689e7747343f09ca341230a0c32122740802609b097fa3d",
   "glpi/glpi:12": "sha256:888e80a530fb943cf94c096fce5feba2cad1296f4e27afb93698872ddec5785c",
   "gotify/server:3": "sha256:0d136716127ca81f2ffd451b9aaf98c3e9e335e50c0c16d5a49180b5a40468eb",

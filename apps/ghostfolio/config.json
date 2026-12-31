@@ -1,0 +1,40 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "ghostfolio",
+  "available": true,
+  "name": "Ghostfolio",
+  "tipi_version": 1,
+  "version": "3",
+  "short_desc": "Track your shares, funds and crypto in one private dashboard",
+  "author": "ghostfolio",
+  "source": "https://github.com/ghostfolio/ghostfolio",
+  "website": "https://selfhosted-templates.peng.ly/ghostfolio",
+  "categories": [
+    "finance"
+  ],
+  "port": 3333,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": [
+    {
+      "env_variable": "GHOSTFOLIO_SECRET",
+      "label": "Secret key",
+      "type": "random",
+      "encoding": "hex",
+      "min": 64
+    },
+    {
+      "env_variable": "GHOSTFOLIO_DB_PASSWORD",
+      "label": "Database password",
+      "type": "random",
+      "encoding": "hex",
+      "min": 64
+    }
+  ]
+}

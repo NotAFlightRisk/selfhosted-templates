@@ -1,0 +1,33 @@
+manifestVersion: 1.1
+id: selfhosted-ghostfolio
+name: Ghostfolio
+tagline: Track your shares, funds and crypto in one private dashboard
+icon: https://avatars.githubusercontent.com/u/82473144?s=256
+category: finance
+version: 3-0fd51d2
+port: 23333
+path: ''
+description: |-
+  Investment tracker for shares, funds and crypto across all of your accounts. It works out how you've done over any stretch of time, how your money's spread out, and what you've had in dividends.
+
+  Open `http://umbrel.local:23333`, pick "Get Started" and create an account straight away, since the first one is the admin. There are no usernames or passwords. You get one long token to log in with, and it's only shown once, so save it somewhere safe. If you lose it, you can't get back into that account.
+
+  Anyone who can open the page can make an account of their own, though they can't see yours. Once everybody's in, turn off "User Signup" under Admin Control. New accounts count in US dollars until you change the currency in your settings.
+
+  Prices come from Yahoo Finance and CoinGecko, so your server asks them about whatever you own, but not how much of it. There's no need for an API key.
+
+  Everything's in the `ghostfolio-db` folder.
+
+  Umbrel asks for your Umbrel password before it opens an app. To let other people or other apps in, right-click its icon, open Settings and turn off **Require Umbrel login**.
+
+  Docs: https://github.com/ghostfolio/ghostfolio#self-hosting
+developer: ghostfolio
+website: https://selfhosted-templates.peng.ly/ghostfolio
+repo: https://github.com/ghostfolio/ghostfolio
+support: https://github.com/NotAFlightRisk/selfhosted-templates/issues
+gallery: []
+dependencies: []
+releaseNotes: ''
+storage:
+  dataRoot: data
+environment: []

@@ -1,0 +1,70 @@
+services:
+  app_proxy:
+    environment:
+      APP_HOST: selfhosted-ghostfolio_ghostfolio_1
+      APP_PORT: 3333
+  ghostfolio:
+    image: ghostfolio/ghostfolio:3@sha256:b1f78e8a57daf18249863816177b75a94622ffad14c46ee81c15ed4d048ff0db
+    restart: unless-stopped
+    init: true
+    environment:
+      ACCESS_TOKEN_SALT: ${GHOSTFOLIO_SECRET}
+      JWT_SECRET_KEY: ${GHOSTFOLIO_SECRET}
+      DATABASE_URL: postgresql://ghostfolio:${GHOSTFOLIO_DB_PASSWORD}@selfhosted-ghostfolio-postgres:5432/ghostfolio?connect_timeout=300
+      REDIS_HOST: selfhosted-ghostfolio-redis
+    healthcheck:
+      test:
+        - CMD
+        - curl
+        - -fsS
+        - -o
+        - /dev/null
+        - http://127.0.0.1:3333/api/v1/health
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 3m
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      default:
+        aliases:
+          - selfhosted-ghostfolio-ghostfolio
+  postgres:
+    image: postgres:18-alpine@sha256:8b91ad9fee480dd9c050dd82285299bd6922db2a7cf19afb00fdb936ec561ce5
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ghostfolio
+      POSTGRES_USER: ghostfolio
+      POSTGRES_PASSWORD: ${GHOSTFOLIO_DB_PASSWORD}
+    volumes:
+      - ${APP_DATA_DIR}/data/ghostfolio-db:/var/lib/postgresql
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U ghostfolio -d ghostfolio
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      default:
+        aliases:
+          - selfhosted-ghostfolio-postgres
+  redis:
+    image: redis:8-alpine@sha256:7c001f908c1ff6b7cb87fabf75dce17abea4de0f4a4a1e26d94a43a7c2a4ddb2
+    restart: unless-stopped
+    healthcheck:
+      test:
+        - CMD
+        - redis-cli
+        - ping
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      default:
+        aliases:
+          - selfhosted-ghostfolio-redis

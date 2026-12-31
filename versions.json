@@ -175,6 +175,10 @@
     "hash": "0e717065c92013d53eb9c03ee360b501aa38e1db9fc73cd31c360370554ccacb",
     "version": 1
   },
+  "ghostfolio": {
+    "hash": "42fc645967ae8e05d0eb428177710b89f0915cf5bc0fd39e7ba41815f387a4fb",
+    "version": 1
+  },
   "gitea": {
     "hash": "78debdd00d7380334cbc9518084720c30ba574bb2e3ddadca97da7343a200a6c",
     "version": 1
