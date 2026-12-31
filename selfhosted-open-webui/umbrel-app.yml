@@ -1,0 +1,38 @@
+manifestVersion: 1.1
+id: selfhosted-open-webui
+name: Open WebUI
+tagline: Chat with local or hosted AI models, from one place
+icon: https://raw.githubusercontent.com/open-webui/open-webui/main/static/favicon.png
+category: ai
+version: latest-672ef53
+port: 23090
+path: ''
+description: |-
+  Chat interface for AI models, whether they're running on your own machine with Ollama or come from OpenAI and anything compatible. It has accounts, chat with your documents, web search, voice, and tools you can add.
+
+  It's a big image (about 6 GB), so give it a while. Then open `http://umbrel.local:23090` straight away, as whoever gets there first makes the admin account. Nobody else can sign up after that, so you add people under Settings --> Users.
+
+  If Ollama's on the same machine then it finds it by itself, as long as Ollama listens on more than localhost. For one on another machine, or a key for OpenAI and so on, go to Settings --> Connections. Your chats get sent to whichever AI you pick.
+
+  Everything lives in the `open-webui-data` folder. It checks for new versions by itself.
+
+  The logs warn you to set `CORS_ALLOW_ORIGIN`. You can add that to its environment variables, as the exact address you open it on, but then you can't chat from any other address.
+
+  Umbrel asks for your Umbrel password before it opens an app. To let other people or other apps in, right-click its icon, open Settings and turn off **Require Umbrel login**. Its environment variables are in there too, under Advanced.
+
+  Docs: https://docs.openwebui.com
+developer: open-webui
+website: https://selfhosted-templates.peng.ly/open-webui
+repo: https://github.com/open-webui/open-webui
+support: https://github.com/NotAFlightRisk/selfhosted-templates/issues
+gallery: []
+dependencies: []
+releaseNotes: ''
+storage:
+  dataRoot: data
+environment:
+  - name: CORS_ALLOW_ORIGIN
+    services:
+      - open-webui
+    default: ''
+    note: The only address it should work on. Like https://chat.example.com, with no slash on the end.

@@ -1,0 +1,21 @@
+services:
+  open-webui:
+    image: ghcr.io/open-webui/open-webui:latest
+    restart: unless-stopped
+    environment:
+      WEBUI_SECRET_KEY: ${OPEN_WEBUI_SECRET_KEY:?Set a secret key}
+      OLLAMA_BASE_URL: http://host.docker.internal:11434
+      CORS_ALLOW_ORIGIN:
+    extra_hosts:
+      - host.docker.internal:host-gateway
+    volumes:
+      - ${APP_DATA_DIR}/data/open-webui-data:/app/backend/data
+    healthcheck:
+      interval: 10s
+      start_period: 5m
+    x-runtipi:
+      is_main: true
+      internal_port: 8080
+x-runtipi:
+  schema_version: 2
+  overrides: []

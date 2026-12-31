@@ -78,6 +78,7 @@
   "ghcr.io/mermaid-js/mermaid-live-editor:latest": "sha256:3a6e361771958a179267e21240a4d2876e5765491a44770d133c2be991bb4663",
   "ghcr.io/muety/wakapi:2": "sha256:2a49cf97538aa9b3ad1046e85eb98155f9c067addf91d8690622d2516b8f22be",
   "ghcr.io/nodebb/nodebb:4.x": "sha256:4596011d8e2ad7126e1636f0372768c51c3a8c0a5564070d1e51e4982e4d502f",
+  "ghcr.io/open-webui/open-webui:latest": "sha256:f910de1a833329094ae470cf4dafadebd11dbc597e18a40023e6dc1ae551edd6",
   "ghcr.io/paperless-ngx/paperless-ngx:latest": "sha256:51992fd0d2b070a52c55b389025ee13d80991f05828f3c07b360e15d6a58b517",
   "ghcr.io/papra-hq/papra:latest": "sha256:05f71d94948fb63b3db76154e292cf5a81521ee15f9f0289a39633b6f2f5e678",
   "ghcr.io/plankanban/planka:latest": "sha256:f767ab97b878265ea1fff826867718d6ffa95dac04cd979fb5db82489806fb51",

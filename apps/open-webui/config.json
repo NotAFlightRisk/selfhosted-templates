@@ -1,0 +1,41 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "open-webui",
+  "available": true,
+  "name": "Open WebUI",
+  "tipi_version": 1,
+  "version": "latest",
+  "short_desc": "Chat with local or hosted AI models, from one place",
+  "author": "open-webui",
+  "source": "https://github.com/open-webui/open-webui",
+  "website": "https://selfhosted-templates.peng.ly/open-webui",
+  "categories": [
+    "ai",
+    "utilities"
+  ],
+  "port": 3090,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": [
+    {
+      "env_variable": "OPEN_WEBUI_SECRET_KEY",
+      "label": "Secret key",
+      "type": "random",
+      "encoding": "hex",
+      "min": 64
+    },
+    {
+      "env_variable": "CORS_ALLOW_ORIGIN",
+      "label": "The only address it should work on",
+      "type": "text",
+      "required": false,
+      "hint": "Like https://chat.example.com, with no slash on the end. This is CORS_ALLOW_ORIGIN in the notes."
+    }
+  ]
+}

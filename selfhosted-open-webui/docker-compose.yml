@@ -1,0 +1,19 @@
+services:
+  app_proxy:
+    environment:
+      APP_HOST: selfhosted-open-webui_open-webui_1
+      APP_PORT: 8080
+  open-webui:
+    image: ghcr.io/open-webui/open-webui:latest@sha256:f910de1a833329094ae470cf4dafadebd11dbc597e18a40023e6dc1ae551edd6
+    restart: unless-stopped
+    environment:
+      WEBUI_SECRET_KEY: ${OPEN_WEBUI_SECRET_KEY}
+      OLLAMA_BASE_URL: http://host.docker.internal:11434
+      CORS_ALLOW_ORIGIN:
+    extra_hosts:
+      - host.docker.internal:host-gateway
+    volumes:
+      - ${APP_DATA_DIR}/data/open-webui-data:/app/backend/data
+    healthcheck:
+      interval: 10s
+      start_period: 5m

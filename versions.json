@@ -375,6 +375,10 @@
     "hash": "c5a785fc0435051d780fad048872f30a901bbb03b6cfcfc5a99183f9dc036dd6",
     "version": 4
   },
+  "open-webui": {
+    "hash": "ddce98e059023b4753cf27d9e6f7fc17a192b81bff69e94d3354d84a5e27c890",
+    "version": 1
+  },
   "opengist": {
     "hash": "5b575de4975c6aa2f52986420ff7acd80222726620b7cc71da3b9702e55016af",
     "version": 4
