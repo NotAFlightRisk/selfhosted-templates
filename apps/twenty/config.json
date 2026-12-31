@@ -1,0 +1,59 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "twenty",
+  "available": true,
+  "name": "Twenty",
+  "tipi_version": 1,
+  "version": "v2",
+  "short_desc": "Keep track of your customers, deals and follow-ups",
+  "author": "twentyhq",
+  "source": "https://github.com/twentyhq/twenty",
+  "website": "https://selfhosted-templates.peng.ly/twenty",
+  "categories": [
+    "utilities",
+    "automation"
+  ],
+  "port": 8930,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": [
+    {
+      "env_variable": "TWENTY_SECRET",
+      "label": "Secret key",
+      "type": "random",
+      "encoding": "base64",
+      "min": 32
+    },
+    {
+      "env_variable": "TWENTY_DB_PASSWORD",
+      "label": "Database password",
+      "type": "random",
+      "encoding": "hex",
+      "min": 64
+    },
+    {
+      "env_variable": "TWENTY_TELEMETRY",
+      "label": "Tell Twenty's makers who signs up?",
+      "type": "text",
+      "required": false,
+      "hint": "Sends them the name and email of everyone who makes an account.",
+      "default": "false",
+      "options": [
+        {
+          "value": "false",
+          "label": "No"
+        },
+        {
+          "value": "true",
+          "label": "Yes"
+        }
+      ]
+    }
+  ]
+}
