@@ -1,0 +1,65 @@
+name: EMQX
+tagline: Pass messages between your smart home, sensors and apps over MQTT
+description: >-
+  MQTT broker, which is what smart home gear, sensors and apps use to send each other messages. It has
+  a dashboard for seeing what's connected, adding a login for each device and trying out messages.
+categories: [Messaging, Home Automation]
+source: https://github.com/emqx/emqx
+docs: https://docs.emqx.com/en/emqx/latest/
+logo: https://avatars.githubusercontent.com/u/25221711?s=256
+
+web:
+  service: emqx
+  port: 18083
+
+settings:
+  EMQX_ADMIN_PASSWORD:
+    label: Dashboard password
+    help: Your username is admin. Only used the first time it starts, so change it in the dashboard after that.
+    password: hex 16
+  EMQX_MQTT_USER:
+    label: Username for your devices
+    help: What your devices and apps connect with. You can add more in the dashboard.
+  EMQX_MQTT_PASSWORD:
+    label: Password for your devices
+    help: Only used the first time it starts, so change it in the dashboard after that.
+    password: hex 16
+  EMQX_WEB_PORT:
+    label: Host port for the dashboard
+  EMQX_MQTT_PORT:
+    label: Host port for MQTT
+    help: What your devices connect to. Most of them expect 1883.
+  EMQX_WEBSOCKET_PORT:
+    label: Host port for MQTT over WebSocket
+    help: For web pages that use MQTT, including the test client in the dashboard.
+  EMQX_USAGE_STATS:
+    label: Send usage stats to its makers?
+    options: { "true": "Yes", "false": "No" }
+    advanced: true
+
+login:
+  username: admin
+  password: EMQX_ADMIN_PASSWORD
+
+owner:
+  emqx-data: "1000:1000"
+
+note: |
+  Open {url} and log in as `admin` with your dashboard password.
+
+  Then point your devices and apps, like Home Assistant or Zigbee2MQTT, at this machine's IP address on
+  port 1883 (or whichever you picked), with the username and password you chose for them. Nothing can
+  connect without a login. If an app's running in Docker on the same machine, it still needs the IP
+  address and not `localhost`.
+
+  To give a device its own login, go to Access Control --> Authentication and press Users. The ones you
+  add there can use any topic, but only a superuser, like the first one, can subscribe to all of them at
+  once with `#`. You can try it all out under Diagnostics Tools --> WebSocket Client.
+
+  MQTT isn't encrypted on these ports, passwords included, so keep them on your own network or a VPN.
+
+  Your logins, settings and retained messages are in the `emqx-data` volume. It's free to use on one
+  server, even at work, as long as you're not selling it as a service or as part of a product.
+
+  Once a week it sends its makers some usage stats, like how many devices are connected, but not your
+  messages. To stop that, add `EMQX_USAGE_STATS` to the stack's environment variables, set to `false`.
