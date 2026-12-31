@@ -1,0 +1,65 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "grafana",
+  "available": true,
+  "name": "Grafana",
+  "tipi_version": 1,
+  "version": "latest",
+  "short_desc": "Dashboards, graphs and alerts for whatever you measure",
+  "author": "grafana",
+  "source": "https://github.com/grafana/grafana",
+  "website": "https://selfhosted-templates.peng.ly/grafana",
+  "categories": [
+    "utilities"
+  ],
+  "port": 3040,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": [
+    {
+      "env_variable": "GRAFANA_ADMIN_PASSWORD",
+      "label": "Admin password",
+      "type": "password",
+      "required": true,
+      "hint": "What you first log in with, as admin. Pick a long one, or generate it with: openssl rand -hex 16"
+    },
+    {
+      "env_variable": "GRAFANA_SECRET_KEY",
+      "label": "Secret key",
+      "type": "random",
+      "encoding": "hex",
+      "min": 64
+    },
+    {
+      "env_variable": "GRAFANA_ADDRESS",
+      "label": "Address you'll open it on",
+      "type": "text",
+      "required": false,
+      "hint": "Like https://grafana.example.com. Shared links and the links in alerts use it."
+    },
+    {
+      "env_variable": "GRAFANA_USAGE_STATS",
+      "label": "Send anonymous usage stats?",
+      "type": "text",
+      "required": false,
+      "hint": "This is GRAFANA_USAGE_STATS in the notes.",
+      "default": "true",
+      "options": [
+        {
+          "value": "true",
+          "label": "Yes"
+        },
+        {
+          "value": "false",
+          "label": "No"
+        }
+      ]
+    }
+  ]
+}

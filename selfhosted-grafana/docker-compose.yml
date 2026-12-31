@@ -1,0 +1,22 @@
+services:
+  app_proxy:
+    environment:
+      APP_HOST: selfhosted-grafana_grafana_1
+      APP_PORT: 3000
+  grafana:
+    image: grafana/grafana:latest@sha256:5733544633c2af3000acf7cb689848aaa9a87f8562d15e3f27b3f0f1341263a7
+    restart: unless-stopped
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${APP_PASSWORD}
+      GF_SECURITY_SECRET_KEY: ${GRAFANA_SECRET_KEY}
+      GF_SECRETS_MANAGER_ENCRYPTION_SECRET_KEY_V1_SECRET_KEY: ${GRAFANA_SECRET_KEY}
+      GF_SERVER_ROOT_URL: ''
+      GF_ANALYTICS_REPORTING_ENABLED: 'true'
+    volumes:
+      - ${APP_DATA_DIR}/data/grafana-data:/var/lib/grafana
+    healthcheck:
+      test: wget -q -O /dev/null http://127.0.0.1:3000/api/health
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 5m

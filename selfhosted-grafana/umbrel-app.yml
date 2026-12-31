@@ -1,0 +1,55 @@
+manifestVersion: 1.1
+id: selfhosted-grafana
+name: Grafana
+tagline: Dashboards, graphs and alerts for whatever you measure
+icon: https://raw.githubusercontent.com/grafana/grafana/main/public/img/grafana_icon.svg
+category: files
+version: latest-9353eb9
+port: 23040
+path: ''
+description: |-
+  Dashboards for your metrics and logs, with graphs, gauges and tables fed by Prometheus, InfluxDB, Loki, Postgres, MySQL and lots more. It can send an alert when something looks wrong, to email, Slack, Discord, Telegram or a webhook.
+
+  Umbrel makes up the password, and shows you it when you open the app.
+
+  Open `http://umbrel.local:23040` and log in as **admin** with your password. It's only used the first time that Grafana starts, so after that you change it in your profile. Nobody can see anything without logging in, and there's no sign-up page, so you add other people under Administration --> Users and access.
+
+  There's nothing to look at until you tell it where your numbers are, under Connections --> Data sources. This is only Grafana, so you'll need something like Prometheus or a database already running. If it's on the same machine, use the machine's IP and not `localhost`, as that's the Grafana container itself.
+
+  Set the address if you want to share links or get alerts, because without one their links all go to `localhost:3000`.
+
+  Everything lives in the `grafana-data` folder. Grafana sends its makers anonymous usage stats once a day, and to stop that add `GF_ANALYTICS_REPORTING_ENABLED` to its environment variables, set to `false`. It also gets a few plugins from grafana.com when it first starts, and checks there for updates.
+
+  Umbrel asks for your Umbrel password before it opens an app. To let other people or other apps in, right-click its icon, open Settings and turn off **Require Umbrel login**. Its environment variables are in there too, under Advanced.
+
+  Docs: https://grafana.com/docs/grafana/latest/
+developer: grafana
+website: https://selfhosted-templates.peng.ly/grafana
+repo: https://github.com/grafana/grafana
+support: https://github.com/NotAFlightRisk/selfhosted-templates/issues
+gallery: []
+dependencies: []
+releaseNotes: ''
+defaultUsername: admin
+deterministicPassword: true
+storage:
+  dataRoot: data
+environment:
+  - name: GF_SECURITY_ADMIN_PASSWORD
+    services:
+      - grafana
+    default: made by Umbrel
+    note: Admin password. What you first log in with, as admin.
+  - name: GF_SERVER_ROOT_URL
+    services:
+      - grafana
+    default: ''
+    note: Address you'll open it on. Like https://grafana.example.com. Shared links and the links in alerts use it.
+  - name: GF_ANALYTICS_REPORTING_ENABLED
+    services:
+      - grafana
+    default: 'true'
+    note: Send anonymous usage stats?
+    options:
+      - 'true'
+      - 'false'

@@ -171,6 +171,10 @@
     "hash": "5a5a3f28177576f8305f58e691a8487f455798ff627a42510b34e9267f35a123",
     "version": 1
   },
+  "grafana": {
+    "hash": "03cf50285591819551ddd2f3dd1bc654bc45a4d166eb2273232c66b21c55cb25",
+    "version": 1
+  },
   "grist": {
     "hash": "f47dbcfa5891dde18cb8a569addf1e2025012eedeed9197e2cd3703d719e2119",
     "version": 4
