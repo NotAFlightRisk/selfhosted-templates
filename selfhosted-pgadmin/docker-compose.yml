@@ -1,0 +1,14 @@
+services:
+  app_proxy:
+    environment:
+      APP_HOST: selfhosted-pgadmin_pgadmin_1
+      APP_PORT: 8080
+  pgadmin:
+    image: dpage/pgadmin4:9@sha256:be5b963a2c81bef2aef121e88d0258842b9594f096d83eb95ab6b11f071e1077
+    restart: unless-stopped
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@example.com
+      PGADMIN_DEFAULT_PASSWORD: ${APP_PASSWORD}
+      PGADMIN_LISTEN_PORT: '8080'
+    volumes:
+      - ${APP_DATA_DIR}/data/pgadmin-data:/var/lib/pgadmin

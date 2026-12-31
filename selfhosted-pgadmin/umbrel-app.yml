@@ -1,0 +1,47 @@
+manifestVersion: 1.1
+id: selfhosted-pgadmin
+name: pgAdmin
+tagline: Look after your PostgreSQL databases from a browser
+icon: https://avatars.githubusercontent.com/u/113517144?s=256
+category: developer
+version: 9-3d29136
+port: 28850
+path: ''
+description: |-
+  The usual admin tool for PostgreSQL. Browse your databases, edit rows, write queries and see how they run, and take backups or restore them, for as many servers as you like.
+
+  Umbrel makes up the password, and shows you it when you open the app.
+
+  The first start takes about half a minute. Then open `http://umbrel.local:28850` and log in with the email and password you set. They're only used the first time, so change them in pgAdmin after that.
+
+  It doesn't come with a database, so add yours with Add New Server. For the host, use your server's IP address or name, as `localhost` is pgAdmin's own container. The database has to have its port open to the network, or be on the same Docker network as pgAdmin.
+
+  Nobody can sign up by themselves, so add people under User Management, in the menu at the top right.
+
+  Your servers, saved passwords and backups are in the `pgadmin-data` folder. It gets your picture from Gravatar, and checks pgadmin.org for new versions.
+
+  Umbrel asks for your Umbrel password before it opens an app. To let other people or other apps in, right-click its icon, open Settings and turn off **Require Umbrel login**. Its environment variables are in there too, under Advanced.
+
+  Docs: https://www.pgadmin.org/docs/pgadmin4/latest/container_deployment.html
+developer: pgadmin-org
+website: https://selfhosted-templates.peng.ly/pgadmin
+repo: https://github.com/pgadmin-org/pgadmin4
+support: https://github.com/NotAFlightRisk/selfhosted-templates/issues
+gallery: []
+dependencies: []
+releaseNotes: ''
+defaultUsername: admin@example.com
+deterministicPassword: true
+storage:
+  dataRoot: data
+environment:
+  - name: PGADMIN_DEFAULT_EMAIL
+    services:
+      - pgadmin
+    default: admin@example.com
+    note: Email. What you log in with. It doesn't get sent anything, and it's only used the first time it starts.
+  - name: PGADMIN_DEFAULT_PASSWORD
+    services:
+      - pgadmin
+    default: made by Umbrel
+    note: Password. At least 6 characters. Only used the first time it starts.

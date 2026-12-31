@@ -1,0 +1,42 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "pgadmin",
+  "available": true,
+  "name": "pgAdmin",
+  "tipi_version": 1,
+  "version": "9",
+  "short_desc": "Look after your PostgreSQL databases from a browser",
+  "author": "pgadmin-org",
+  "source": "https://github.com/pgadmin-org/pgadmin4",
+  "website": "https://selfhosted-templates.peng.ly/pgadmin",
+  "categories": [
+    "data",
+    "development"
+  ],
+  "port": 8850,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": [
+    {
+      "env_variable": "PGADMIN_EMAIL",
+      "label": "Email",
+      "type": "text",
+      "required": false,
+      "hint": "What you log in with. It doesn't get sent anything, and it's only used the first time it starts.",
+      "default": "admin@example.com"
+    },
+    {
+      "env_variable": "PGADMIN_PASSWORD",
+      "label": "Password",
+      "type": "password",
+      "required": true,
+      "hint": "At least 6 characters. Only used the first time it starts. Pick a long one, or generate it with: openssl rand -hex 16"
+    }
+  ]
+}

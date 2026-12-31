@@ -423,6 +423,10 @@
     "hash": "dfdf80c180f6db05436af4a0c81f5056462d8b4a6ebb008a9321ad8f0274adba",
     "version": 4
   },
+  "pgadmin": {
+    "hash": "d57d079f9aea8ac4ca8e5a64c36b49cbef4b12777f3c0f53dde51eb9d957cb81",
+    "version": 1
+  },
   "phpipam": {
     "hash": "e2d8ceb6f01f8c3ed13523e8b45befb915970b103b4e65e732053749e5c4afda",
     "version": 4
