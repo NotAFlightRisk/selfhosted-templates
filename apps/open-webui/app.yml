@@ -1,0 +1,40 @@
+name: Open WebUI
+tagline: Chat with local or hosted AI models, from one place
+description: >-
+  Chat interface for AI models, whether they're running on your own machine with Ollama or come from
+  OpenAI and anything compatible. It has accounts, chat with your documents, web search, voice, and
+  tools you can add.
+categories: [AI, Chat, Productivity]
+source: https://github.com/open-webui/open-webui
+docs: https://docs.openwebui.com
+logo: https://raw.githubusercontent.com/open-webui/open-webui/main/static/favicon.png
+
+web:
+  service: open-webui
+  port: 8080
+
+settings:
+  OPEN_WEBUI_SECRET_KEY:
+    label: Secret key
+    help: Signs the logins. If it changes, everyone has to log in again.
+    secret: hex 32
+  OPEN_WEBUI_PORT:
+    label: Host port for the web UI
+  CORS_ALLOW_ORIGIN:
+    label: The only address it should work on
+    help: Like https://chat.example.com, with no slash on the end.
+    advanced: true
+
+note: |
+  It's a big image (about 6 GB), so give it a while. Then open {url} straight away, as whoever gets
+  there first makes the admin account. Nobody else can sign up after that, so you add people under
+  Settings --> Users.
+
+  If Ollama's on the same machine then it finds it by itself, as long as Ollama listens on more than
+  localhost. For one on another machine, or a key for OpenAI and so on, go to Settings -->
+  Connections. Your chats get sent to whichever AI you pick.
+
+  Everything lives in the `open-webui-data` volume. It checks for new versions by itself.
+
+  The logs warn you to set `CORS_ALLOW_ORIGIN`. You can add that to the stack's environment
+  variables, as the exact address you open it on, but then you can't chat from any other address.
