@@ -1,0 +1,43 @@
+manifestVersion: 1.1
+id: selfhosted-metabase
+name: Metabase
+tagline: Ask questions of your database, and get charts back
+icon: https://avatars.githubusercontent.com/u/10520629?v=4
+category: developer
+version: latest-ff1f87e
+port: 23020
+path: ''
+description: |-
+  Business intelligence that people can use without knowing SQL: point it at your database, pick what to count, and turn the answers into charts and dashboards. It can email them out on a schedule too. This one keeps its own data in Postgres.
+
+  Give it a minute or two to start, then open `http://umbrel.local:23020` straight away, as whoever gets there first makes the admin account. There's no sign-up page after that, so you invite people under Admin --> People. It wants around 2 GB of RAM.
+
+  Setup asks for a database to connect to, or you can skip that and play with the sample shop that comes with it. For a database on the same machine, use the machine's IP and not `localhost`, as that's the Metabase container itself. A login that can only read is plenty.
+
+  Metabase remembers the first address that you open it on and uses it for the links in its emails. If you move it, change the Site URL under Admin --> Settings --> General.
+
+  Your questions, dashboards and accounts are in the `metabase-db` folder. Metabase sends its makers anonymous usage stats, starting before the setup asks you about it. To stop that from the start, add `MB_ANON_TRACKING_ENABLED` to its environment variables, set to `false`, or switch it off later under Admin --> Settings --> General.
+
+  Umbrel asks for your Umbrel password before it opens an app. To let other people or other apps in, right-click its icon, open Settings and turn off **Require Umbrel login**. Its environment variables are in there too, under Advanced.
+
+  Docs: https://www.metabase.com/docs/latest/
+developer: metabase
+website: https://selfhosted-templates.peng.ly/metabase
+repo: https://github.com/metabase/metabase
+support: https://github.com/NotAFlightRisk/selfhosted-templates/issues
+gallery: []
+dependencies: []
+releaseNotes: ''
+storage:
+  dataRoot: data
+environment:
+  - name: JAVA_TIMEZONE
+    services:
+      - metabase
+    default: UTC
+    note: Timezone. Like Europe/London. Scheduled emails and reports go by it.
+  - name: MB_ANON_TRACKING_ENABLED
+    services:
+      - metabase
+    default: ''
+    note: Send anonymous usage stats. Put false to stop them.

@@ -315,6 +315,10 @@
     "hash": "7321c570479bea50b70e68fd15e6986227b75969f970c432da0a5560ee0491b5",
     "version": 4
   },
+  "metabase": {
+    "hash": "779f5413c8a01a2ec24f2e8dc79a8ba0d1db3d3dced7d890c933289444af96ae",
+    "version": 1
+  },
   "miniflux": {
     "hash": "a39bddf3fc67e739a0cb9f18e44dfd404fee5b7d871cfc9154e11f069e910086",
     "version": 1

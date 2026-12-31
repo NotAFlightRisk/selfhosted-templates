@@ -127,6 +127,7 @@
   "matomo:6": "sha256:f1ce5d6f3462d2f3e62839ebfa9653134c36772111bd3ff7cdd57ed7b17ab051",
   "mauriceboe/trek:5": "sha256:80696f66e6df61a52632dfaac8f6b73053c6186943adb7e3d173de2af96669c7",
   "mayswind/ezbookkeeping:latest": "sha256:3ffc7b62ac20ccafa6c09c4cd69ba197e257c0dc0adaa0655a0532264c41f982",
+  "metabase/metabase:latest": "sha256:93b6627fe5686f3063570c29b822970929e142fc3e452374707058fa42d595ca",
   "miniflux/miniflux:latest": "sha256:7dee4a95e5b8a954f95568d5ac9dac4571e7ff41a4432cbe9d59d5f8e4b0a58a",
   "mintplexlabs/anythingllm:latest": "sha256:4dab68427a7db7dfeeb1b28a7dab289210a637093187b8040f1d63dc1f65ecdb",
   "mongo:8.0": "sha256:409c6c0c62512e19f2b24460e17d5114ed147d555ef4b782d72c902cb816c81c",

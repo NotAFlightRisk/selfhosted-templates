@@ -1,0 +1,56 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "metabase",
+  "available": true,
+  "name": "Metabase",
+  "tipi_version": 1,
+  "version": "latest",
+  "short_desc": "Ask questions of your database, and get charts back",
+  "author": "metabase",
+  "source": "https://github.com/metabase/metabase",
+  "website": "https://selfhosted-templates.peng.ly/metabase",
+  "categories": [
+    "utilities",
+    "data"
+  ],
+  "port": 3020,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": [
+    {
+      "env_variable": "METABASE_DB_PASSWORD",
+      "label": "Database password",
+      "type": "random",
+      "encoding": "hex",
+      "min": 64
+    },
+    {
+      "env_variable": "METABASE_SECRET_KEY",
+      "label": "Secret key",
+      "type": "random",
+      "encoding": "hex",
+      "min": 64
+    },
+    {
+      "env_variable": "METABASE_TZ",
+      "label": "Timezone",
+      "type": "text",
+      "required": false,
+      "hint": "Like Europe/London. Scheduled emails and reports go by it.",
+      "default": "UTC"
+    },
+    {
+      "env_variable": "MB_ANON_TRACKING_ENABLED",
+      "label": "Send anonymous usage stats",
+      "type": "text",
+      "required": false,
+      "hint": "Put false to stop them. This is MB_ANON_TRACKING_ENABLED in the notes."
+    }
+  ]
+}

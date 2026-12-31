@@ -1,0 +1,51 @@
+services:
+  app_proxy:
+    environment:
+      APP_HOST: selfhosted-metabase_metabase_1
+      APP_PORT: 3000
+  metabase:
+    image: metabase/metabase:latest@sha256:93b6627fe5686f3063570c29b822970929e142fc3e452374707058fa42d595ca
+    restart: unless-stopped
+    environment:
+      MB_DB_TYPE: postgres
+      MB_DB_HOST: selfhosted-metabase-postgres
+      MB_DB_PORT: '5432'
+      MB_DB_DBNAME: metabase
+      MB_DB_USER: metabase
+      MB_DB_PASS: ${METABASE_DB_PASSWORD}
+      MB_ENCRYPTION_SECRET_KEY: ${METABASE_SECRET_KEY}
+      JAVA_TIMEZONE: UTC
+      MB_ANON_TRACKING_ENABLED:
+    healthcheck:
+      test: curl -fsS http://127.0.0.1:3000/api/health
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 5m
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      default:
+        aliases:
+          - selfhosted-metabase-metabase
+  postgres:
+    image: postgres:17-alpine@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: metabase
+      POSTGRES_USER: metabase
+      POSTGRES_PASSWORD: ${METABASE_DB_PASSWORD}
+    volumes:
+      - ${APP_DATA_DIR}/data/metabase-db:/var/lib/postgresql/data
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U metabase -d metabase
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      default:
+        aliases:
+          - selfhosted-metabase-postgres
