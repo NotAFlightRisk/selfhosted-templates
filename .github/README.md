@@ -18,13 +18,13 @@ Find your platform, paste in the URL, and the apps show up in its list. If you n
 <!-- platforms -->
 | Platform | Apps | Where to go | What to paste |
 | --- | --- | --- | --- |
-| [Portainer](https://selfhosted-templates.peng.ly/portainer) | 153 | Settings --> App Templates | `https://selfhosted-templates.peng.ly/templates.json` |
-| [Dockhand](https://selfhosted-templates.peng.ly/dockhand) | 153 | Templates --> Sources --> Add source | `https://selfhosted-templates.peng.ly/templates.json` |
-| [Arcane](https://selfhosted-templates.peng.ly/arcane) | 153 | Templates --> Registries --> Add Registry | `https://selfhosted-templates.peng.ly/arcane.json` |
-| [Dokploy](https://selfhosted-templates.peng.ly/dokploy) | 153 | Create --> Template --> Template source | `https://selfhosted-templates.peng.ly/dokploy` |
+| [Portainer](https://selfhosted-templates.peng.ly/portainer) | 154 | Settings --> App Templates | `https://selfhosted-templates.peng.ly/templates.json` |
+| [Dockhand](https://selfhosted-templates.peng.ly/dockhand) | 154 | Templates --> Sources --> Add source | `https://selfhosted-templates.peng.ly/templates.json` |
+| [Arcane](https://selfhosted-templates.peng.ly/arcane) | 154 | Templates --> Registries --> Add Registry | `https://selfhosted-templates.peng.ly/arcane.json` |
+| [Dokploy](https://selfhosted-templates.peng.ly/dokploy) | 154 | Create --> Template --> Template source | `https://selfhosted-templates.peng.ly/dokploy` |
 | [CapRover](https://selfhosted-templates.peng.ly/caprover) | 147 | Apps --> Create App --> One-Click App | `https://selfhosted-templates.peng.ly/caprover` |
-| [Runtipi](https://selfhosted-templates.peng.ly/runtipi) | 152 | Settings --> App Stores --> Add appstore | `https://selfhosted-templates.peng.ly/runtipi.git` |
-| [Umbrel](https://selfhosted-templates.peng.ly/umbrel) | 152 | App Store --> three dots --> Community App Stores | `https://selfhosted-templates.peng.ly/umbrel.git` |
+| [Runtipi](https://selfhosted-templates.peng.ly/runtipi) | 153 | Settings --> App Stores --> Add appstore | `https://selfhosted-templates.peng.ly/runtipi.git` |
+| [Umbrel](https://selfhosted-templates.peng.ly/umbrel) | 153 | App Store --> three dots --> Community App Stores | `https://selfhosted-templates.peng.ly/umbrel.git` |
 | [ZimaOS](https://selfhosted-templates.peng.ly/zimaos) | 61 | App Store --> gear by Community store --> + | `https://selfhosted-templates.peng.ly/zimaos/store.json` |
 | [CasaOS](https://selfhosted-templates.peng.ly/casaos) | 61 | App Store --> number of apps (top right) --> More apps | `https://selfhosted-templates.peng.ly/casaos.zip` |
 <!-- /platforms -->
@@ -115,6 +115,7 @@ The `.env` starts with how to get going, then says what each setting is for. Fil
 | <img src="https://raw.githubusercontent.com/homarr-labs/homarr/dev/apps/nextjs/public/logo/logo.png" width="16" alt="" /> [Homarr](https://github.com/homarr-labs/homarr) | Start page for all your apps, with live widgets | ZimaOS, CasaOS |
 | <img src="https://raw.githubusercontent.com/sysadminsmedia/homebox/main/frontend/public/pwa-512x512.png" width="16" alt="" /> [Homebox](https://github.com/sysadminsmedia/homebox) | Keep track of everything you own, and where you put it | ZimaOS, CasaOS |
 | <img src="https://raw.githubusercontent.com/Pouzor/homelable/main/docs/logo/icon-512.svg" width="16" alt="" /> [Homelable](https://github.com/Pouzor/homelable) | Live map of everything on your home network | ZimaOS, CasaOS |
+| <img src="https://raw.githubusercontent.com/immich-app/immich/main/design/immich-logo.svg" width="16" alt="" /> [Immich](https://github.com/immich-app/immich) | Back up your phone's photos and videos, and search them all | CapRover, ZimaOS, CasaOS |
 | <img src="https://raw.githubusercontent.com/JellyStat/Jellystat-UI/main/public/icon-b-512.png" width="16" alt="" /> [Jellystat](https://github.com/JellyStat/Jellystat) | See who watched what on Jellyfin and Emby | CapRover, ZimaOS, CasaOS |
 | <img src="https://raw.githubusercontent.com/laurent22/joplin/dev/Assets/LinuxIcons/256x256.png" width="16" alt="" /> [Joplin Server](https://github.com/laurent22/joplin) | Sync and share your Joplin notes through your own server | ZimaOS, CasaOS |
 | <img src="https://raw.githubusercontent.com/fccview/jotty/main/public/app-icons/android-chrome-512x512.png" width="16" alt="" /> [jotty·page](https://github.com/fccview/jotty) | Checklists and notes, saved as Markdown files |  |
