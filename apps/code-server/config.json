@@ -1,0 +1,34 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "code-server",
+  "available": true,
+  "name": "code-server",
+  "tipi_version": 1,
+  "version": "latest",
+  "short_desc": "VS Code in your browser, with a terminal",
+  "author": "coder",
+  "source": "https://github.com/coder/code-server",
+  "website": "https://selfhosted-templates.peng.ly/code-server",
+  "categories": [
+    "development",
+    "utilities"
+  ],
+  "port": 8840,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": [
+    {
+      "env_variable": "CODE_SERVER_PASSWORD",
+      "label": "Password",
+      "type": "password",
+      "required": true,
+      "hint": "What you log in with. To change it later, change it here and redeploy. Pick a long one, or generate it with: openssl rand -hex 16"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+services:
+  app_proxy:
+    environment:
+      APP_HOST: selfhosted-code-server_code-server_1
+      APP_PORT: 8080
+  code-server:
+    image: ghcr.io/coder/code-server:latest@sha256:b38b1610d4571f3d63ef45ee6382ec5737fc333224f3e2e5a10e53bcead028ea
+    restart: unless-stopped
+    environment:
+      PASSWORD: ${APP_PASSWORD}
+    volumes:
+      - ${APP_DATA_DIR}/data/code-server-home:/home/coder

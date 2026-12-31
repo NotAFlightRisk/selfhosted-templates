@@ -1,0 +1,14 @@
+services:
+  code-server:
+    image: ghcr.io/coder/code-server:latest
+    restart: unless-stopped
+    environment:
+      PASSWORD: ${CODE_SERVER_PASSWORD:?Set a password}
+    volumes:
+      - ${APP_DATA_DIR}/data/code-server-home:/home/coder
+    x-runtipi:
+      is_main: true
+      internal_port: 8080
+x-runtipi:
+  schema_version: 2
+  overrides: []

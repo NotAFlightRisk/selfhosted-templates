@@ -50,6 +50,7 @@
   "ghcr.io/c4illin/convertx:latest": "sha256:6259e0c1e063120b1ddbc6937372a83be58182b2c9dc82264f58e100907b3e51",
   "ghcr.io/chartdb/chartdb:latest": "sha256:88664866464034f3fb3f6840f149e5beb6cc40d1b1665dbd787ab54b876d751c",
   "ghcr.io/cmgfender/vestigo:latest": "sha256:9d4cd00de8a8a01da12480702ee68ee04d746ac81dbce3bbe1a2a5f17f6e089c",
+  "ghcr.io/coder/code-server:latest": "sha256:b38b1610d4571f3d63ef45ee6382ec5737fc333224f3e2e5a10e53bcead028ea",
   "ghcr.io/dgtlmoon/changedetection.io:latest": "sha256:ec6510a6f983c9e472f88ab063c2b74b50d498b39ca57d0a1dd9c6051222b9be",
   "ghcr.io/diced/zipline:latest": "sha256:e2628430fa0af22771d87697e6c0801400b573756590b33e59f851e239e3adb5",
   "ghcr.io/donkie/spoolman:latest": "sha256:1ebb4f6a62c2e72a07f18b07ebfdbd96322f5bc2eb72570af3088f68d7c393b1",

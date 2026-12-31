@@ -51,6 +51,10 @@
     "hash": "c4c18b4edfb8c02665f6c373337f7c554e67823d0cb7ebcc290ef0ef524e393a",
     "version": 4
   },
+  "code-server": {
+    "hash": "133afcef078259fdefc1778ddbe9e5d03cc1636397235f1792567e77ace130e8",
+    "version": 1
+  },
   "commafeed": {
     "hash": "935fe7916bd507976a91ded5f2a82a73699f7a07a385068a0ca10e2b60cdb8b8",
     "version": 4
