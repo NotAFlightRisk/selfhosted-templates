@@ -1,0 +1,87 @@
+name: Reactive Resume
+tagline: Make a CV that looks good, and share it or save it as a PDF
+description: >-
+  CV builder with a live preview. Fill in your details, pick a template, change the fonts and colours,
+  and save it as a PDF or share a link. It can import a CV you've already got too.
+categories: [Productivity, Documents]
+source: https://github.com/reactive-resume/reactive-resume
+docs: https://docs.rxresu.me/self-hosting/docker
+logo: https://raw.githubusercontent.com/reactive-resume/reactive-resume/main/apps/web/public/pwa-192x192.png
+
+web:
+  service: reactive-resume
+  port: 3000
+
+settings:
+  REACTIVE_RESUME_URL:
+    label: Address you'll open it on
+    help: >-
+      Exactly what you'll type in the browser, port included and no slash at the end, like
+      http://192.168.1.20:8870.
+    url: full
+  REACTIVE_RESUME_SECRET:
+    label: Secret
+    help: Signs everyone's logins. Changing it logs everyone out and breaks two-factor codes.
+    secret: hex 32
+  REACTIVE_RESUME_ENCRYPTION_KEY:
+    label: Encryption key
+    help: Locks up any AI keys that people save. Keep it the same, or they can't be read.
+    secret: hex 32
+  REACTIVE_RESUME_DB_PASSWORD:
+    label: Database password
+    help: Letters and numbers only, since it goes into a database URL.
+    secret: hex 32
+  REACTIVE_RESUME_PORT:
+    label: Host port for the web UI
+  REACTIVE_RESUME_CLOSE_SIGNUPS:
+    label: Close sign-ups
+    options: { "false": "No", "true": "Yes" }
+    advanced: true
+  REACTIVE_RESUME_LAN_AI:
+    label: Let it use an AI model on your own network
+    options: { "false": "No", "true": "Yes" }
+    advanced: true
+  REACTIVE_RESUME_MAIL_HOST:
+    label: Mail server
+    help: Like mail.example.com. For password resets.
+    advanced: true
+  REACTIVE_RESUME_MAIL_PORT:
+    label: Mail server port
+    advanced: true
+  REACTIVE_RESUME_MAIL_USER:
+    label: Mail username
+    advanced: true
+  REACTIVE_RESUME_MAIL_PASSWORD:
+    label: Mail password
+    password: chosen
+    advanced: true
+  REACTIVE_RESUME_MAIL_FROM:
+    label: Address it sends from
+    advanced: true
+  REACTIVE_RESUME_MAIL_TLS:
+    label: Mail server uses TLS from the start (usually port 465)
+    options: { "false": "No", "true": "Yes" }
+    advanced: true
+
+owner:
+  reactive-resume-db: "70:70"
+
+note: |
+  Open {url} and make your account. It only works on the address that you filled in, so if you open it
+  on any other then signing up just says Invalid origin. Plain http is fine.
+
+  Anyone who can reach it can sign up too. Once you've got your account, set
+  `REACTIVE_RESUME_CLOSE_SIGNUPS` to `true` in the stack's environment variables (add it if it isn't
+  there yet), and redeploy.
+
+  You don't need AI for any of the main bits, but you can add OpenAI, Anthropic and so on under Settings
+  --> AI. For one on your own network, like Ollama, set `REACTIVE_RESUME_LAN_AI` to `true` the same way.
+  That lets everyone with an account point it at anything on your network, so only do it if you trust them.
+
+  It uses email for password resets. To set that up, add `REACTIVE_RESUME_MAIL_HOST`,
+  `REACTIVE_RESUME_MAIL_USER`, `REACTIVE_RESUME_MAIL_PASSWORD` and `REACTIVE_RESUME_MAIL_FROM`, as it
+  won't send anything without all four. The port is 587 unless you set `REACTIVE_RESUME_MAIL_PORT`, and
+  for 465 you'll need `REACTIVE_RESUME_MAIL_TLS` set to `true` as well.
+
+  Your CVs are in the `reactive-resume-db` volume, and photos are in `reactive-resume-data`. The fonts
+  load from Google.
