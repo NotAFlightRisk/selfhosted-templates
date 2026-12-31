@@ -227,6 +227,10 @@
     "hash": "6127aab4f2c042c0c96d58cf24826e7cfad626329f5f6b472915df870e61f790",
     "version": 1
   },
+  "influxdb": {
+    "hash": "6111c24e5c695b183514b66ac3b76fb54115e2b6d602963bc7f0ed4c2dd0d6e0",
+    "version": 1
+  },
   "jellystat": {
     "hash": "c0d896349dc765f193f018a93140cbbd6b5873ad556ff58f6979108f3d6f02f7",
     "version": 4

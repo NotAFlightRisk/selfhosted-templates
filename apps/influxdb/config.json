@@ -1,0 +1,45 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "influxdb",
+  "available": true,
+  "name": "InfluxDB 2",
+  "tipi_version": 1,
+  "version": "2",
+  "short_desc": "Store readings from sensors, servers and smart homes over time",
+  "author": "influxdata",
+  "source": "https://github.com/influxdata/influxdb",
+  "website": "https://selfhosted-templates.peng.ly/influxdb",
+  "categories": [
+    "data",
+    "utilities"
+  ],
+  "port": 8086,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": [
+    {
+      "env_variable": "INFLUXDB_REPORTING_DISABLED",
+      "label": "Turn off usage stats?",
+      "type": "text",
+      "required": false,
+      "hint": "This is INFLUXDB_REPORTING_DISABLED in the notes.",
+      "default": "false",
+      "options": [
+        {
+          "value": "false",
+          "label": "No"
+        },
+        {
+          "value": "true",
+          "label": "Yes"
+        }
+      ]
+    }
+  ]
+}
