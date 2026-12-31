@@ -18,13 +18,13 @@ Find your platform, paste in the URL, and the apps show up in its list. If you n
 <!-- platforms -->
 | Platform | Apps | Where to go | What to paste |
 | --- | --- | --- | --- |
-| [Portainer](https://selfhosted-templates.peng.ly/portainer) | 174 | Settings --> App Templates | `https://selfhosted-templates.peng.ly/templates.json` |
-| [Dockhand](https://selfhosted-templates.peng.ly/dockhand) | 174 | Templates --> Sources --> Add source | `https://selfhosted-templates.peng.ly/templates.json` |
-| [Arcane](https://selfhosted-templates.peng.ly/arcane) | 174 | Templates --> Registries --> Add Registry | `https://selfhosted-templates.peng.ly/arcane.json` |
-| [Dokploy](https://selfhosted-templates.peng.ly/dokploy) | 174 | Create --> Template --> Template source | `https://selfhosted-templates.peng.ly/dokploy` |
-| [CapRover](https://selfhosted-templates.peng.ly/caprover) | 167 | Apps --> Create App --> One-Click App | `https://selfhosted-templates.peng.ly/caprover` |
-| [Runtipi](https://selfhosted-templates.peng.ly/runtipi) | 173 | Settings --> App Stores --> Add appstore | `https://selfhosted-templates.peng.ly/runtipi.git` |
-| [Umbrel](https://selfhosted-templates.peng.ly/umbrel) | 173 | App Store --> three dots --> Community App Stores | `https://selfhosted-templates.peng.ly/umbrel.git` |
+| [Portainer](https://selfhosted-templates.peng.ly/portainer) | 175 | Settings --> App Templates | `https://selfhosted-templates.peng.ly/templates.json` |
+| [Dockhand](https://selfhosted-templates.peng.ly/dockhand) | 175 | Templates --> Sources --> Add source | `https://selfhosted-templates.peng.ly/templates.json` |
+| [Arcane](https://selfhosted-templates.peng.ly/arcane) | 175 | Templates --> Registries --> Add Registry | `https://selfhosted-templates.peng.ly/arcane.json` |
+| [Dokploy](https://selfhosted-templates.peng.ly/dokploy) | 175 | Create --> Template --> Template source | `https://selfhosted-templates.peng.ly/dokploy` |
+| [CapRover](https://selfhosted-templates.peng.ly/caprover) | 168 | Apps --> Create App --> One-Click App | `https://selfhosted-templates.peng.ly/caprover` |
+| [Runtipi](https://selfhosted-templates.peng.ly/runtipi) | 174 | Settings --> App Stores --> Add appstore | `https://selfhosted-templates.peng.ly/runtipi.git` |
+| [Umbrel](https://selfhosted-templates.peng.ly/umbrel) | 174 | App Store --> three dots --> Community App Stores | `https://selfhosted-templates.peng.ly/umbrel.git` |
 | [ZimaOS](https://selfhosted-templates.peng.ly/zimaos) | 67 | App Store --> gear by Community store --> + | `https://selfhosted-templates.peng.ly/zimaos/store.json` |
 | [CasaOS](https://selfhosted-templates.peng.ly/casaos) | 67 | App Store --> number of apps (top right) --> More apps | `https://selfhosted-templates.peng.ly/casaos.zip` |
 <!-- /platforms -->
@@ -218,6 +218,7 @@ The `.env` starts with how to get going, then says what each setting is for. Fil
 | <img src="https://raw.githubusercontent.com/teableio/teable/develop/apps/nextjs-app/public/images/favicon/favicon.svg" width="16" alt="" /> [Teable](https://github.com/teableio/teable) | Spreadsheet-style database, like Airtable | ZimaOS, CasaOS |
 | <img src="https://raw.githubusercontent.com/sismics/docs/master/docs-web/src/main/webapp/src/img/icons/icon-384x384.png" width="16" alt="" /> [Teedy](https://github.com/sismics/docs) | Tag, search and share your scanned documents | ZimaOS, CasaOS |
 | <img src="https://raw.githubusercontent.com/Termix-SSH/Termix/main/public/icon.svg" width="16" alt="" /> [Termix](https://github.com/Termix-SSH/Termix) | SSH terminal and server manager in the browser |  |
+| <img src="https://avatars.githubusercontent.com/u/14336958?s=256" width="16" alt="" /> [The Lounge](https://github.com/thelounge/thelounge) | IRC in your browser that stays connected when you leave | ZimaOS, CasaOS |
 | <img src="https://raw.githubusercontent.com/tolgee/tolgee-platform/main/webapp/public/favicon.svg" width="16" alt="" /> [Tolgee](https://github.com/tolgee/tolgee-platform) | Translate your app's text, right in the app | ZimaOS, CasaOS |
 | <img src="https://avatars.githubusercontent.com/u/5444419?s=256" width="16" alt="" /> [transfer.sh](https://github.com/dutchcoders/transfer.sh) | Share files from the command line | ZimaOS, CasaOS |
 | <img src="https://raw.githubusercontent.com/liketrek/TREK/main/client/public/icons/icon.svg" width="16" alt="" /> [TREK](https://github.com/liketrek/TREK) | Plan trips together on a map |  |
