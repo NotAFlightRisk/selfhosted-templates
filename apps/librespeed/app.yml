@@ -1,0 +1,35 @@
+name: LibreSpeed
+tagline: Test how fast your connection to your own server is
+description: >-
+  Speed test that you host yourself, for checking your Wi-Fi, your VPN, or your connection to a server.
+  It does download, upload, ping and jitter in the browser, and can keep a history of the results.
+categories: [Networking, Monitoring]
+source: https://github.com/librespeed/speedtest
+docs: https://github.com/librespeed/speedtest/blob/master/doc_docker.md
+logo: https://raw.githubusercontent.com/librespeed/speedtest/master/images/icon-512.png
+
+web:
+  service: librespeed
+  port: 8080
+
+settings:
+  LIBRESPEED_PORT:
+    label: Host port for the web UI
+  LIBRESPEED_TITLE:
+    label: Title of the page
+  LIBRESPEED_NEW_DESIGN:
+    label: Which design?
+    options: { "false": "Classic", "true": "Modern" }
+  LIBRESPEED_HISTORY:
+    label: Keep a history of the results?
+    options: { "false": "No", "true": "Yes" }
+  LIBRESPEED_PASSWORD:
+    label: Password for the history
+    help: Only if you're keeping one. Use just letters and numbers, or it won't start.
+    password: chosen
+  LIBRESPEED_EMAIL:
+    label: Contact email for the privacy policy
+    advanced: true
+
+note: |
+  Open {url}

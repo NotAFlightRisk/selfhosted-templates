@@ -1,0 +1,18 @@
+services:
+  librespeed:
+    image: ghcr.io/librespeed/speedtest:6
+    restart: unless-stopped
+    ports:
+      - "${LIBRESPEED_PORT:-8970}:8080"
+    environment:
+      TITLE: ${LIBRESPEED_TITLE:-LibreSpeed}
+      USE_NEW_DESIGN: ${LIBRESPEED_NEW_DESIGN:-false}
+      TELEMETRY: ${LIBRESPEED_HISTORY:-false}
+      # it keeps the history locked for as long as this is PASSWORD
+      PASSWORD: ${LIBRESPEED_PASSWORD:-PASSWORD}
+      GDPR_EMAIL: ${LIBRESPEED_EMAIL:-}
+    volumes:
+      - librespeed-data:/database
+
+volumes:
+  librespeed-data:
