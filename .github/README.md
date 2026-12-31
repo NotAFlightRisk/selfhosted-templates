@@ -18,13 +18,13 @@ Find your platform, paste in the URL, and the apps show up in its list. If you n
 <!-- platforms -->
 | Platform | Apps | Where to go | What to paste |
 | --- | --- | --- | --- |
-| [Portainer](https://selfhosted-templates.peng.ly/portainer) | 175 | Settings --> App Templates | `https://selfhosted-templates.peng.ly/templates.json` |
-| [Dockhand](https://selfhosted-templates.peng.ly/dockhand) | 175 | Templates --> Sources --> Add source | `https://selfhosted-templates.peng.ly/templates.json` |
-| [Arcane](https://selfhosted-templates.peng.ly/arcane) | 175 | Templates --> Registries --> Add Registry | `https://selfhosted-templates.peng.ly/arcane.json` |
-| [Dokploy](https://selfhosted-templates.peng.ly/dokploy) | 175 | Create --> Template --> Template source | `https://selfhosted-templates.peng.ly/dokploy` |
-| [CapRover](https://selfhosted-templates.peng.ly/caprover) | 168 | Apps --> Create App --> One-Click App | `https://selfhosted-templates.peng.ly/caprover` |
-| [Runtipi](https://selfhosted-templates.peng.ly/runtipi) | 174 | Settings --> App Stores --> Add appstore | `https://selfhosted-templates.peng.ly/runtipi.git` |
-| [Umbrel](https://selfhosted-templates.peng.ly/umbrel) | 174 | App Store --> three dots --> Community App Stores | `https://selfhosted-templates.peng.ly/umbrel.git` |
+| [Portainer](https://selfhosted-templates.peng.ly/portainer) | 176 | Settings --> App Templates | `https://selfhosted-templates.peng.ly/templates.json` |
+| [Dockhand](https://selfhosted-templates.peng.ly/dockhand) | 176 | Templates --> Sources --> Add source | `https://selfhosted-templates.peng.ly/templates.json` |
+| [Arcane](https://selfhosted-templates.peng.ly/arcane) | 176 | Templates --> Registries --> Add Registry | `https://selfhosted-templates.peng.ly/arcane.json` |
+| [Dokploy](https://selfhosted-templates.peng.ly/dokploy) | 176 | Create --> Template --> Template source | `https://selfhosted-templates.peng.ly/dokploy` |
+| [CapRover](https://selfhosted-templates.peng.ly/caprover) | 169 | Apps --> Create App --> One-Click App | `https://selfhosted-templates.peng.ly/caprover` |
+| [Runtipi](https://selfhosted-templates.peng.ly/runtipi) | 175 | Settings --> App Stores --> Add appstore | `https://selfhosted-templates.peng.ly/runtipi.git` |
+| [Umbrel](https://selfhosted-templates.peng.ly/umbrel) | 175 | App Store --> three dots --> Community App Stores | `https://selfhosted-templates.peng.ly/umbrel.git` |
 | [ZimaOS](https://selfhosted-templates.peng.ly/zimaos) | 67 | App Store --> gear by Community store --> + | `https://selfhosted-templates.peng.ly/zimaos/store.json` |
 | [CasaOS](https://selfhosted-templates.peng.ly/casaos) | 67 | App Store --> number of apps (top right) --> More apps | `https://selfhosted-templates.peng.ly/casaos.zip` |
 <!-- /platforms -->
@@ -96,6 +96,7 @@ The `.env` starts with how to get going, then says what each setting is for. Fil
 | <img src="https://raw.githubusercontent.com/drawdb-io/drawdb/main/src/assets/icon-dark.png" width="16" alt="" /> [drawDB](https://github.com/drawdb-io/drawdb) | Draw database diagrams and export them as SQL |  |
 | <img src="https://raw.githubusercontent.com/alextselegidis/easyappointments/main/logo.png" width="16" alt="" /> [Easy!Appointments](https://github.com/alextselegidis/easyappointments) | Let people book appointments with you online | ZimaOS, CasaOS |
 | <img src="https://raw.githubusercontent.com/lin-snow/Ech0/main/web/public/android-chrome-512x512.png" width="16" alt="" /> [Ech0](https://github.com/lin-snow/Ech0) | Personal microblog for short posts and photos |  |
+| <img src="https://avatars.githubusercontent.com/u/25221711?s=256" width="16" alt="" /> [EMQX](https://github.com/emqx/emqx) | Pass messages between your smart home, sensors and apps over MQTT | ZimaOS, CasaOS |
 | <img src="https://raw.githubusercontent.com/espocrm/espocrm/master/client/img/favicon-196.png" width="16" alt="" /> [EspoCRM](https://github.com/espocrm/espocrm) | Keep track of customers, leads and sales | ZimaOS, CasaOS |
 | <img src="https://raw.githubusercontent.com/ether/etherpad/develop/src/etherpad_icon.svg" width="16" alt="" /> [Etherpad](https://github.com/ether/etherpad) | Write documents together in real time | ZimaOS, CasaOS |
 | <img src="https://raw.githubusercontent.com/evcc-io/evcc/master/assets/public/meta/android-chrome-512x512.png" width="16" alt="" /> [evcc](https://github.com/evcc-io/evcc) | Charge your electric car from spare solar |  |
