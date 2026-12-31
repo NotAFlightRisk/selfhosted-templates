@@ -1,0 +1,42 @@
+name: InfluxDB 2
+tagline: Store readings from sensors, servers and smart homes over time
+description: >-
+  Database for anything you measure over time, like temperatures, energy use or how busy a server is.
+  It has a web page for exploring your data, drawing graphs and setting up alerts, and it works with
+  Home Assistant, Telegraf and Grafana.
+categories: [Database, Monitoring]
+source: https://github.com/influxdata/influxdb
+docs: https://docs.influxdata.com/influxdb/v2/
+logo: https://avatars.githubusercontent.com/u/5713248?s=256
+
+web:
+  service: influxdb
+  port: 8086
+
+settings:
+  INFLUXDB_PORT:
+    label: Host port for the web UI and API
+  INFLUXDB_REPORTING_DISABLED:
+    label: Turn off usage stats?
+    options: { "false": "No", "true": "Yes" }
+    advanced: true
+
+note: |
+  Open {url} and press Get Started to make your account, an organisation (`home` will do) and your
+  first bucket, which is where your readings go. Do that straight away, as until then anyone who opens
+  the page could do it first. Nobody can sign up after that.
+
+  Next it shows you a token that can do anything, and it only shows it once, so save it somewhere
+  safe. Whatever sends in your readings, like Home Assistant or Telegraf, needs a token too, and you
+  can make each one its own under Load Data --> API Tokens.
+
+  It'll also ask for this address and the names of your organisation and bucket. If it's running in
+  Docker on the same machine, use the machine's IP and not `localhost`.
+
+  Your bucket keeps everything forever, unless you tell it to delete older readings under Load Data
+  --> Buckets.
+
+  Your data's in the `influxdb-data` volume, and `influxdb-config` is for a config file if you ever
+  want one. It sends its makers some usage stats every 8 hours, like how many buckets you have, but
+  not your readings. To stop that, add `INFLUXDB_REPORTING_DISABLED` to the stack's environment
+  variables, set to `true`.
