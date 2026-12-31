@@ -1,0 +1,20 @@
+services:
+  app_proxy:
+    environment:
+      APP_HOST: selfhosted-librespeed_librespeed_1
+      APP_PORT: 8080
+  librespeed:
+    image: ghcr.io/librespeed/speedtest:6@sha256:01c83d98e8226823b016f14212bfe477aafe9d185af4d75724833f0ce6b268a7
+    restart: unless-stopped
+    environment:
+      TITLE: LibreSpeed
+      USE_NEW_DESIGN: 'false'
+      TELEMETRY: 'false'
+      PASSWORD: ''
+      GDPR_EMAIL: ''
+    command:
+      - bash
+      - -c
+      - PASSWORD="$${PASSWORD:-PASSWORD}" exec bash /entrypoint.sh
+    volumes:
+      - ${APP_DATA_DIR}/data/librespeed-data:/database

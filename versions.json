@@ -283,6 +283,10 @@
     "hash": "7b9c2d0b8d991eef2a1003a1751fe3ded1c8bc117fb6ed22ad5be82cbeafe123",
     "version": 4
   },
+  "librespeed": {
+    "hash": "87c9514dd7734d81d463b74f7f450112b8e2a55cf57323bb1039e9d0913e5641",
+    "version": 1
+  },
   "libretranslate": {
     "hash": "ef63770894496ea30d2d6c4720831456f1a6837d4bd4c0bc909e5b773e12dabb",
     "version": 4

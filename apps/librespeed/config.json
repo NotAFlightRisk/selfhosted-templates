@@ -1,0 +1,82 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "librespeed",
+  "available": true,
+  "name": "LibreSpeed",
+  "tipi_version": 1,
+  "version": "6",
+  "short_desc": "Test how fast your connection to your own server is",
+  "author": "librespeed",
+  "source": "https://github.com/librespeed/speedtest",
+  "website": "https://selfhosted-templates.peng.ly/librespeed",
+  "categories": [
+    "network",
+    "utilities"
+  ],
+  "port": 8970,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": [
+    {
+      "env_variable": "LIBRESPEED_TITLE",
+      "label": "Title of the page",
+      "type": "text",
+      "required": false,
+      "default": "LibreSpeed"
+    },
+    {
+      "env_variable": "LIBRESPEED_NEW_DESIGN",
+      "label": "Which design?",
+      "type": "text",
+      "required": false,
+      "default": "false",
+      "options": [
+        {
+          "value": "false",
+          "label": "Classic"
+        },
+        {
+          "value": "true",
+          "label": "Modern"
+        }
+      ]
+    },
+    {
+      "env_variable": "LIBRESPEED_HISTORY",
+      "label": "Keep a history of the results?",
+      "type": "text",
+      "required": false,
+      "default": "false",
+      "options": [
+        {
+          "value": "false",
+          "label": "No"
+        },
+        {
+          "value": "true",
+          "label": "Yes"
+        }
+      ]
+    },
+    {
+      "env_variable": "LIBRESPEED_PASSWORD",
+      "label": "Password for the history",
+      "type": "password",
+      "required": false,
+      "hint": "Only if you're keeping one. Use just letters and numbers, or it won't start."
+    },
+    {
+      "env_variable": "LIBRESPEED_EMAIL",
+      "label": "Contact email for the privacy policy",
+      "type": "text",
+      "required": false,
+      "hint": "This is LIBRESPEED_EMAIL in the notes."
+    }
+  ]
+}
