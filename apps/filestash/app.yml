@@ -1,0 +1,37 @@
+name: Filestash
+tagline: Browse, edit and share files from S3, SFTP, SMB and more
+description: >-
+  File manager for the storage you already have. It connects to S3, SFTP, FTP, WebDAV, Windows shares,
+  Git, Dropbox, Google Drive and others, and lets you open, edit, search and share what's on them from
+  a browser.
+categories: [File Sharing, Storage, Cloud]
+source: https://github.com/mickael-kerjean/filestash
+docs: https://www.filestash.app/docs/
+logo: https://raw.githubusercontent.com/mickael-kerjean/filestash/master/public/assets/logo/android-chrome-512x512.png
+
+web:
+  service: filestash
+  port: 8334
+
+settings:
+  FILESTASH_WEB_PORT:
+    label: Host port for the web UI
+
+owner:
+  filestash-data: "1000:1000"
+
+note: |
+  Open {url} as soon as it's running and pick an admin password, since whoever gets there first is
+  the one who picks it. Then choose where your files are.
+
+  If they're on another server, there are presets for SFTP and S3, and the Storage page in the admin
+  area has the rest. You log in with whatever you use for that server.
+
+  To keep files here instead, pick "Local files - just for me", then log in at `{url}/login` with your
+  admin password. You'll start in the `files` folder, so keep everything in there, as anything you put
+  outside of it is gone the next time this updates.
+
+  Get back to the settings at `{url}/admin`. If you'll be using it from outside your home, put it
+  behind HTTPS, since you're typing in passwords to your other servers.
+
+  Your settings and any files you keep here are in the `filestash-data` volume.
