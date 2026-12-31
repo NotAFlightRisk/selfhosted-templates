@@ -6,7 +6,7 @@ description: >-
 categories: [Wiki, Documents]
 source: https://github.com/dokuwiki/dokuwiki
 docs: https://www.dokuwiki.org/manual
-logo: https://raw.githubusercontent.com/dokuwiki/dokuwiki/master/lib/tpl/dokuwiki/images/dokuwiki.svg
+logo: https://raw.githubusercontent.com/dokuwiki/dokuwiki/master/data/media/wiki/dokuwiki.svg
 
 web:
   service: dokuwiki
