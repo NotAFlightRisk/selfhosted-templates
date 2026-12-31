@@ -18,13 +18,13 @@ Find your platform, paste in the URL, and the apps show up in its list. If you n
 <!-- platforms -->
 | Platform | Apps | Where to go | What to paste |
 | --- | --- | --- | --- |
-| [Portainer](https://selfhosted-templates.peng.ly/portainer) | 152 | Settings --> App Templates | `https://selfhosted-templates.peng.ly/templates.json` |
-| [Dockhand](https://selfhosted-templates.peng.ly/dockhand) | 152 | Templates --> Sources --> Add source | `https://selfhosted-templates.peng.ly/templates.json` |
-| [Arcane](https://selfhosted-templates.peng.ly/arcane) | 152 | Templates --> Registries --> Add Registry | `https://selfhosted-templates.peng.ly/arcane.json` |
-| [Dokploy](https://selfhosted-templates.peng.ly/dokploy) | 152 | Create --> Template --> Template source | `https://selfhosted-templates.peng.ly/dokploy` |
-| [CapRover](https://selfhosted-templates.peng.ly/caprover) | 146 | Apps --> Create App --> One-Click App | `https://selfhosted-templates.peng.ly/caprover` |
-| [Runtipi](https://selfhosted-templates.peng.ly/runtipi) | 151 | Settings --> App Stores --> Add appstore | `https://selfhosted-templates.peng.ly/runtipi.git` |
-| [Umbrel](https://selfhosted-templates.peng.ly/umbrel) | 151 | App Store --> three dots --> Community App Stores | `https://selfhosted-templates.peng.ly/umbrel.git` |
+| [Portainer](https://selfhosted-templates.peng.ly/portainer) | 153 | Settings --> App Templates | `https://selfhosted-templates.peng.ly/templates.json` |
+| [Dockhand](https://selfhosted-templates.peng.ly/dockhand) | 153 | Templates --> Sources --> Add source | `https://selfhosted-templates.peng.ly/templates.json` |
+| [Arcane](https://selfhosted-templates.peng.ly/arcane) | 153 | Templates --> Registries --> Add Registry | `https://selfhosted-templates.peng.ly/arcane.json` |
+| [Dokploy](https://selfhosted-templates.peng.ly/dokploy) | 153 | Create --> Template --> Template source | `https://selfhosted-templates.peng.ly/dokploy` |
+| [CapRover](https://selfhosted-templates.peng.ly/caprover) | 147 | Apps --> Create App --> One-Click App | `https://selfhosted-templates.peng.ly/caprover` |
+| [Runtipi](https://selfhosted-templates.peng.ly/runtipi) | 152 | Settings --> App Stores --> Add appstore | `https://selfhosted-templates.peng.ly/runtipi.git` |
+| [Umbrel](https://selfhosted-templates.peng.ly/umbrel) | 152 | App Store --> three dots --> Community App Stores | `https://selfhosted-templates.peng.ly/umbrel.git` |
 | [ZimaOS](https://selfhosted-templates.peng.ly/zimaos) | 61 | App Store --> gear by Community store --> + | `https://selfhosted-templates.peng.ly/zimaos/store.json` |
 | [CasaOS](https://selfhosted-templates.peng.ly/casaos) | 61 | App Store --> number of apps (top right) --> More apps | `https://selfhosted-templates.peng.ly/casaos.zip` |
 <!-- /platforms -->
@@ -108,6 +108,7 @@ The `.env` starts with how to get going, then says what each setting is for. Fil
 | <img src="https://raw.githubusercontent.com/go-gitea/gitea/main/assets/logo.svg" width="16" alt="" /> [Gitea](https://github.com/go-gitea/gitea) | Host your own Git repos, with issues and pull requests |  |
 | <img src="https://avatars.githubusercontent.com/u/13361707?s=256" width="16" alt="" /> [GLPI](https://github.com/glpi-project/glpi) | Keep track of IT kit and handle support tickets | ZimaOS, CasaOS |
 | <img src="https://raw.githubusercontent.com/gotify/server/master/ui/public/static/mstile-310x310.png" width="16" alt="" /> [Gotify](https://github.com/gotify/server) | Send yourself messages from scripts, servers and apps | ZimaOS, CasaOS |
+| <img src="https://raw.githubusercontent.com/grafana/grafana/main/public/img/grafana_icon.svg" width="16" alt="" /> [Grafana](https://github.com/grafana/grafana) | Dashboards, graphs and alerts for whatever you measure | ZimaOS, CasaOS |
 | <img src="https://raw.githubusercontent.com/gristlabs/grist-core/main/static/icons/favicon.png" width="16" alt="" /> [Grist](https://github.com/gristlabs/grist-core) | Spreadsheet that works like a database | ZimaOS, CasaOS |
 | <img src="https://raw.githubusercontent.com/halo-dev/halo/main/ui/src/assets/logo.png" width="16" alt="" /> [Halo](https://github.com/halo-dev/halo) | Website and blog you run from a web console | ZimaOS, CasaOS |
 | <img src="https://avatars.githubusercontent.com/u/13053880" width="16" alt="" /> [Healthchecks](https://github.com/healthchecks/healthchecks) | Get told when a backup or scheduled job doesn't run | ZimaOS, CasaOS |
