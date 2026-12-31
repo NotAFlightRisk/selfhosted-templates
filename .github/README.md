@@ -18,13 +18,13 @@ Find your platform, paste in the URL, and the apps show up in its list. If you n
 <!-- platforms -->
 | Platform | Apps | Where to go | What to paste |
 | --- | --- | --- | --- |
-| [Portainer](https://selfhosted-templates.peng.ly/portainer) | 159 | Settings --> App Templates | `https://selfhosted-templates.peng.ly/templates.json` |
-| [Dockhand](https://selfhosted-templates.peng.ly/dockhand) | 159 | Templates --> Sources --> Add source | `https://selfhosted-templates.peng.ly/templates.json` |
-| [Arcane](https://selfhosted-templates.peng.ly/arcane) | 159 | Templates --> Registries --> Add Registry | `https://selfhosted-templates.peng.ly/arcane.json` |
-| [Dokploy](https://selfhosted-templates.peng.ly/dokploy) | 159 | Create --> Template --> Template source | `https://selfhosted-templates.peng.ly/dokploy` |
-| [CapRover](https://selfhosted-templates.peng.ly/caprover) | 152 | Apps --> Create App --> One-Click App | `https://selfhosted-templates.peng.ly/caprover` |
-| [Runtipi](https://selfhosted-templates.peng.ly/runtipi) | 158 | Settings --> App Stores --> Add appstore | `https://selfhosted-templates.peng.ly/runtipi.git` |
-| [Umbrel](https://selfhosted-templates.peng.ly/umbrel) | 158 | App Store --> three dots --> Community App Stores | `https://selfhosted-templates.peng.ly/umbrel.git` |
+| [Portainer](https://selfhosted-templates.peng.ly/portainer) | 160 | Settings --> App Templates | `https://selfhosted-templates.peng.ly/templates.json` |
+| [Dockhand](https://selfhosted-templates.peng.ly/dockhand) | 160 | Templates --> Sources --> Add source | `https://selfhosted-templates.peng.ly/templates.json` |
+| [Arcane](https://selfhosted-templates.peng.ly/arcane) | 160 | Templates --> Registries --> Add Registry | `https://selfhosted-templates.peng.ly/arcane.json` |
+| [Dokploy](https://selfhosted-templates.peng.ly/dokploy) | 160 | Create --> Template --> Template source | `https://selfhosted-templates.peng.ly/dokploy` |
+| [CapRover](https://selfhosted-templates.peng.ly/caprover) | 153 | Apps --> Create App --> One-Click App | `https://selfhosted-templates.peng.ly/caprover` |
+| [Runtipi](https://selfhosted-templates.peng.ly/runtipi) | 159 | Settings --> App Stores --> Add appstore | `https://selfhosted-templates.peng.ly/runtipi.git` |
+| [Umbrel](https://selfhosted-templates.peng.ly/umbrel) | 159 | App Store --> three dots --> Community App Stores | `https://selfhosted-templates.peng.ly/umbrel.git` |
 | [ZimaOS](https://selfhosted-templates.peng.ly/zimaos) | 63 | App Store --> gear by Community store --> + | `https://selfhosted-templates.peng.ly/zimaos/store.json` |
 | [CasaOS](https://selfhosted-templates.peng.ly/casaos) | 63 | App Store --> number of apps (top right) --> More apps | `https://selfhosted-templates.peng.ly/casaos.zip` |
 <!-- /platforms -->
@@ -78,6 +78,7 @@ The `.env` starts with how to get going, then says what each setting is for. Fil
 | <img src="https://raw.githubusercontent.com/dgtlmoon/changedetection.io/master/changedetectionio/static/favicons/android-chrome-256x256.png" width="16" alt="" /> [changedetection.io](https://github.com/dgtlmoon/changedetection.io) | Get an alert when a web page changes |  |
 | <img src="https://avatars.githubusercontent.com/u/177466511?s=256" width="16" alt="" /> [ChartDB](https://github.com/chartdb/chartdb) | Draw your database's diagram from a single query |  |
 | <img src="https://raw.githubusercontent.com/cloudreve/frontend/master/public/static/img/logo512.png" width="16" alt="" /> [Cloudreve](https://github.com/cloudreve/cloudreve) | Your own cloud drive, with share links and WebDAV |  |
+| <img src="https://raw.githubusercontent.com/coder/code-server/main/src/browser/media/pwa-icon-512.png" width="16" alt="" /> [code-server](https://github.com/coder/code-server) | VS Code in your browser, with a terminal | ZimaOS, CasaOS |
 | <img src="https://raw.githubusercontent.com/Athou/commafeed/master/commafeed-client/src/assets/logo.svg" width="16" alt="" /> [CommaFeed](https://github.com/Athou/commafeed) | RSS reader in the style of Google Reader |  |
 | <img src="https://raw.githubusercontent.com/C4illin/ConvertX/main/public/apple-touch-icon.png" width="16" alt="" /> [ConvertX](https://github.com/C4illin/ConvertX) | Convert files between over a thousand formats |  |
 | <img src="https://raw.githubusercontent.com/9001/copyparty/hovudstraum/docs/logo-sq.svg" width="16" alt="" /> [copyparty](https://github.com/9001/copyparty) | File server with resumable uploads and WebDAV | ZimaOS, CasaOS |
