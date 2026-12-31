@@ -1,0 +1,64 @@
+services:
+  app_proxy:
+    environment:
+      APP_HOST: selfhosted-romm_romm_1
+      APP_PORT: 8080
+  romm:
+    image: rommapp/romm:5@sha256:2a25d29b01e74189b6d64565a9a71ca4c5bd578a2acf45abdc13477599da7076
+    restart: unless-stopped
+    environment:
+      DB_HOST: selfhosted-romm-mariadb
+      DB_NAME: romm
+      DB_USER: romm
+      DB_PASSWD: ${ROMM_DB_PASSWORD}
+      ROMM_AUTH_SECRET_KEY: ${ROMM_SECRET}
+      HASHEOUS_API_ENABLED: 'true'
+      IGDB_CLIENT_ID: ''
+      IGDB_CLIENT_SECRET: ''
+      SCREENSCRAPER_USER: ''
+      SCREENSCRAPER_PASSWORD: ''
+      STEAMGRIDDB_API_KEY: ''
+      RETROACHIEVEMENTS_API_KEY: ''
+    volumes:
+      - ${APP_DATA_DIR}/data/romm-data:/romm
+      - ${APP_DATA_DIR}/data/romm-redis:/redis-data
+    healthcheck:
+      test:
+        - CMD
+        - wget
+        - -qO
+        - /dev/null
+        - http://127.0.0.1:8080/api/heartbeat
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 3m
+    depends_on:
+      mariadb:
+        condition: service_healthy
+    networks:
+      default:
+        aliases:
+          - selfhosted-romm-romm
+  mariadb:
+    image: mariadb:11.4@sha256:a106fece95d9c406df814614fb6c7922df0687a04b38810c794223e12758eca0
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: romm
+      MARIADB_USER: romm
+      MARIADB_PASSWORD: ${ROMM_DB_PASSWORD}
+      MARIADB_RANDOM_ROOT_PASSWORD: '1'
+    volumes:
+      - ${APP_DATA_DIR}/data/romm-db:/var/lib/mysql
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - mariadb-admin ping -h 127.0.0.1 -u romm -p"$$MARIADB_PASSWORD"
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 1m
+    networks:
+      default:
+        aliases:
+          - selfhosted-romm-mariadb

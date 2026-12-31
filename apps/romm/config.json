@@ -1,0 +1,101 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "romm",
+  "available": true,
+  "name": "RomM",
+  "tipi_version": 1,
+  "version": "5",
+  "short_desc": "Keep your retro games together, and play them in the browser",
+  "author": "rommapp",
+  "source": "https://github.com/rommapp/romm",
+  "website": "https://selfhosted-templates.peng.ly/romm",
+  "categories": [
+    "utilities",
+    "media"
+  ],
+  "port": 8960,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": [
+    {
+      "env_variable": "ROMM_SECRET",
+      "label": "Secret key",
+      "type": "random",
+      "encoding": "hex",
+      "min": 64
+    },
+    {
+      "env_variable": "ROMM_DB_PASSWORD",
+      "label": "Database password",
+      "type": "random",
+      "encoding": "hex",
+      "min": 64
+    },
+    {
+      "env_variable": "ROMM_HASHEOUS",
+      "label": "Look games up on Hasheous?",
+      "type": "text",
+      "required": false,
+      "hint": "It's free and doesn't need an account. RomM sends it a fingerprint of each game.",
+      "default": "true",
+      "options": [
+        {
+          "value": "true",
+          "label": "Yes"
+        },
+        {
+          "value": "false",
+          "label": "No"
+        }
+      ]
+    },
+    {
+      "env_variable": "ROMM_IGDB_ID",
+      "label": "IGDB client ID",
+      "type": "text",
+      "required": false,
+      "hint": "This is ROMM_IGDB_ID in the notes."
+    },
+    {
+      "env_variable": "ROMM_IGDB_SECRET",
+      "label": "IGDB client secret",
+      "type": "password",
+      "required": false,
+      "hint": "This is ROMM_IGDB_SECRET in the notes."
+    },
+    {
+      "env_variable": "ROMM_SCREENSCRAPER_USER",
+      "label": "ScreenScraper username",
+      "type": "text",
+      "required": false,
+      "hint": "This is ROMM_SCREENSCRAPER_USER in the notes."
+    },
+    {
+      "env_variable": "ROMM_SCREENSCRAPER_PASSWORD",
+      "label": "ScreenScraper password",
+      "type": "password",
+      "required": false,
+      "hint": "This is ROMM_SCREENSCRAPER_PASSWORD in the notes."
+    },
+    {
+      "env_variable": "ROMM_STEAMGRIDDB_KEY",
+      "label": "SteamGridDB API key",
+      "type": "password",
+      "required": false,
+      "hint": "This is ROMM_STEAMGRIDDB_KEY in the notes."
+    },
+    {
+      "env_variable": "ROMM_RETROACHIEVEMENTS_KEY",
+      "label": "RetroAchievements API key",
+      "type": "password",
+      "required": false,
+      "hint": "This is ROMM_RETROACHIEVEMENTS_KEY in the notes."
+    }
+  ]
+}

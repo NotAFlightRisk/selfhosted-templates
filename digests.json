@@ -170,6 +170,7 @@
   "rcourtman/pulse:6": "sha256:31571c65f479726000aeaffcf1ae17f881f4f79b1d9b71766471a4e93e02bbf4",
   "redis:7-alpine": "sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe",
   "redis:8-alpine": "sha256:7c001f908c1ff6b7cb87fabf75dce17abea4de0f4a4a1e26d94a43a7c2a4ddb2",
+  "rommapp/romm:5": "sha256:2a25d29b01e74189b6d64565a9a71ca4c5bd578a2acf45abdc13477599da7076",
   "rssbridge/rss-bridge:latest": "sha256:a7e7e03816b19b18a852ff1a38a5c211df45663427da97b22e323bc8df6445e3",
   "rustfs/rustfs:latest": "sha256:2b7ab5b97481d4670de29826b09999ec809ad94e1825cec39642023477742620",
   "rustrak/rustrak-server:latest": "sha256:b6248791aee064efb4f17510b8b396e8b973a9b40c4e0d8d31d60972bb47afee",

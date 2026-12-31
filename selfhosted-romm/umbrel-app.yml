@@ -1,0 +1,71 @@
+manifestVersion: 1.1
+id: selfhosted-romm
+name: RomM
+tagline: Keep your retro games together, and play them in the browser
+icon: https://raw.githubusercontent.com/rommapp/romm/master/.github/resources/isotipo.png
+category: media
+version: 5-755e767
+port: 28960
+path: ''
+description: |-
+  Game library for your old consoles. Upload your games and it finds the covers, screenshots and descriptions, keeps your saves, and lets you play a lot of them right there in the browser.
+
+  Open `http://umbrel.local:28960` as soon as it's running and go through the setup, since whoever gets there first makes the admin account. Pick the consoles you've got games for, and it makes a folder for each of them. Nobody else can get in unless you add them.
+
+  Then add your games from the upload page. A lot of the older consoles play right in the browser, and your saves are kept with the game.
+
+  It sends a fingerprint of each game to [Hasheous](https://hasheous.org) to find out what it is, and you can turn that off. For more covers and descriptions, get a key from one or more of the places that RomM can use, and add it to its environment variables. They're `IGDB_CLIENT_ID` and `IGDB_CLIENT_SECRET`, `SCREENSCRAPER_USER` and `SCREENSCRAPER_PASSWORD`, `STEAMGRIDDB_API_KEY`, or `RETROACHIEVEMENTS_API_KEY`. [RomM's docs](https://docs.romm.app/latest/Getting-Started/Metadata-Providers/) say how to get each one.
+
+  Your games, saves and covers are in the `romm-data` folder, and everything RomM knows about them is in `romm-db`, so back up both.
+
+  Umbrel asks for your Umbrel password before it opens an app. To let other people or other apps in, right-click its icon, open Settings and turn off **Require Umbrel login**. Its environment variables are in there too, under Advanced.
+
+  Docs: https://docs.romm.app/latest/
+developer: rommapp
+website: https://selfhosted-templates.peng.ly/romm
+repo: https://github.com/rommapp/romm
+support: https://github.com/NotAFlightRisk/selfhosted-templates/issues
+gallery: []
+dependencies: []
+releaseNotes: ''
+storage:
+  dataRoot: data
+environment:
+  - name: HASHEOUS_API_ENABLED
+    services:
+      - romm
+    default: 'true'
+    note: Look games up on Hasheous? It's free and doesn't need an account. RomM sends it a fingerprint of each game.
+    options:
+      - 'true'
+      - 'false'
+  - name: IGDB_CLIENT_ID
+    services:
+      - romm
+    default: ''
+    note: IGDB client ID.
+  - name: IGDB_CLIENT_SECRET
+    services:
+      - romm
+    default: ''
+    note: IGDB client secret.
+  - name: SCREENSCRAPER_USER
+    services:
+      - romm
+    default: ''
+    note: ScreenScraper username.
+  - name: SCREENSCRAPER_PASSWORD
+    services:
+      - romm
+    default: ''
+    note: ScreenScraper password.
+  - name: STEAMGRIDDB_API_KEY
+    services:
+      - romm
+    default: ''
+    note: SteamGridDB API key.
+  - name: RETROACHIEVEMENTS_API_KEY
+    services:
+      - romm
+    default: ''
+    note: RetroAchievements API key.

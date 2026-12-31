@@ -1,0 +1,58 @@
+services:
+  romm:
+    image: rommapp/romm:5
+    restart: unless-stopped
+    environment:
+      DB_HOST: mariadb
+      DB_NAME: romm
+      DB_USER: romm
+      DB_PASSWD: ${ROMM_DB_PASSWORD:?Set a database password}
+      ROMM_AUTH_SECRET_KEY: ${ROMM_SECRET:?Set a secret key}
+      HASHEOUS_API_ENABLED: ${ROMM_HASHEOUS:-true}
+      IGDB_CLIENT_ID: ${ROMM_IGDB_ID:-}
+      IGDB_CLIENT_SECRET: ${ROMM_IGDB_SECRET:-}
+      SCREENSCRAPER_USER: ${ROMM_SCREENSCRAPER_USER:-}
+      SCREENSCRAPER_PASSWORD: ${ROMM_SCREENSCRAPER_PASSWORD:-}
+      STEAMGRIDDB_API_KEY: ${ROMM_STEAMGRIDDB_KEY:-}
+      RETROACHIEVEMENTS_API_KEY: ${ROMM_RETROACHIEVEMENTS_KEY:-}
+    volumes:
+      - ${APP_DATA_DIR}/data/romm-data:/romm
+      - ${APP_DATA_DIR}/data/romm-redis:/redis-data
+    healthcheck:
+      test:
+        - CMD
+        - wget
+        - -qO
+        - /dev/null
+        - http://127.0.0.1:8080/api/heartbeat
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 3m
+    depends_on:
+      mariadb:
+        condition: service_healthy
+    x-runtipi:
+      is_main: true
+      internal_port: 8080
+  mariadb:
+    image: mariadb:11.4
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: romm
+      MARIADB_USER: romm
+      MARIADB_PASSWORD: ${ROMM_DB_PASSWORD:?Set a database password}
+      MARIADB_RANDOM_ROOT_PASSWORD: '1'
+    volumes:
+      - ${APP_DATA_DIR}/data/romm-db:/var/lib/mysql
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - mariadb-admin ping -h 127.0.0.1 -u romm -p"$$MARIADB_PASSWORD"
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 1m
+x-runtipi:
+  schema_version: 2
+  overrides: []

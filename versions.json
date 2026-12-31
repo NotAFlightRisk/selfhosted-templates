@@ -491,6 +491,10 @@
     "hash": "2a905ad770cdb2a65074e4c632b31f56028013a3e7d94983e475d128ebbb7c8a",
     "version": 5
   },
+  "romm": {
+    "hash": "86ba481f6e9776c6503f0cad9aa439272255d9c2b566b719e5b6e4b9616bcc46",
+    "version": 1
+  },
   "rss-bridge": {
     "hash": "fba63975335b87bfbf2c4428d92a49eacef68b3bea843285e94f80ee548d65bf",
     "version": 4
