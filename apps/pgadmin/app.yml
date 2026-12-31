@@ -1,0 +1,44 @@
+name: pgAdmin
+tagline: Look after your PostgreSQL databases from a browser
+description: >-
+  The usual admin tool for PostgreSQL. Browse your databases, edit rows, write queries and see how they
+  run, and take backups or restore them, for as many servers as you like.
+categories: [Database, Development]
+source: https://github.com/pgadmin-org/pgadmin4
+docs: https://www.pgadmin.org/docs/pgadmin4/latest/container_deployment.html
+logo: https://avatars.githubusercontent.com/u/113517144?s=256
+
+web:
+  service: pgadmin
+  port: 8080
+
+settings:
+  PGADMIN_EMAIL:
+    label: Email
+    help: What you log in with. It doesn't get sent anything, and it's only used the first time it starts.
+  PGADMIN_PASSWORD:
+    label: Password
+    help: At least 6 characters. Only used the first time it starts.
+    password: hex 16
+  PGADMIN_PORT:
+    label: Host port for the web UI
+
+owner:
+  pgadmin-data: "5050:0"
+
+login:
+  username: PGADMIN_EMAIL
+  password: PGADMIN_PASSWORD
+
+note: |
+  The first start takes about half a minute. Then open {url} and log in with the email and password you
+  set. They're only used the first time, so change them in pgAdmin after that.
+
+  It doesn't come with a database, so add yours with Add New Server. For the host, use your server's IP
+  address or name, as `localhost` is pgAdmin's own container. The database has to have its port open to
+  the network, or be on the same Docker network as pgAdmin.
+
+  Nobody can sign up by themselves, so add people under User Management, in the menu at the top right.
+
+  Your servers, saved passwords and backups are in the `pgadmin-data` volume. It gets your picture from
+  Gravatar, and checks pgadmin.org for new versions.
