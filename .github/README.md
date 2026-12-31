@@ -18,13 +18,13 @@ Find your platform, paste in the URL, and the apps show up in its list. If you n
 <!-- platforms -->
 | Platform | Apps | Where to go | What to paste |
 | --- | --- | --- | --- |
-| [Portainer](https://selfhosted-templates.peng.ly/portainer) | 164 | Settings --> App Templates | `https://selfhosted-templates.peng.ly/templates.json` |
-| [Dockhand](https://selfhosted-templates.peng.ly/dockhand) | 164 | Templates --> Sources --> Add source | `https://selfhosted-templates.peng.ly/templates.json` |
-| [Arcane](https://selfhosted-templates.peng.ly/arcane) | 164 | Templates --> Registries --> Add Registry | `https://selfhosted-templates.peng.ly/arcane.json` |
-| [Dokploy](https://selfhosted-templates.peng.ly/dokploy) | 164 | Create --> Template --> Template source | `https://selfhosted-templates.peng.ly/dokploy` |
-| [CapRover](https://selfhosted-templates.peng.ly/caprover) | 157 | Apps --> Create App --> One-Click App | `https://selfhosted-templates.peng.ly/caprover` |
-| [Runtipi](https://selfhosted-templates.peng.ly/runtipi) | 163 | Settings --> App Stores --> Add appstore | `https://selfhosted-templates.peng.ly/runtipi.git` |
-| [Umbrel](https://selfhosted-templates.peng.ly/umbrel) | 163 | App Store --> three dots --> Community App Stores | `https://selfhosted-templates.peng.ly/umbrel.git` |
+| [Portainer](https://selfhosted-templates.peng.ly/portainer) | 165 | Settings --> App Templates | `https://selfhosted-templates.peng.ly/templates.json` |
+| [Dockhand](https://selfhosted-templates.peng.ly/dockhand) | 165 | Templates --> Sources --> Add source | `https://selfhosted-templates.peng.ly/templates.json` |
+| [Arcane](https://selfhosted-templates.peng.ly/arcane) | 165 | Templates --> Registries --> Add Registry | `https://selfhosted-templates.peng.ly/arcane.json` |
+| [Dokploy](https://selfhosted-templates.peng.ly/dokploy) | 165 | Create --> Template --> Template source | `https://selfhosted-templates.peng.ly/dokploy` |
+| [CapRover](https://selfhosted-templates.peng.ly/caprover) | 158 | Apps --> Create App --> One-Click App | `https://selfhosted-templates.peng.ly/caprover` |
+| [Runtipi](https://selfhosted-templates.peng.ly/runtipi) | 164 | Settings --> App Stores --> Add appstore | `https://selfhosted-templates.peng.ly/runtipi.git` |
+| [Umbrel](https://selfhosted-templates.peng.ly/umbrel) | 164 | App Store --> three dots --> Community App Stores | `https://selfhosted-templates.peng.ly/umbrel.git` |
 | [ZimaOS](https://selfhosted-templates.peng.ly/zimaos) | 63 | App Store --> gear by Community store --> + | `https://selfhosted-templates.peng.ly/zimaos/store.json` |
 | [CasaOS](https://selfhosted-templates.peng.ly/casaos) | 63 | App Store --> number of apps (top right) --> More apps | `https://selfhosted-templates.peng.ly/casaos.zip` |
 <!-- /platforms -->
@@ -69,6 +69,7 @@ The `.env` starts with how to get going, then says what each setting is for. Fil
 | <img src="https://raw.githubusercontent.com/toeverything/AFFiNE/canary/packages/frontend/core/public/favicon-192.png" width="16" alt="" /> [AFFiNE](https://github.com/toeverything/AFFiNE) | Docs, whiteboards and databases in one workspace |  |
 | <img src="https://raw.githubusercontent.com/Mintplex-Labs/anything-llm/master/frontend/public/favicon.png" width="16" alt="" /> [AnythingLLM](https://github.com/Mintplex-Labs/anything-llm) | Chat with your own documents, using any AI model |  |
 | <img src="https://raw.githubusercontent.com/apache/answer-website/main/static/img/head-icon.png" width="16" alt="" /> [Apache Answer](https://github.com/apache/answer) | Q&A site for your community or team |  |
+| <img src="https://raw.githubusercontent.com/caronc/apprise-api/master/apprise_api/static/logo.png" width="16" alt="" /> [Apprise](https://github.com/caronc/apprise-api) | Send one message to all your chat apps, phones and inboxes | ZimaOS, CasaOS |
 | <img src="https://raw.githubusercontent.com/daya0576/beaverhabits/main/statics/images/apple-touch-icon-v4.png" width="16" alt="" /> [Beaver Habit Tracker](https://github.com/daya0576/beaverhabits) | Tick off your habits and see the streaks | CapRover, ZimaOS, CasaOS |
 | <img src="https://raw.githubusercontent.com/alam00000/bentopdf/main/public/images/favicon-512x512.png" width="16" alt="" /> [BentoPDF](https://github.com/alam00000/bentopdf) | Merge, split, convert and edit PDFs in your browser |  |
 | <img src="https://raw.githubusercontent.com/henrygd/beszel/main/internal/site/public/static/icon.png" width="16" alt="" /> [Beszel](https://github.com/henrygd/beszel) | Keep an eye on all your servers from one page |  |
