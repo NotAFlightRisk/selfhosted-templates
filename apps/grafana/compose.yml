@@ -5,7 +5,6 @@ services:
     ports:
       - "${GRAFANA_PORT:-3040}:3000"
     environment:
-      GF_SECURITY_ADMIN_USER: ${GRAFANA_ADMIN_USER:-admin}
       GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:?Set a password}
       GF_SECURITY_SECRET_KEY: ${GRAFANA_SECRET_KEY:?Set a secret key}
       GF_SECRETS_MANAGER_ENCRYPTION_SECRET_KEY_V1_SECRET_KEY: ${GRAFANA_SECRET_KEY:?Set a secret key}
@@ -18,7 +17,7 @@ services:
       interval: 10s
       timeout: 5s
       retries: 5
-      start_period: 2m
+      start_period: 5m
 
 volumes:
   grafana-data:
