@@ -1,0 +1,32 @@
+services:
+  app_proxy:
+    environment:
+      APP_HOST: selfhosted-wallabag_wallabag_1
+      APP_PORT: 80
+  wallabag:
+    image: wallabag/wallabag:2@sha256:957dd984804462367132482c37d7bd1512cabe8a9503ec22e06efddc2872942b
+    restart: unless-stopped
+    command:
+      - sh
+      - -c
+      - |
+        set -e
+        test -x /entrypoint.sh
+        [ -s data/db/wallabag.sqlite ] || touch data/.first-start
+        [ ! -e data/.first-start ] || rm -f data/db/wallabag.sqlite*
+        /entrypoint.sh migrate
+        if [ -e data/.first-start ]; then
+          su -s /bin/sh nobody -c 'php bin/console fos:user:change-password --env=prod -- wallabag "$$WALLABAG_PASSWORD"'
+          rm data/.first-start
+        fi
+        exec s6-svscan /etc/s6/
+    environment:
+      SYMFONY__ENV__DOMAIN_NAME: http://${DEVICE_DOMAIN_NAME}:${APP_PROXY_PORT}
+      SYMFONY__ENV__SECRET: ${WALLABAG_SECRET}
+      WALLABAG_PASSWORD: ${APP_PASSWORD}
+    volumes:
+      - ${APP_DATA_DIR}/data/wallabag-data:/var/www/wallabag/data
+      - ${APP_DATA_DIR}/data/wallabag-images:/var/www/wallabag/web/assets/images
+    healthcheck:
+      interval: 10s
+      start_period: 5m

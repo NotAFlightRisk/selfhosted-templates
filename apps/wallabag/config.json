@@ -1,0 +1,40 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "wallabag",
+  "available": true,
+  "name": "wallabag",
+  "tipi_version": 1,
+  "version": "2",
+  "short_desc": "Save articles to read later, without the ads",
+  "author": "wallabag",
+  "source": "https://github.com/wallabag/wallabag",
+  "website": "https://selfhosted-templates.peng.ly/wallabag",
+  "categories": [
+    "utilities"
+  ],
+  "port": 8510,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": [
+    {
+      "env_variable": "WALLABAG_PASSWORD",
+      "label": "Password",
+      "type": "password",
+      "required": true,
+      "hint": "For the first login, where the username is wallabag. Pick a long one, or generate it with: openssl rand -hex 16"
+    },
+    {
+      "env_variable": "WALLABAG_SECRET",
+      "label": "Secret",
+      "type": "random",
+      "encoding": "hex",
+      "min": 64
+    }
+  ]
+}

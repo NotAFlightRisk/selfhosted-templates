@@ -1,0 +1,49 @@
+manifestVersion: 1.1
+id: selfhosted-wallabag
+name: wallabag
+tagline: Save articles to read later, without the ads
+icon: https://raw.githubusercontent.com/wallabag/wallabag/master/web/img/appicon/apple-touch-icon-512.png
+category: files
+version: 2-5f1a5d7
+port: 28510
+path: ''
+description: |-
+  Read it later app that saves the text of a page, so you can read it in peace on any of your devices. Has tags, highlights, search, RSS feeds and ebook exports, and imports from Pocket, Instapaper, Readability and Pinboard.
+
+  Umbrel makes up the password, and shows you it when you open the app.
+
+  The address is what you type in the browser, like `http://192.168.1.20:8510`. Every style and picture loads from it, so if it's wrong then you'll get a page of plain text and links. Change it if you move wallabag somewhere else.
+
+  Open `http://umbrel.local:28510` and log in as `wallabag` with your password. It's only read on the first start, so change it under Config --> Password after that. Sign-ups are closed, and you can add other people under Users management.
+
+  The browser extensions and phone apps are listed under Howto. They ask for this address, your login, and a client ID and secret, which you make under API clients management.
+
+  Pictures in your articles still load from the original site. To keep your own copies, set Download images locally to 1 under Internal Settings --> Misc, and they'll go in the `wallabag-images` folder. Everything else is in `wallabag-data`. It works over plain http, but it can't send any emails, so there's no resetting a password from the login page.
+
+  `SYMFONY__ENV__DOMAIN_NAME` starts out as `http://umbrel.local:28510`, so change that if you open it on any other address.
+
+  Umbrel asks for your Umbrel password before it opens an app. To let other people or other apps in, right-click its icon, open Settings and turn off **Require Umbrel login**. Its environment variables are in there too, under Advanced.
+
+  Docs: https://doc.wallabag.org
+developer: wallabag
+website: https://selfhosted-templates.peng.ly/wallabag
+repo: https://github.com/wallabag/wallabag
+support: https://github.com/NotAFlightRisk/selfhosted-templates/issues
+gallery: []
+dependencies: []
+releaseNotes: ''
+defaultUsername: wallabag
+deterministicPassword: true
+storage:
+  dataRoot: data
+environment:
+  - name: SYMFONY__ENV__DOMAIN_NAME
+    services:
+      - wallabag
+    default: http://umbrel.local:28510
+    note: Address you'll open it on. Exactly what you'll type in the browser, port included and no slash at the end, like http://192.168.1.20:8510
+  - name: WALLABAG_PASSWORD
+    services:
+      - wallabag
+    default: made by Umbrel
+    note: Password. For the first login, where the username is wallabag.
