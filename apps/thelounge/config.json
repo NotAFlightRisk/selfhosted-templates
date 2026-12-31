@@ -1,0 +1,77 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "thelounge",
+  "available": true,
+  "name": "The Lounge",
+  "tipi_version": 1,
+  "version": "4",
+  "short_desc": "IRC in your browser that stays connected when you leave",
+  "author": "thelounge",
+  "source": "https://github.com/thelounge/thelounge",
+  "website": "https://selfhosted-templates.peng.ly/thelounge",
+  "categories": [
+    "utilities"
+  ],
+  "port": 8990,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": [
+    {
+      "env_variable": "THELOUNGE_USER",
+      "label": "Username",
+      "type": "text",
+      "required": false,
+      "hint": "What you log in with, not your nickname on IRC. Changing it later makes a second user.",
+      "default": "admin"
+    },
+    {
+      "env_variable": "THELOUNGE_PASSWORD",
+      "label": "Password",
+      "type": "password",
+      "required": true,
+      "hint": "Only used when it makes the user, so change it in the app after that. Pick a long one, or generate it with: openssl rand -hex 16"
+    },
+    {
+      "env_variable": "THELOUNGE_PREVIEWS",
+      "label": "Show previews of links?",
+      "type": "text",
+      "required": false,
+      "hint": "Your server opens every link that's posted to get its title. The pictures come straight from the site, so it can see your IP address.",
+      "default": "false",
+      "options": [
+        {
+          "value": "false",
+          "label": "No"
+        },
+        {
+          "value": "true",
+          "label": "Yes"
+        }
+      ]
+    },
+    {
+      "env_variable": "THELOUNGE_BEHIND_PROXY",
+      "label": "Is it behind a reverse proxy?",
+      "type": "text",
+      "required": false,
+      "hint": "This is THELOUNGE_BEHIND_PROXY in the notes.",
+      "default": "false",
+      "options": [
+        {
+          "value": "false",
+          "label": "No"
+        },
+        {
+          "value": "true",
+          "label": "Yes"
+        }
+      ]
+    }
+  ]
+}
