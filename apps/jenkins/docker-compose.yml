@@ -1,0 +1,20 @@
+services:
+  jenkins:
+    image: jenkins/jenkins:lts
+    restart: unless-stopped
+    environment:
+      TZ: ${JENKINS_TZ:-UTC}
+    volumes:
+      - ${APP_DATA_DIR}/data/jenkins-home:/var/jenkins_home
+    healthcheck:
+      test: curl -fsS -o /dev/null http://127.0.0.1:8080/login
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 5m
+    x-runtipi:
+      is_main: true
+      internal_port: 8080
+x-runtipi:
+  schema_version: 2
+  overrides: []

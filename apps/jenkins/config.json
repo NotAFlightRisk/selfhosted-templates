@@ -1,0 +1,35 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "jenkins",
+  "available": true,
+  "name": "Jenkins",
+  "tipi_version": 1,
+  "version": "lts",
+  "short_desc": "Build, test and deploy your code on a schedule or a push",
+  "author": "jenkinsci",
+  "source": "https://github.com/jenkinsci/jenkins",
+  "website": "https://selfhosted-templates.peng.ly/jenkins",
+  "categories": [
+    "automation",
+    "development"
+  ],
+  "port": 8820,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": [
+    {
+      "env_variable": "JENKINS_TZ",
+      "label": "Timezone",
+      "type": "text",
+      "required": false,
+      "hint": "Like Europe/London. Scheduled jobs go by it.",
+      "default": "UTC"
+    }
+  ]
+}

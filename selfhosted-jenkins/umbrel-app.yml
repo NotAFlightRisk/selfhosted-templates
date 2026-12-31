@@ -1,0 +1,36 @@
+manifestVersion: 1.1
+id: selfhosted-jenkins
+name: Jenkins
+tagline: Build, test and deploy your code on a schedule or a push
+icon: https://avatars.githubusercontent.com/u/107424?v=4
+category: automation
+version: lts-8c92823
+port: 28820
+path: ''
+description: |-
+  Automation server for building, testing and deploying code, or running any script on a schedule. You set jobs up in the browser or keep them in a file next to your code, and there are about two thousand plugins to hook it up to everything else.
+
+  Open `http://umbrel.local:28820` and it asks for a password, which is in the container's logs, in between the rows of asterisks. Pick the suggested plugins, give them a few minutes to install, then make your admin account. Nobody else can sign up or look around, so you add people under Manage Jenkins --> Users.
+
+  Jobs run inside the Jenkins container to begin with. It has Git and Java but not much else, and no Docker. For anything more, add other machines under Manage Jenkins --> Nodes, over SSH or with the WebSocket option.
+
+  Everything lives in the `jenkins-home` folder. This follows the long-term support releases, and you update the plugins from inside Jenkins. It sends anonymous usage stats to the project, and you can switch that off under Manage Jenkins --> System.
+
+  Umbrel asks for your Umbrel password before it opens an app. To let other people or other apps in, right-click its icon, open Settings and turn off **Require Umbrel login**. Its environment variables are in there too, under Advanced.
+
+  Docs: https://www.jenkins.io/doc/
+developer: jenkinsci
+website: https://selfhosted-templates.peng.ly/jenkins
+repo: https://github.com/jenkinsci/jenkins
+support: https://github.com/NotAFlightRisk/selfhosted-templates/issues
+gallery: []
+dependencies: []
+releaseNotes: ''
+storage:
+  dataRoot: data
+environment:
+  - name: TZ
+    services:
+      - jenkins
+    default: UTC
+    note: Timezone. Like Europe/London. Scheduled jobs go by it.
