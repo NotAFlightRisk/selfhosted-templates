@@ -1,0 +1,76 @@
+name: Leantime
+tagline: Plan projects with tasks, timelines, goals and docs in one place
+description: >-
+  Project manager for people who aren't project managers. It has to-do lists, kanban boards, timelines,
+  milestones, goals, docs, whiteboards and timesheets, and is made with ADHD, dyslexia and autism in
+  mind.
+categories: [Project Management, Productivity]
+source: https://github.com/Leantime/leantime
+docs: https://docs.leantime.io/
+logo: https://raw.githubusercontent.com/Leantime/leantime/master/public/assets/images/icon-192.png
+
+web:
+  service: leantime
+  port: 8080
+
+settings:
+  LEANTIME_SECRET:
+    label: Secret key
+    help: Signs logins and encrypts what it saves. Keep it the same when you redeploy.
+    secret: hex 32
+  LEANTIME_DB_PASSWORD:
+    label: Database password
+    help: Keep it the same when you redeploy, or Leantime can't reach its database.
+    secret: hex 32
+  LEANTIME_PORT:
+    label: Host port for the web UI
+  LEANTIME_TZ:
+    label: Timezone
+    help: Like Europe/London. People can pick their own once they're in.
+  LEANTIME_URL:
+    label: Address for links in emails
+    help: Only if it's not the one you set it up on, like https://projects.example.com.
+    advanced: true
+  LEANTIME_MAIL:
+    label: Send emails?
+    options: { "false": "No", "true": "Yes" }
+    advanced: true
+  LEANTIME_MAIL_HOST:
+    label: Mail server
+    advanced: true
+  LEANTIME_MAIL_PORT:
+    label: Mail server port
+    advanced: true
+  LEANTIME_MAIL_USER:
+    label: Mail username
+    advanced: true
+  LEANTIME_MAIL_PASSWORD:
+    label: Mail password
+    password: chosen
+    advanced: true
+  LEANTIME_MAIL_FROM:
+    label: Address emails come from
+    advanced: true
+
+owner:
+  leantime-files: "1000:1000"
+  leantime-public: "1000:1000"
+  leantime-plugins: "1000:1000"
+
+note: |
+  Open {url} as soon as it's running and make your account, since whoever gets there first is the
+  admin. You'll pick a password on the page after that.
+
+  It can't send emails until you give it a mail server, so when you invite someone, open them in the
+  list of users and send them the invitation link yourself. To have it send them, set
+  `LEANTIME_MAIL` to `true` in the stack's environment variables, along with `LEANTIME_MAIL_HOST`,
+  `LEANTIME_MAIL_USER`, `LEANTIME_MAIL_PASSWORD` and `LEANTIME_MAIL_FROM`. The port's 587 unless you
+  set `LEANTIME_MAIL_PORT`, and 465 won't work.
+
+  Links in emails go to the address you set it up on. If you move it to another one, put the new one
+  in `LEANTIME_URL`, like `https://projects.example.com`.
+
+  It sends Leantime a few anonymous numbers each day, like how many projects and people you have. You
+  can turn that off in the company settings.
+
+  Everything's in the four `leantime-` volumes, and `leantime-db` is the one with your projects in it.
