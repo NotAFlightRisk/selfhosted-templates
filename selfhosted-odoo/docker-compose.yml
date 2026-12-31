@@ -1,0 +1,66 @@
+services:
+  app_proxy:
+    environment:
+      APP_HOST: selfhosted-odoo_odoo_1
+      APP_PORT: 8069
+  odoo:
+    image: odoo:19@sha256:ecba90513ed3f4e79e062abd52ce049391a958c2a243084ef12aec2a1d2876e2
+    restart: unless-stopped
+    environment:
+      HOST: selfhosted-odoo-postgres
+      USER: odoo
+      PASSWORD: ${ODOO_DB_PASSWORD}
+      MASTER_PASSWORD: ${APP_PASSWORD}
+      WEEKLY_REPORT: 'false'
+      ODOO_PROXY_MODE: 'true'
+    command:
+      - sh
+      - -c
+      - |
+        if ! grep -q '^admin_passwd' "$$ODOO_RC"; then
+          printf '\nadmin_passwd = %s\n' "$$MASTER_PASSWORD" >> "$$ODOO_RC"
+          [ "$$WEEKLY_REPORT" = true ] || echo 'publisher_warranty_url =' >> "$$ODOO_RC"
+        fi
+        exec /entrypoint.sh odoo
+    volumes:
+      - ${APP_DATA_DIR}/data/odoo-data:/var/lib/odoo
+      - ${APP_DATA_DIR}/data/odoo-addons:/mnt/extra-addons
+    healthcheck:
+      test:
+        - CMD
+        - curl
+        - -fsS
+        - -o
+        - /dev/null
+        - http://127.0.0.1:8069/web/health
+      interval: 10s
+      timeout: 10s
+      retries: 12
+      start_period: 2m
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      default:
+        aliases:
+          - selfhosted-odoo-odoo
+  postgres:
+    image: postgres:18-alpine@sha256:8b91ad9fee480dd9c050dd82285299bd6922db2a7cf19afb00fdb936ec561ce5
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: postgres
+      POSTGRES_USER: odoo
+      POSTGRES_PASSWORD: ${ODOO_DB_PASSWORD}
+    volumes:
+      - ${APP_DATA_DIR}/data/odoo-db:/var/lib/postgresql
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U odoo -d postgres
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      default:
+        aliases:
+          - selfhosted-odoo-postgres

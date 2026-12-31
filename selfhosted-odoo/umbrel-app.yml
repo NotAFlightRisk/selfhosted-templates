@@ -1,0 +1,54 @@
+manifestVersion: 1.1
+id: selfhosted-odoo
+name: Odoo
+tagline: Run a small business, from quotes and invoices to stock
+icon: https://avatars.githubusercontent.com/u/6368483?s=256
+category: finance
+version: 19-fff9df7
+port: 28069
+path: ''
+description: |-
+  Business software made up of apps that you switch on as you need them, like sales, invoicing, stock, projects, a website and a shop. This is the free Community edition, on Postgres.
+
+  Umbrel makes up the password, and shows you it when you open the app.
+
+  Open `http://umbrel.local:28069` and fill in the page to make your database. It asks for the master password first, then the email and password that you put there are what you log in with. It takes about a minute, and after that you can switch on the apps you want.
+
+  Keep the master password safe, as anyone who has it can download or delete your database at `/web/database/manager`. If you change it there, it goes back to this one the next time you redeploy, so change it in its environment variables.
+
+  Once a week, Odoo normally sends its makers your company's name, email and phone number, with how many users and which apps you've got. That's off here. Odoo will tell you a few times that a job called "Publisher: Update Notification" is failing, which is just this, and it gives up after about five weeks. To let it send them, set `WEEKLY_REPORT` to `true`.
+
+  Your files are in the `odoo-data` folder and everything else is in `odoo-db`, so back up both. Any extra modules go in `odoo-addons`.
+
+  This is Odoo 19, which gets fixes until September 2028. Odoo 20 is out, but it only works properly over HTTPS, and moving to it means [upgrading your database](https://www.odoo.com/documentation/19.0/administration/upgrade.html) as well.
+
+  Umbrel asks for your Umbrel password before it opens an app. To let other people or other apps in, right-click its icon, open Settings and turn off **Require Umbrel login**. Its environment variables are in there too, under Advanced.
+
+  Docs: https://www.odoo.com/documentation/19.0/
+developer: odoo
+website: https://selfhosted-templates.peng.ly/odoo
+repo: https://github.com/odoo/odoo
+support: https://github.com/NotAFlightRisk/selfhosted-templates/issues
+gallery: []
+dependencies: []
+releaseNotes: ''
+deterministicPassword: true
+storage:
+  dataRoot: data
+environment:
+  - name: ODOO_PROXY_MODE
+    services:
+      - odoo
+    default: 'true'
+    note: Behind a reverse proxy?
+    options:
+      - 'false'
+      - 'true'
+  - name: WEEKLY_REPORT
+    services:
+      - odoo
+    default: 'false'
+    note: Send Odoo a weekly report? Has your company's name, email and phone number, how many users you've got and which apps.
+    options:
+      - 'false'
+      - 'true'

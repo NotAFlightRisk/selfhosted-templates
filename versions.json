@@ -399,6 +399,10 @@
     "hash": "57660f0e8368f9c62981dbb5913aa4a31ae833186a416a2ba3fc3fcc0ef24d2c",
     "version": 1
   },
+  "odoo": {
+    "hash": "0e2f0e43461377fd113c3780d7f05c31cef8f03bbc221d00849283a89ad936ac",
+    "version": 1
+  },
   "omnitools": {
     "hash": "281138b6b579ec71f6fef80ad4d13d8dedff60a7fbdffd3ede6d28e0748368e3",
     "version": 3

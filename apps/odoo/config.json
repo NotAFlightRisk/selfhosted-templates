@@ -1,0 +1,76 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "odoo",
+  "available": true,
+  "name": "Odoo",
+  "tipi_version": 1,
+  "version": "19",
+  "short_desc": "Run a small business, from quotes and invoices to stock",
+  "author": "odoo",
+  "source": "https://github.com/odoo/odoo",
+  "website": "https://selfhosted-templates.peng.ly/odoo",
+  "categories": [
+    "finance",
+    "utilities"
+  ],
+  "port": 8069,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": [
+    {
+      "env_variable": "ODOO_MASTER_PASSWORD",
+      "label": "Master password",
+      "type": "password",
+      "required": true,
+      "hint": "You need it to set Odoo up, and to back up, restore or delete a database. Pick a long one, or generate it with: openssl rand -hex 16"
+    },
+    {
+      "env_variable": "ODOO_DB_PASSWORD",
+      "label": "Database password",
+      "type": "random",
+      "encoding": "hex",
+      "min": 64
+    },
+    {
+      "env_variable": "ODOO_PROXIED",
+      "label": "Behind a reverse proxy?",
+      "type": "text",
+      "required": false,
+      "default": "false",
+      "options": [
+        {
+          "value": "false",
+          "label": "No"
+        },
+        {
+          "value": "true",
+          "label": "Yes"
+        }
+      ]
+    },
+    {
+      "env_variable": "ODOO_WEEKLY_REPORT",
+      "label": "Send Odoo a weekly report?",
+      "type": "text",
+      "required": false,
+      "hint": "Has your company's name, email and phone number, how many users you've got and which apps. This is ODOO_WEEKLY_REPORT in the notes.",
+      "default": "false",
+      "options": [
+        {
+          "value": "false",
+          "label": "No"
+        },
+        {
+          "value": "true",
+          "label": "Yes"
+        }
+      ]
+    }
+  ]
+}

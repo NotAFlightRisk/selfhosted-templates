@@ -1,0 +1,60 @@
+services:
+  odoo:
+    image: odoo:19
+    restart: unless-stopped
+    environment:
+      HOST: postgres
+      USER: odoo
+      PASSWORD: ${ODOO_DB_PASSWORD:?Set a database password}
+      MASTER_PASSWORD: ${ODOO_MASTER_PASSWORD:?Set a master password}
+      WEEKLY_REPORT: ${ODOO_WEEKLY_REPORT:-false}
+      ODOO_PROXY_MODE: ${ODOO_PROXIED:-false}
+    command:
+      - sh
+      - -c
+      - |
+        if ! grep -q '^admin_passwd' "$$ODOO_RC"; then
+          printf '\nadmin_passwd = %s\n' "$$MASTER_PASSWORD" >> "$$ODOO_RC"
+          [ "$$WEEKLY_REPORT" = true ] || echo 'publisher_warranty_url =' >> "$$ODOO_RC"
+        fi
+        exec /entrypoint.sh odoo
+    volumes:
+      - ${APP_DATA_DIR}/data/odoo-data:/var/lib/odoo
+      - ${APP_DATA_DIR}/data/odoo-addons:/mnt/extra-addons
+    healthcheck:
+      test:
+        - CMD
+        - curl
+        - -fsS
+        - -o
+        - /dev/null
+        - http://127.0.0.1:8069/web/health
+      interval: 10s
+      timeout: 10s
+      retries: 12
+      start_period: 2m
+    depends_on:
+      postgres:
+        condition: service_healthy
+    x-runtipi:
+      is_main: true
+      internal_port: 8069
+  postgres:
+    image: postgres:18-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: postgres
+      POSTGRES_USER: odoo
+      POSTGRES_PASSWORD: ${ODOO_DB_PASSWORD:?Set a database password}
+    volumes:
+      - ${APP_DATA_DIR}/data/odoo-db:/var/lib/postgresql
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U odoo -d postgres
+      interval: 10s
+      timeout: 5s
+      retries: 5
+x-runtipi:
+  schema_version: 2
+  overrides: []
