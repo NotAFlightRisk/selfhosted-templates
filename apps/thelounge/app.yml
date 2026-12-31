@@ -1,0 +1,43 @@
+name: The Lounge
+tagline: IRC in your browser that stays connected when you leave
+description: >-
+  Web client for IRC that stays connected while you're away, so you can read what you missed when you
+  come back. Works on your phone as well, with notifications, link previews and search.
+categories: [Chat]
+source: https://github.com/thelounge/thelounge
+docs: https://thelounge.chat/docs
+logo: https://avatars.githubusercontent.com/u/14336958?s=256
+
+web:
+  service: thelounge
+  port: 9000
+
+settings:
+  THELOUNGE_USER:
+    label: Username
+    help: What you log in with. It isn't your nickname on IRC.
+  THELOUNGE_PASSWORD:
+    label: Password
+    help: Only used when it makes the user.
+    password: hex 16
+  THELOUNGE_PREVIEWS:
+    label: Show previews of links?
+    help: Your server opens every link that's posted, to get its title and picture.
+    options: { "false": "No", "true": "Yes" }
+  THELOUNGE_PORT:
+    label: Host port for the web UI
+  THELOUNGE_BEHIND_PROXY:
+    label: Is it behind a reverse proxy?
+    options: { "false": "No", "true": "Yes" }
+    advanced: true
+    proxied: "true"
+
+login:
+  username: THELOUNGE_USER
+  password: THELOUNGE_PASSWORD
+
+owner:
+  thelounge-data: "1000:1000"
+
+note: |
+  TODO {url}
