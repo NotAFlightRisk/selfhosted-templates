@@ -18,13 +18,13 @@ Find your platform, paste in the URL, and the apps show up in its list. If you n
 <!-- platforms -->
 | Platform | Apps | Where to go | What to paste |
 | --- | --- | --- | --- |
-| [Portainer](https://selfhosted-templates.peng.ly/portainer) | 155 | Settings --> App Templates | `https://selfhosted-templates.peng.ly/templates.json` |
-| [Dockhand](https://selfhosted-templates.peng.ly/dockhand) | 155 | Templates --> Sources --> Add source | `https://selfhosted-templates.peng.ly/templates.json` |
-| [Arcane](https://selfhosted-templates.peng.ly/arcane) | 155 | Templates --> Registries --> Add Registry | `https://selfhosted-templates.peng.ly/arcane.json` |
-| [Dokploy](https://selfhosted-templates.peng.ly/dokploy) | 155 | Create --> Template --> Template source | `https://selfhosted-templates.peng.ly/dokploy` |
-| [CapRover](https://selfhosted-templates.peng.ly/caprover) | 148 | Apps --> Create App --> One-Click App | `https://selfhosted-templates.peng.ly/caprover` |
-| [Runtipi](https://selfhosted-templates.peng.ly/runtipi) | 154 | Settings --> App Stores --> Add appstore | `https://selfhosted-templates.peng.ly/runtipi.git` |
-| [Umbrel](https://selfhosted-templates.peng.ly/umbrel) | 154 | App Store --> three dots --> Community App Stores | `https://selfhosted-templates.peng.ly/umbrel.git` |
+| [Portainer](https://selfhosted-templates.peng.ly/portainer) | 156 | Settings --> App Templates | `https://selfhosted-templates.peng.ly/templates.json` |
+| [Dockhand](https://selfhosted-templates.peng.ly/dockhand) | 156 | Templates --> Sources --> Add source | `https://selfhosted-templates.peng.ly/templates.json` |
+| [Arcane](https://selfhosted-templates.peng.ly/arcane) | 156 | Templates --> Registries --> Add Registry | `https://selfhosted-templates.peng.ly/arcane.json` |
+| [Dokploy](https://selfhosted-templates.peng.ly/dokploy) | 156 | Create --> Template --> Template source | `https://selfhosted-templates.peng.ly/dokploy` |
+| [CapRover](https://selfhosted-templates.peng.ly/caprover) | 149 | Apps --> Create App --> One-Click App | `https://selfhosted-templates.peng.ly/caprover` |
+| [Runtipi](https://selfhosted-templates.peng.ly/runtipi) | 155 | Settings --> App Stores --> Add appstore | `https://selfhosted-templates.peng.ly/runtipi.git` |
+| [Umbrel](https://selfhosted-templates.peng.ly/umbrel) | 155 | App Store --> three dots --> Community App Stores | `https://selfhosted-templates.peng.ly/umbrel.git` |
 | [ZimaOS](https://selfhosted-templates.peng.ly/zimaos) | 61 | App Store --> gear by Community store --> + | `https://selfhosted-templates.peng.ly/zimaos/store.json` |
 | [CasaOS](https://selfhosted-templates.peng.ly/casaos) | 61 | App Store --> number of apps (top right) --> More apps | `https://selfhosted-templates.peng.ly/casaos.zip` |
 <!-- /platforms -->
@@ -148,6 +148,7 @@ The `.env` starts with how to get going, then says what each setting is for. Fil
 | <img src="https://raw.githubusercontent.com/miniflux/v2/main/internal/ui/static/bin/icon-512.png" width="16" alt="" /> [Miniflux](https://github.com/miniflux/v2) | Fast, simple feed reader without the clutter | ZimaOS, CasaOS |
 | <img src="https://raw.githubusercontent.com/jason5ng32/MyIP/main/public/logos/ios-logo-512.png" width="16" alt="" /> [MyIP](https://github.com/jason5ng32/MyIP) | Check your IP, DNS leaks and connection speed | ZimaOS, CasaOS |
 | <img src="https://raw.githubusercontent.com/n8n-io/n8n/master/packages/@n8n/backend-docs-site/public/favicon.svg" width="16" alt="" /> [n8n](https://github.com/n8n-io/n8n) | Connect your apps together and automate the boring bits | ZimaOS, CasaOS |
+| <img src="https://raw.githubusercontent.com/nextcloud/server/master/core/img/favicon.svg" width="16" alt="" /> [Nextcloud](https://github.com/nextcloud/server) | Your own cloud for files, calendars and contacts | ZimaOS, CasaOS |
 | <img src="https://avatars.githubusercontent.com/u/66196787?s=256" width="16" alt="" /> [NocoBase](https://github.com/nocobase/nocobase) | Build internal tools without writing code | ZimaOS, CasaOS |
 | <img src="https://raw.githubusercontent.com/nocodb/nocodb/develop/packages/nc-gui/public/pwa-512x512.png" width="16" alt="" /> [NocoDB](https://github.com/nocodb/nocodb) | Build databases in your browser, as easily as a spreadsheet |  |
 | <img src="https://raw.githubusercontent.com/node-red/node-red/main/packages/node_modules/@node-red/editor-client/src/images/node-red-icon.svg" width="16" alt="" /> [Node-RED](https://github.com/node-red/node-red) | Wire up devices, APIs and services by dragging boxes around | ZimaOS, CasaOS |

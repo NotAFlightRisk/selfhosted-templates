@@ -2980,6 +2980,38 @@
     {
       "id": 84,
       "type": 3,
+      "title": "Nextcloud",
+      "name": "nextcloud",
+      "description": "File sync and sharing that you run yourself, with apps for your computer and phone. You can add a calendar, contacts, notes, tasks, chat and lots more from its app store. It comes with MariaDB, a cache and a container for the background jobs. Source: https://github.com/nextcloud/server",
+      "categories": [
+        "Cloud",
+        "File Sharing",
+        "Productivity"
+      ],
+      "platform": "linux",
+      "logo": "https://raw.githubusercontent.com/nextcloud/server/master/core/img/favicon.svg",
+      "restart_policy": "unless-stopped",
+      "env": [
+        {
+          "name": "NEXTCLOUD_DB_PASSWORD",
+          "label": "Database password (required)",
+          "description": "Only used between Nextcloud and its database, and they both keep the first one, so don't change it later. Generate one with: openssl rand -hex 32"
+        },
+        {
+          "name": "NEXTCLOUD_PORT",
+          "label": "Host port for the web UI",
+          "default": "8810"
+        }
+      ],
+      "note": "Fill in the <b>database password</b> before you deploy, since the stack won't start without it. Open <code>http://&lt;your-host&gt;:8810</code> (or whichever port you picked) straight away, as whoever gets there first makes the admin account. Pick a username and password, leave the database part how it is, and click Install. That takes up to a minute, then it offers you a few extras like Calendar and Contacts, which you can skip. Nobody can sign up themselves, so you add other people under Accounts.<br><br>It only answers on the address that you set it up on. To move it to your own domain later, put it behind a proxy with HTTPS, then add <code>NEXTCLOUD_DOMAIN</code> to the stack's environment variables, with just the name in it, like <code>cloud.example.com</code>. After that the old address sends you to the new one. The proxy has to be on a private address for Nextcloud to trust it, which it will be at home.<br><br>The admin page lists some warnings to start with. The ones about HTTPS are for when you've got it on a domain, and the rest are optional.<br><br>Your files, settings and any apps you add are in the <code>nextcloud-data</code> volume, and <code>nextcloud-db</code> has the accounts, shares and calendars, so back up both. Nextcloud can only go up one major version at a time, so update it at least a couple of times a year. Docs: <a href=\"https://docs.nextcloud.com/server/latest/user_manual/en/\" target=\"_blank\">docs.nextcloud.com/server/latest/user_manual/en</a>",
+      "repository": {
+        "url": "https://github.com/NotAFlightRisk/selfhosted-templates",
+        "stackfile": "apps/nextcloud/compose.yml"
+      }
+    },
+    {
+      "id": 85,
+      "type": 3,
       "title": "NocoBase",
       "name": "nocobase",
       "description": "No-code platform for building internal tools and business apps: define your own data tables and relations, then build pages, forms, kanbans and calendars on top, with roles, permissions and workflows. Source: https://github.com/nocobase/nocobase",
@@ -3014,7 +3046,7 @@
       }
     },
     {
-      "id": 85,
+      "id": 86,
       "type": 3,
       "title": "NocoDB",
       "name": "nocodb",
@@ -3056,7 +3088,7 @@
       }
     },
     {
-      "id": 86,
+      "id": 87,
       "type": 3,
       "title": "Node-RED",
       "name": "node-red",
@@ -3099,7 +3131,7 @@
       }
     },
     {
-      "id": 87,
+      "id": 88,
       "type": 3,
       "title": "NodeBB",
       "name": "nodebb",
@@ -3130,7 +3162,7 @@
       }
     },
     {
-      "id": 88,
+      "id": 89,
       "type": 3,
       "title": "Nogon",
       "name": "nogon",
@@ -3166,7 +3198,7 @@
       }
     },
     {
-      "id": 89,
+      "id": 90,
       "type": 3,
       "title": "NoteDiscovery",
       "name": "notediscovery",
@@ -3202,7 +3234,7 @@
       }
     },
     {
-      "id": 90,
+      "id": 91,
       "type": 3,
       "title": "ntfy",
       "name": "ntfy",
@@ -3261,7 +3293,7 @@
       }
     },
     {
-      "id": 91,
+      "id": 92,
       "type": 3,
       "title": "OmniTools",
       "name": "omnitools",
@@ -3288,7 +3320,7 @@
       }
     },
     {
-      "id": 92,
+      "id": 93,
       "type": 3,
       "title": "OneDev",
       "name": "onedev",
@@ -3319,7 +3351,7 @@
       }
     },
     {
-      "id": 93,
+      "id": 94,
       "type": 3,
       "title": "Open Notebook",
       "name": "open-notebook",
@@ -3361,7 +3393,7 @@
       }
     },
     {
-      "id": 94,
+      "id": 95,
       "type": 3,
       "title": "Opengist",
       "name": "opengist",
@@ -3392,7 +3424,7 @@
       }
     },
     {
-      "id": 95,
+      "id": 96,
       "type": 3,
       "title": "openGym",
       "name": "opengym",
@@ -3423,7 +3455,7 @@
       }
     },
     {
-      "id": 96,
+      "id": 97,
       "type": 3,
       "title": "OpenList",
       "name": "openlist",
@@ -3450,7 +3482,7 @@
       }
     },
     {
-      "id": 97,
+      "id": 98,
       "type": 3,
       "title": "Paperless-AI",
       "name": "paperless-ai",
@@ -3476,7 +3508,7 @@
       }
     },
     {
-      "id": 98,
+      "id": 99,
       "type": 3,
       "title": "Paperless-ngx",
       "name": "paperless-ngx",
@@ -3524,7 +3556,7 @@
       }
     },
     {
-      "id": 99,
+      "id": 100,
       "type": 3,
       "title": "Papra",
       "name": "papra",
@@ -3560,7 +3592,7 @@
       }
     },
     {
-      "id": 100,
+      "id": 101,
       "type": 3,
       "title": "Part-DB",
       "name": "part-db",
@@ -3595,7 +3627,7 @@
       }
     },
     {
-      "id": 101,
+      "id": 102,
       "type": 3,
       "title": "Password Pusher",
       "name": "password-pusher",
@@ -3631,7 +3663,7 @@
       }
     },
     {
-      "id": 102,
+      "id": 103,
       "type": 3,
       "title": "phpIPAM",
       "name": "phpipam",
@@ -3668,7 +3700,7 @@
       }
     },
     {
-      "id": 103,
+      "id": 104,
       "type": 3,
       "title": "PicoShare",
       "name": "picoshare",
@@ -3698,7 +3730,7 @@
       }
     },
     {
-      "id": 104,
+      "id": 105,
       "type": 3,
       "title": "Pinry",
       "name": "pinry",
@@ -3739,7 +3771,7 @@
       }
     },
     {
-      "id": 105,
+      "id": 106,
       "type": 3,
       "title": "PLANKA",
       "name": "planka",
@@ -3791,7 +3823,7 @@
       }
     },
     {
-      "id": 106,
+      "id": 107,
       "type": 3,
       "title": "PlantUML Server",
       "name": "plantuml-server",
@@ -3817,7 +3849,7 @@
       }
     },
     {
-      "id": 107,
+      "id": 108,
       "type": 3,
       "title": "PsiTransfer",
       "name": "psitransfer",
@@ -3852,7 +3884,7 @@
       }
     },
     {
-      "id": 108,
+      "id": 109,
       "type": 3,
       "title": "Pulse",
       "name": "pulse",
@@ -3878,7 +3910,7 @@
       }
     },
     {
-      "id": 109,
+      "id": 110,
       "type": 3,
       "title": "Readeck",
       "name": "readeck",
@@ -3904,7 +3936,7 @@
       }
     },
     {
-      "id": 110,
+      "id": 111,
       "type": 3,
       "title": "Reitti",
       "name": "reitti",
@@ -3935,7 +3967,7 @@
       }
     },
     {
-      "id": 111,
+      "id": 112,
       "type": 3,
       "title": "RSS-Bridge",
       "name": "rss-bridge",
@@ -3966,7 +3998,7 @@
       }
     },
     {
-      "id": 112,
+      "id": 113,
       "type": 3,
       "title": "RSSHub",
       "name": "rsshub",
@@ -3997,7 +4029,7 @@
       }
     },
     {
-      "id": 113,
+      "id": 114,
       "type": 3,
       "title": "RustFS",
       "name": "rustfs",
@@ -4038,7 +4070,7 @@
       }
     },
     {
-      "id": 114,
+      "id": 115,
       "type": 3,
       "title": "Rustrak",
       "name": "rustrak",
@@ -4102,7 +4134,7 @@
       }
     },
     {
-      "id": 115,
+      "id": 116,
       "type": 3,
       "title": "Ryot",
       "name": "ryot",
@@ -4149,7 +4181,7 @@
       }
     },
     {
-      "id": 116,
+      "id": 117,
       "type": 3,
       "title": "SearXNG",
       "name": "searxng",
@@ -4180,7 +4212,7 @@
       }
     },
     {
-      "id": 117,
+      "id": 118,
       "type": 3,
       "title": "Seerr",
       "name": "seerr",
@@ -4211,7 +4243,7 @@
       }
     },
     {
-      "id": 118,
+      "id": 119,
       "type": 3,
       "title": "Semaphore UI",
       "name": "semaphore",
@@ -4253,7 +4285,7 @@
       }
     },
     {
-      "id": 119,
+      "id": 120,
       "type": 3,
       "title": "SFTPGo",
       "name": "sftpgo",
@@ -4284,7 +4316,7 @@
       }
     },
     {
-      "id": 120,
+      "id": 121,
       "type": 3,
       "title": "SillyTavern",
       "name": "sillytavern",
@@ -4319,7 +4351,7 @@
       }
     },
     {
-      "id": 121,
+      "id": 122,
       "type": 3,
       "title": "SilverBullet",
       "name": "silverbullet",
@@ -4346,7 +4378,7 @@
       }
     },
     {
-      "id": 122,
+      "id": 123,
       "type": 3,
       "title": "SiYuan",
       "name": "siyuan",
@@ -4384,7 +4416,7 @@
       }
     },
     {
-      "id": 123,
+      "id": 124,
       "type": 3,
       "title": "SnapOtter",
       "name": "snapotter",
@@ -4416,7 +4448,7 @@
       }
     },
     {
-      "id": 124,
+      "id": 125,
       "type": 3,
       "title": "SnappyMail",
       "name": "snappymail",
@@ -4441,7 +4473,7 @@
       }
     },
     {
-      "id": 125,
+      "id": 126,
       "type": 3,
       "title": "Snipe-IT",
       "name": "snipe-it",
@@ -4488,7 +4520,7 @@
       }
     },
     {
-      "id": 126,
+      "id": 127,
       "type": 3,
       "title": "SparkyFitness",
       "name": "sparkyfitness",
@@ -4538,7 +4570,7 @@
       }
     },
     {
-      "id": 127,
+      "id": 128,
       "type": 3,
       "title": "Spliit",
       "name": "spliit",
@@ -4568,7 +4600,7 @@
       }
     },
     {
-      "id": 128,
+      "id": 129,
       "type": 3,
       "title": "Spoolman",
       "name": "spoolman",
@@ -4593,7 +4625,7 @@
       }
     },
     {
-      "id": 129,
+      "id": 130,
       "type": 3,
       "title": "Stirling PDF",
       "name": "stirling-pdf",
@@ -4629,7 +4661,7 @@
       }
     },
     {
-      "id": 130,
+      "id": 131,
       "type": 3,
       "title": "Super Productivity",
       "name": "super-productivity",
@@ -4655,7 +4687,7 @@
       }
     },
     {
-      "id": 131,
+      "id": 132,
       "type": 3,
       "title": "Sure",
       "name": "sure",
@@ -4690,7 +4722,7 @@
       }
     },
     {
-      "id": 132,
+      "id": 133,
       "type": 3,
       "title": "Syncthing",
       "name": "syncthing",
@@ -4733,7 +4765,7 @@
       }
     },
     {
-      "id": 133,
+      "id": 134,
       "type": 3,
       "title": "Tandoor Recipes",
       "name": "tandoor",
@@ -4774,7 +4806,7 @@
       }
     },
     {
-      "id": 134,
+      "id": 135,
       "type": 3,
       "title": "Teable",
       "name": "teable",
@@ -4816,7 +4848,7 @@
       }
     },
     {
-      "id": 135,
+      "id": 136,
       "type": 3,
       "title": "Teedy",
       "name": "teedy",
@@ -4847,7 +4879,7 @@
       }
     },
     {
-      "id": 136,
+      "id": 137,
       "type": 3,
       "title": "Termix",
       "name": "termix",
@@ -4873,7 +4905,7 @@
       }
     },
     {
-      "id": 137,
+      "id": 138,
       "type": 3,
       "title": "Tolgee",
       "name": "tolgee",
@@ -4909,7 +4941,7 @@
       }
     },
     {
-      "id": 138,
+      "id": 139,
       "type": 3,
       "title": "transfer.sh",
       "name": "transfer-sh",
@@ -4951,7 +4983,7 @@
       }
     },
     {
-      "id": 139,
+      "id": 140,
       "type": 3,
       "title": "TREK",
       "name": "trek",
@@ -4999,7 +5031,7 @@
       }
     },
     {
-      "id": 140,
+      "id": 141,
       "type": 3,
       "title": "Trilium Notes",
       "name": "trilium",
@@ -5025,7 +5057,7 @@
       }
     },
     {
-      "id": 141,
+      "id": 142,
       "type": 3,
       "title": "tududi",
       "name": "tududi",
@@ -5072,7 +5104,7 @@
       }
     },
     {
-      "id": 142,
+      "id": 143,
       "type": 3,
       "title": "Umami",
       "name": "umami",
@@ -5113,7 +5145,7 @@
       }
     },
     {
-      "id": 143,
+      "id": 144,
       "type": 3,
       "title": "Uptime Kuma",
       "name": "uptime-kuma",
@@ -5138,7 +5170,7 @@
       }
     },
     {
-      "id": 144,
+      "id": 145,
       "type": 3,
       "title": "Verdaccio",
       "name": "verdaccio",
@@ -5164,7 +5196,7 @@
       }
     },
     {
-      "id": 145,
+      "id": 146,
       "type": 3,
       "title": "Vestigo",
       "name": "vestigo",
@@ -5215,7 +5247,7 @@
       }
     },
     {
-      "id": 146,
+      "id": 147,
       "type": 3,
       "title": "Vikunja",
       "name": "vikunja",
@@ -5251,7 +5283,7 @@
       }
     },
     {
-      "id": 147,
+      "id": 148,
       "type": 3,
       "title": "Wakapi",
       "name": "wakapi",
@@ -5287,7 +5319,7 @@
       }
     },
     {
-      "id": 148,
+      "id": 149,
       "type": 3,
       "title": "Wallos",
       "name": "wallos",
@@ -5318,7 +5350,7 @@
       }
     },
     {
-      "id": 149,
+      "id": 150,
       "type": 3,
       "title": "Warracker",
       "name": "warracker",
@@ -5348,7 +5380,7 @@
       }
     },
     {
-      "id": 150,
+      "id": 151,
       "type": 3,
       "title": "Watcharr",
       "name": "watcharr",
@@ -5374,7 +5406,7 @@
       }
     },
     {
-      "id": 151,
+      "id": 152,
       "type": 3,
       "title": "WBO",
       "name": "wbo",
@@ -5400,7 +5432,7 @@
       }
     },
     {
-      "id": 152,
+      "id": 153,
       "type": 3,
       "title": "WordPress",
       "name": "wordpress",
@@ -5437,7 +5469,7 @@
       }
     },
     {
-      "id": 153,
+      "id": 154,
       "type": 3,
       "title": "Yamtrack",
       "name": "yamtrack",
@@ -5474,7 +5506,7 @@
       }
     },
     {
-      "id": 154,
+      "id": 155,
       "type": 3,
       "title": "YOURLS",
       "name": "yourls",
@@ -5525,7 +5557,7 @@
       }
     },
     {
-      "id": 155,
+      "id": 156,
       "type": 3,
       "title": "Zipline",
       "name": "zipline",
