@@ -1,0 +1,13 @@
+services:
+  app_proxy:
+    environment:
+      APP_HOST: selfhosted-dokuwiki_dokuwiki_1
+      APP_PORT: 8080
+  dokuwiki:
+    image: dokuwiki/dokuwiki:stable@sha256:389df2d0a6337411aec7e597906ce087f0a41243251e039b31a63982f1a84d97
+    restart: unless-stopped
+    environment:
+      PHP_TIMEZONE: UTC
+      PHP_UPLOADLIMIT: 128M
+    volumes:
+      - ${APP_DATA_DIR}/data/dokuwiki-data:/storage

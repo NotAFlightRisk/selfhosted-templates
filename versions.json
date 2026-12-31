@@ -95,6 +95,10 @@
     "hash": "908e269ae55e4caeba90c93c2db4e9a2310c0830b3ab971614294b24d474eed3",
     "version": 1
   },
+  "dokuwiki": {
+    "hash": "7911de93d1326dd13a07eef77d2955e0f68e1d19a55c22ec8eacbcedaa683718",
+    "version": 1
+  },
   "dolibarr": {
     "hash": "4ece369be3ff667df44d94c5a64a5231769fc8723b38d9519c4b002b0dee214e",
     "version": 5

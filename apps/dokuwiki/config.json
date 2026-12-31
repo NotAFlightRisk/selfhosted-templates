@@ -1,0 +1,42 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "dokuwiki",
+  "available": true,
+  "name": "DokuWiki",
+  "tipi_version": 1,
+  "version": "stable",
+  "short_desc": "A simple wiki that keeps every page as a plain text file",
+  "author": "dokuwiki",
+  "source": "https://github.com/dokuwiki/dokuwiki",
+  "website": "https://selfhosted-templates.peng.ly/dokuwiki",
+  "categories": [
+    "utilities"
+  ],
+  "port": 8950,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": [
+    {
+      "env_variable": "DOKUWIKI_TZ",
+      "label": "Timezone",
+      "type": "text",
+      "required": false,
+      "hint": "Like Europe/London. Used for the dates on pages.",
+      "default": "UTC"
+    },
+    {
+      "env_variable": "DOKUWIKI_UPLOAD_LIMIT",
+      "label": "Biggest upload",
+      "type": "text",
+      "required": false,
+      "hint": "Like 128M or 1G",
+      "default": "128M"
+    }
+  ]
+}
