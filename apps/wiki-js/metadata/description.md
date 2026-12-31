@@ -4,7 +4,7 @@ It's a big image (about 2 GB), so give it a while. Then open `http://<your-host>
 
 It starts off private, so nobody can read anything until they've got an account. You add those in the administration area, under Users. To let people read it without one, go to Groups --> Guests --> Rules and change Deny to Allow.
 
-Most of it works over plain http, but Bases (its version of a spreadsheet) come up blank without HTTPS. If you put it behind a proxy, turn on the setting for proxy headers under Security.
+Most of it works over plain http, but Bases (its version of a spreadsheet) come up blank without HTTPS. If you put it behind a proxy, pick the Docker option under Security --> Reverse Proxy, wherever the proxy's running, and make sure that only the proxy can get to the wiki's own port.
 
 To send emails, like password resets, fill in your mail server and the Default Base URL under Mail.
 

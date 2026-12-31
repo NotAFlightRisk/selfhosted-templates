@@ -3,7 +3,7 @@
   "id": "pgadmin",
   "available": true,
   "name": "pgAdmin",
-  "tipi_version": 1,
+  "tipi_version": 2,
   "version": "9",
   "short_desc": "Look after your PostgreSQL databases from a browser",
   "author": "pgadmin-org",
@@ -28,7 +28,7 @@
       "label": "Email",
       "type": "text",
       "required": false,
-      "hint": "What you log in with. It doesn't get sent anything, and it's only used the first time it starts.",
+      "hint": "What you log in with, and where password resets get sent. You can't change it later.",
       "default": "admin@example.com"
     },
     {

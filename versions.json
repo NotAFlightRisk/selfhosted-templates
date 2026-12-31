@@ -464,8 +464,8 @@
     "version": 4
   },
   "pgadmin": {
-    "hash": "d57d079f9aea8ac4ca8e5a64c36b49cbef4b12777f3c0f53dde51eb9d957cb81",
-    "version": 1
+    "hash": "637943fd4946cceb8b4a7c7350e389bc246cc8ac7e190052193a243808dadf31",
+    "version": 2
   },
   "phpipam": {
     "hash": "e2d8ceb6f01f8c3ed13523e8b45befb915970b103b4e65e732053749e5c4afda",
@@ -692,8 +692,8 @@
     "version": 4
   },
   "wiki-js": {
-    "hash": "455d2f1fdfa9f34146ac8e0033865cef33024460d06363dfb2fc030b4f7b14dd",
-    "version": 1
+    "hash": "6a23c33dd6e7f6198c4a409e618f29142cbfcbbf3a63d068702bb1930d816307",
+    "version": 2
   },
   "wordpress": {
     "hash": "25a09735a45676e65e067e84d2544c6add55ea959eb302fb3d937723b22bcb0e",
