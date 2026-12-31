@@ -1,0 +1,78 @@
+manifestVersion: 1.1
+id: selfhosted-leantime
+name: Leantime
+tagline: Plan projects with tasks, timelines, goals and docs in one place
+icon: https://raw.githubusercontent.com/Leantime/leantime/master/public/assets/images/icon-192.png
+category: files
+version: latest-894c03f
+port: 28910
+path: ''
+description: |-
+  Project manager for people who aren't project managers. It has to-do lists, kanban boards, timelines, milestones, goals, docs, whiteboards and timesheets, and is made with ADHD, dyslexia and autism in mind.
+
+  Open `http://umbrel.local:28910` as soon as it's running and make your account, since whoever gets there first is the admin. You'll pick a password on the page after that.
+
+  It can't send emails until you give it a mail server, so when you invite someone, open them in the list of users and send them the invitation link yourself. To have it send them, set `LEAN_EMAIL_USE_SMTP` to `true` in its environment variables, along with `LEAN_EMAIL_SMTP_HOSTS`, `LEAN_EMAIL_SMTP_USERNAME`, `LEAN_EMAIL_SMTP_PASSWORD` and `LEAN_EMAIL_RETURN`. The port's 587 unless you set `LEAN_EMAIL_SMTP_PORT`, and 465 won't work.
+
+  Links in emails go to the address you set it up on. If you move it to another one, put the new one in `LEAN_APP_URL`, like `https://projects.example.com`.
+
+  It sends Leantime a few anonymous numbers each day, like how many projects and people you have. You can turn that off in the company settings.
+
+  Everything's in the four `leantime-` folders, and `leantime-db` is the one with your projects in it.
+
+  Umbrel asks for your Umbrel password before it opens an app. To let other people or other apps in, right-click its icon, open Settings and turn off **Require Umbrel login**. Its environment variables are in there too, under Advanced.
+
+  Docs: https://docs.leantime.io/
+developer: Leantime
+website: https://selfhosted-templates.peng.ly/leantime
+repo: https://github.com/Leantime/leantime
+support: https://github.com/NotAFlightRisk/selfhosted-templates/issues
+gallery: []
+dependencies: []
+releaseNotes: ''
+storage:
+  dataRoot: data
+environment:
+  - name: LEAN_DEFAULT_TIMEZONE
+    services:
+      - leantime
+    default: UTC
+    note: Timezone. Like Europe/London. People can pick their own once they're in.
+  - name: LEAN_APP_URL
+    services:
+      - leantime
+    default: ''
+    note: Address for links in emails. Only if it's not the one you set it up on, like https://projects.example.com.
+  - name: LEAN_EMAIL_USE_SMTP
+    services:
+      - leantime
+    default: 'false'
+    note: Send emails?
+    options:
+      - 'false'
+      - 'true'
+  - name: LEAN_EMAIL_SMTP_HOSTS
+    services:
+      - leantime
+    default: ''
+    note: Mail server.
+  - name: LEAN_EMAIL_SMTP_PORT
+    services:
+      - leantime
+    default: '587'
+    note: Mail server port.
+  - name: LEAN_EMAIL_SMTP_USERNAME
+    services:
+      - leantime
+    default: ''
+    note: Mail username.
+  - name: LEAN_EMAIL_SMTP_PASSWORD
+    services:
+      - leantime
+    default: ''
+    note: Mail password.
+  - name: LEAN_EMAIL_RETURN
+    services:
+      - leantime
+    default: ''
+    note: Address emails come from.

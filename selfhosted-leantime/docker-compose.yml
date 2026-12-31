@@ -1,0 +1,58 @@
+services:
+  app_proxy:
+    environment:
+      APP_HOST: selfhosted-leantime_leantime_1
+      APP_PORT: 8080
+  leantime:
+    image: leantime/leantime:latest@sha256:c68d2bbaf41a0dd53eca9cb66019b89b72ad91b26c5a71706bcc24bb0f69633d
+    restart: unless-stopped
+    environment:
+      LEAN_APP_URL: ''
+      LEAN_SESSION_PASSWORD: ${LEANTIME_SECRET}
+      LEAN_DEFAULT_TIMEZONE: UTC
+      LEAN_DB_HOST: selfhosted-leantime-mariadb
+      LEAN_DB_USER: leantime
+      LEAN_DB_PASSWORD: ${LEANTIME_DB_PASSWORD}
+      LEAN_DB_DATABASE: leantime
+      LEAN_EMAIL_USE_SMTP: 'false'
+      LEAN_EMAIL_SMTP_HOSTS: ''
+      LEAN_EMAIL_SMTP_PORT: '587'
+      LEAN_EMAIL_SMTP_USERNAME: ''
+      LEAN_EMAIL_SMTP_PASSWORD: ''
+      LEAN_EMAIL_RETURN: ''
+    volumes:
+      - ${APP_DATA_DIR}/data/leantime-files:/var/www/html/userfiles
+      - ${APP_DATA_DIR}/data/leantime-public:/var/www/html/public/userfiles
+      - ${APP_DATA_DIR}/data/leantime-plugins:/var/www/html/app/Plugins
+    healthcheck:
+      interval: 10s
+      start_period: 2m
+    depends_on:
+      mariadb:
+        condition: service_healthy
+    networks:
+      default:
+        aliases:
+          - selfhosted-leantime-leantime
+  mariadb:
+    image: mariadb:11.4@sha256:a106fece95d9c406df814614fb6c7922df0687a04b38810c794223e12758eca0
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: leantime
+      MARIADB_USER: leantime
+      MARIADB_PASSWORD: ${LEANTIME_DB_PASSWORD}
+      MARIADB_RANDOM_ROOT_PASSWORD: '1'
+    volumes:
+      - ${APP_DATA_DIR}/data/leantime-db:/var/lib/mysql
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - mariadb-admin ping -h 127.0.0.1 -u leantime -p"$$MARIADB_PASSWORD"
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 1m
+    networks:
+      default:
+        aliases:
+          - selfhosted-leantime-mariadb

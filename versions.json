@@ -263,6 +263,10 @@
     "hash": "aeb84690daa2cd130229c2995e06a05d2b4cacc1f4da814f3cbd39e00ca4d39f",
     "version": 4
   },
+  "leantime": {
+    "hash": "a6bbe59f08b4f667576e7b54ba64d49472257b844ee2fd3e6cabbfcca3ef5e25",
+    "version": 1
+  },
   "librechat": {
     "hash": "7b9c2d0b8d991eef2a1003a1751fe3ded1c8bc117fb6ed22ad5be82cbeafe123",
     "version": 4

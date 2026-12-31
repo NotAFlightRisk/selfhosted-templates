@@ -1,0 +1,109 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "leantime",
+  "available": true,
+  "name": "Leantime",
+  "tipi_version": 1,
+  "version": "latest",
+  "short_desc": "Plan projects with tasks, timelines, goals and docs in one place",
+  "author": "Leantime",
+  "source": "https://github.com/Leantime/leantime",
+  "website": "https://selfhosted-templates.peng.ly/leantime",
+  "categories": [
+    "utilities"
+  ],
+  "port": 8910,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": [
+    {
+      "env_variable": "LEANTIME_SECRET",
+      "label": "Secret key",
+      "type": "random",
+      "encoding": "hex",
+      "min": 64
+    },
+    {
+      "env_variable": "LEANTIME_DB_PASSWORD",
+      "label": "Database password",
+      "type": "random",
+      "encoding": "hex",
+      "min": 64
+    },
+    {
+      "env_variable": "LEANTIME_TZ",
+      "label": "Timezone",
+      "type": "text",
+      "required": false,
+      "hint": "Like Europe/London. People can pick their own once they're in.",
+      "default": "UTC"
+    },
+    {
+      "env_variable": "LEANTIME_URL",
+      "label": "Address for links in emails",
+      "type": "text",
+      "required": false,
+      "hint": "Only if it's not the one you set it up on, like https://projects.example.com. This is LEANTIME_URL in the notes."
+    },
+    {
+      "env_variable": "LEANTIME_MAIL",
+      "label": "Send emails?",
+      "type": "text",
+      "required": false,
+      "hint": "This is LEANTIME_MAIL in the notes.",
+      "default": "false",
+      "options": [
+        {
+          "value": "false",
+          "label": "No"
+        },
+        {
+          "value": "true",
+          "label": "Yes"
+        }
+      ]
+    },
+    {
+      "env_variable": "LEANTIME_MAIL_HOST",
+      "label": "Mail server",
+      "type": "text",
+      "required": false,
+      "hint": "This is LEANTIME_MAIL_HOST in the notes."
+    },
+    {
+      "env_variable": "LEANTIME_MAIL_PORT",
+      "label": "Mail server port",
+      "type": "text",
+      "required": false,
+      "hint": "This is LEANTIME_MAIL_PORT in the notes.",
+      "default": "587"
+    },
+    {
+      "env_variable": "LEANTIME_MAIL_USER",
+      "label": "Mail username",
+      "type": "text",
+      "required": false,
+      "hint": "This is LEANTIME_MAIL_USER in the notes."
+    },
+    {
+      "env_variable": "LEANTIME_MAIL_PASSWORD",
+      "label": "Mail password",
+      "type": "password",
+      "required": false,
+      "hint": "This is LEANTIME_MAIL_PASSWORD in the notes."
+    },
+    {
+      "env_variable": "LEANTIME_MAIL_FROM",
+      "label": "Address emails come from",
+      "type": "text",
+      "required": false,
+      "hint": "This is LEANTIME_MAIL_FROM in the notes."
+    }
+  ]
+}
