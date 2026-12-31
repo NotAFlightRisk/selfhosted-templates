@@ -1,0 +1,26 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "metube",
+  "available": true,
+  "name": "MeTube",
+  "tipi_version": 1,
+  "version": "latest",
+  "short_desc": "Paste a link to a video and download it",
+  "author": "alexta69",
+  "source": "https://github.com/alexta69/metube",
+  "website": "https://selfhosted-templates.peng.ly/metube",
+  "categories": [
+    "utilities",
+    "media"
+  ],
+  "port": 8830,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": []
+}

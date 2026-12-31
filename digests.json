@@ -45,6 +45,7 @@
   "getpinry/pinry:latest": "sha256:33c3513be20ed1bc38105d78866bd4ad98db289cb416f2724ac74953d2767784",
   "ghcr.io/aientech/dossier:latest": "sha256:fb58521c7ca775b84b0dbabbda7ecac96c5b46d79976147078413f81cf9d66df",
   "ghcr.io/alam00000/bentopdf-simple:latest": "sha256:f96da8c4a347880b891d66aa2ebfa6b63f76277dafcfcdfa40c8e6b92c59ef44",
+  "ghcr.io/alexta69/metube:latest": "sha256:15d846d0d1f1aefc49f8b8e1f975023bd5701a1c9d3e2c45c6005f26196232df",
   "ghcr.io/asciimoo/nogon:latest": "sha256:06ab8372f5f10862c44443b5ddb4e2124de02f3ece18361e659299418af0763a",
   "ghcr.io/c4illin/convertx:latest": "sha256:6259e0c1e063120b1ddbc6937372a83be58182b2c9dc82264f58e100907b3e51",
   "ghcr.io/chartdb/chartdb:latest": "sha256:88664866464034f3fb3f6840f149e5beb6cc40d1b1665dbd787ab54b876d751c",
