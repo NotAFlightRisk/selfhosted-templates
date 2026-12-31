@@ -52,10 +52,9 @@ note: |
   connect without a login. If an app's running in Docker on the same machine, it still needs the IP
   address and not `localhost`.
 
-  To give a device its own login, go to Access Control --> Authentication --> Built-in Database --> User
-  Management. The ones you add there can use any topic, but only a superuser, like the first one, can
-  subscribe to all of them at once with `#`. You can try it all out under Diagnostics Tools -->
-  WebSocket Client.
+  To give a device its own login, go to Access Control --> Authentication and press Users. The ones you
+  add there can use any topic, but only a superuser, like the first one, can subscribe to all of them at
+  once with `#`. You can try it all out under Diagnostics Tools --> WebSocket Client.
 
   MQTT isn't encrypted on these ports, passwords included, so keep them on your own network or a VPN.
 
