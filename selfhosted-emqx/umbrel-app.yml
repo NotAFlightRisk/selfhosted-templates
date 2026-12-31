@@ -1,0 +1,59 @@
+manifestVersion: 1.1
+id: selfhosted-emqx
+name: EMQX
+tagline: Pass messages between your smart home, sensors and apps over MQTT
+icon: https://avatars.githubusercontent.com/u/25221711?s=256
+category: automation
+version: 6-69bbd8e
+port: 18083
+path: ''
+description: |-
+  MQTT broker, which is what smart home gear, sensors and apps use to send each other messages. It has a dashboard for seeing what's connected, adding a login for each device and trying out messages.
+
+  Umbrel makes up the password, and shows you it when you open the app.
+
+  Open `http://umbrel.local:18083` and log in as `admin` with your dashboard password.
+
+  Then point your devices and apps, like Home Assistant or Zigbee2MQTT, at this machine's IP address on port 1883 (or whichever you picked), with the username and password you chose for them. Nothing can connect without a login. If an app's running in Docker on the same machine, it still needs the IP address and not `localhost`.
+
+  To give a device its own login, go to Access Control --> Authentication and press Users. The ones you add there can use any topic, but only a superuser, like the first one, can subscribe to all of them at once with `#`. You can try it all out under Diagnostics Tools --> WebSocket Client.
+
+  MQTT isn't encrypted on these ports, passwords included, so keep them on your own network or a VPN.
+
+  Your logins, settings and retained messages are in the `emqx-data` folder. It's free to use on one server, even at work, as long as you're not selling it as a service or as part of a product.
+
+  Once a week it sends its makers some usage stats, like how many devices are connected, but not your messages. To stop that, add `EMQX_TELEMETRY__ENABLE` to its environment variables, set to `false`.
+
+  Umbrel asks for your Umbrel password before it opens an app. To let other people or other apps in, right-click its icon, open Settings and turn off **Require Umbrel login**. Its environment variables are in there too, under Advanced.
+
+  Docs: https://docs.emqx.com/en/emqx/latest/
+developer: emqx
+website: https://selfhosted-templates.peng.ly/emqx
+repo: https://github.com/emqx/emqx
+support: https://github.com/NotAFlightRisk/selfhosted-templates/issues
+gallery: []
+dependencies: []
+releaseNotes: ''
+defaultUsername: admin
+deterministicPassword: true
+storage:
+  dataRoot: data
+environment:
+  - name: EMQX_DASHBOARD__DEFAULT_PASSWORD
+    services:
+      - emqx
+    default: made by Umbrel
+    note: Dashboard password. Your username is admin. Only used the first time it starts, so change it in the dashboard after that.
+  - name: MQTT_USER
+    services:
+      - emqx
+    default: mqtt
+    note: Username for your devices. What your devices and apps connect with. You can add more in the dashboard.
+  - name: EMQX_TELEMETRY__ENABLE
+    services:
+      - emqx
+    default: 'true'
+    note: Send usage stats to its makers?
+    options:
+      - 'true'
+      - 'false'

@@ -1,0 +1,46 @@
+services:
+  emqx:
+    image: emqx/emqx:6
+    restart: unless-stopped
+    command:
+      - /bin/bash
+      - -c
+      - |
+        set -e
+        test -x /opt/emqx/bin/emqx
+        cd /opt/emqx/etc
+        users='[]'
+        if [ ! -d "/opt/emqx/data/mnesia/$$EMQX_NODE_NAME" ]; then
+          esc() { local s="$${1//\\/\\\\}"; printf '%s' "$${s//\"/\\\"}"; }
+          users="[{\"user_id\": \"$$(esc "$$MQTT_USER")\", \"password\": \"$$(esc "$$MQTT_PASSWORD")\", \"is_superuser\": true}]"
+        fi
+        (umask 077; printf '%s' "$$users" > first-user.json)
+        if ! grep -q first-user.json base.hocon; then
+          echo 'authentication = [{mechanism = password_based, backend = built_in_database, bootstrap_file = "$${EMQX_ETC_DIR}/first-user.json"}]' >> base.hocon
+          echo 'retainer.backend = {type = built_in_database, storage_type = disc}' >> base.hocon
+        fi
+        export EMQX_NODE__COOKIE="$$(od -An -tx1 -N24 /dev/urandom | tr -d ' \n')"
+        exec /opt/emqx/bin/emqx foreground
+    environment:
+      EMQX_NODE_NAME: emqx@127.0.0.1
+      EMQX_DASHBOARD__DEFAULT_PASSWORD: ${EMQX_ADMIN_PASSWORD:?Set a password for the dashboard}
+      MQTT_USER: ${EMQX_MQTT_USER:-mqtt}
+      MQTT_PASSWORD: ${EMQX_MQTT_PASSWORD:?Set a password for your devices}
+      EMQX_TELEMETRY__ENABLE: ${EMQX_USAGE_STATS:-true}
+    volumes:
+      - ${APP_DATA_DIR}/data/emqx-data:/opt/emqx/data
+    healthcheck:
+      test: curl -fsS -o /dev/null http://127.0.0.1:18083/status
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 2m
+    ports:
+      - ${EMQX_MQTT_PORT:-1883}:1883
+      - ${EMQX_WEBSOCKET_PORT:-8083}:8083
+    x-runtipi:
+      is_main: true
+      internal_port: 18083
+x-runtipi:
+  schema_version: 2
+  overrides: []

@@ -123,6 +123,10 @@
     "hash": "73e930c5a59679949faf8c14ed4b6b4a5744fd5cac40bc94051f5f6d5c516076",
     "version": 4
   },
+  "emqx": {
+    "hash": "b8bf91fd0530f3cc1b1aa65538f37a74683e42a91933e2dc10a3fa910969dd92",
+    "version": 1
+  },
   "espocrm": {
     "hash": "2a9179cb8c37643ee6bef9f0374909c5a971e37822ed9c07618a83c49c2db077",
     "version": 5

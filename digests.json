@@ -37,6 +37,7 @@
   "drakkan/sftpgo:v2": "sha256:0696fa76dce518256ab2defbe64be3a2cc8ec3c64e419069ba35a877cc3f236a",
   "dullage/flatnotes:v5": "sha256:ca4b40ee7491aabf6b52bbb20ab140145cb96981d4b3fe96ab1e797ac6cd93e5",
   "dutchcoders/transfer.sh:latest": "sha256:e8789981e0b4db514558289b0f40077addfb34de62badfa5b08a8314a64d0bbb",
+  "emqx/emqx:6": "sha256:3822631a3805bff8ce84ef14ff8191c49032182efaf8b0ec254ba4128d94dcd1",
   "espocrm/espocrm:10": "sha256:d2cd685f3e88578d302be67af95bcd3fa2a55f4f3e2e05fb44be7544e49843fd",
   "etherpad/etherpad:3": "sha256:ab32a8f31cf49391625c3c16889db3da0c4f05080d5e956a5ce2fa43482699ef",
   "evcc/evcc:latest": "sha256:4ab9d053d1628fa7df7f4be1b564554596482e6069b613f9b0205a07b30958f6",

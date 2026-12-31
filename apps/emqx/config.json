@@ -1,0 +1,83 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "emqx",
+  "available": true,
+  "name": "EMQX",
+  "tipi_version": 1,
+  "version": "6",
+  "short_desc": "Pass messages between your smart home, sensors and apps over MQTT",
+  "author": "emqx",
+  "source": "https://github.com/emqx/emqx",
+  "website": "https://selfhosted-templates.peng.ly/emqx",
+  "categories": [
+    "utilities",
+    "automation"
+  ],
+  "port": 18083,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": [
+    {
+      "env_variable": "EMQX_ADMIN_PASSWORD",
+      "label": "Dashboard password",
+      "type": "password",
+      "required": true,
+      "hint": "Your username is admin. Only used the first time it starts, so change it in the dashboard after that. Pick a long one, or generate it with: openssl rand -hex 16"
+    },
+    {
+      "env_variable": "EMQX_MQTT_USER",
+      "label": "Username for your devices",
+      "type": "text",
+      "required": false,
+      "hint": "What your devices and apps connect with. You can add more in the dashboard.",
+      "default": "mqtt"
+    },
+    {
+      "env_variable": "EMQX_MQTT_PASSWORD",
+      "label": "Password for your devices",
+      "type": "password",
+      "required": true,
+      "hint": "Only used the first time it starts, so change it in the dashboard after that. Pick a long one, or generate it with: openssl rand -hex 16"
+    },
+    {
+      "env_variable": "EMQX_MQTT_PORT",
+      "label": "Host port for MQTT",
+      "type": "text",
+      "required": false,
+      "hint": "What your devices connect to. Most of them expect 1883.",
+      "default": "1883"
+    },
+    {
+      "env_variable": "EMQX_WEBSOCKET_PORT",
+      "label": "Host port for MQTT over WebSocket",
+      "type": "text",
+      "required": false,
+      "hint": "For web pages that use MQTT, including the test client in the dashboard.",
+      "default": "8083"
+    },
+    {
+      "env_variable": "EMQX_USAGE_STATS",
+      "label": "Send usage stats to its makers?",
+      "type": "text",
+      "required": false,
+      "hint": "This is EMQX_USAGE_STATS in the notes.",
+      "default": "true",
+      "options": [
+        {
+          "value": "true",
+          "label": "Yes"
+        },
+        {
+          "value": "false",
+          "label": "No"
+        }
+      ]
+    }
+  ]
+}
