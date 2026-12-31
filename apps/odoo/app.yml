@@ -1,0 +1,59 @@
+name: Odoo
+tagline: Run a small business, from quotes and invoices to stock
+description: >-
+  Business software made up of apps that you switch on as you need them, like sales, invoicing, stock,
+  projects, a website and a shop. This is the free Community edition, on Postgres.
+categories: [Finance, Productivity]
+source: https://github.com/odoo/odoo
+docs: https://www.odoo.com/documentation/19.0/
+logo: https://avatars.githubusercontent.com/u/6368483?s=256
+
+web:
+  service: odoo
+  port: 8069
+
+settings:
+  ODOO_MASTER_PASSWORD:
+    label: Master password
+    help: You need it to set Odoo up, and to back up, restore or delete a database.
+    password: hex 16
+  ODOO_DB_PASSWORD:
+    label: Database password
+    help: Keep it the same when you redeploy, or Odoo can't reach its database.
+    secret: hex 32
+  ODOO_WEB_PORT:
+    label: Host port for the web UI
+  ODOO_PROXIED:
+    label: Behind a reverse proxy?
+    options: { "false": "No", "true": "Yes" }
+    proxied: "true"
+  ODOO_WEEKLY_REPORT:
+    label: Send Odoo a weekly report?
+    help: Has your company's name, email and phone number, how many users you've got and which apps.
+    options: { "false": "No", "true": "Yes" }
+
+owner:
+  odoo-data: "100:101"
+  odoo-addons: "100:101"
+  odoo-db: "70:70"
+
+note: |
+  Open {url} and fill in the page to make your database. It asks for the master password first, then the
+  email and password that you put there are what you log in with. It takes about a minute, and after that
+  you can switch on the apps you want.
+
+  Keep the master password safe, as anyone who has it can download or delete your database at
+  `/web/database/manager`. If you change it there, it goes back to this one the next time you redeploy,
+  so change it in the stack's environment variables.
+
+  Once a week, Odoo normally sends its makers your company's name, email and phone number, with how many
+  users and which apps you've got. That's off here. Odoo will tell you a few times that a job called
+  "Publisher: Update Notification" is failing, which is just this, and it gives up after about five weeks.
+  To let it send them, set `ODOO_WEEKLY_REPORT` to `true`.
+
+  Your files are in the `odoo-data` volume and everything else is in `odoo-db`, so back up both. Any extra
+  modules go in `odoo-addons`.
+
+  This is Odoo 19, which gets fixes until September 2028. Odoo 20 is out, but it only works properly over
+  HTTPS, and moving to it means [upgrading your database](https://www.odoo.com/documentation/19.0/administration/upgrade.html)
+  as well.
