@@ -18,6 +18,7 @@ class HostnamesTest(AppsTest):
     def test_it_finds_every_way_that_an_app_can_point_at_another(self):
         for name, value, expected in [
             ("DB_HOST", "db", "other"),
+            ("DB_HOSTNAME", "db", "other"),
             ("postgres__host", "db-2", "more"),
             ("DB_HOST", "db:5432", "other:5432"),
             ("BACKEND", "db", "other"),
