@@ -1,0 +1,50 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "immich",
+  "available": true,
+  "name": "Immich",
+  "tipi_version": 1,
+  "version": "v4",
+  "short_desc": "Back up your phone's photos and videos, and search them all",
+  "author": "immich-app",
+  "source": "https://github.com/immich-app/immich",
+  "website": "https://selfhosted-templates.peng.ly/immich",
+  "categories": [
+    "utilities",
+    "ai"
+  ],
+  "port": 2283,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": [
+    {
+      "env_variable": "IMMICH_DB_PASSWORD",
+      "label": "Database password",
+      "type": "random",
+      "encoding": "hex",
+      "min": 64
+    },
+    {
+      "env_variable": "IMMICH_TZ",
+      "label": "Timezone",
+      "type": "text",
+      "required": false,
+      "hint": "Like Europe/London. Used for photos that don't say which timezone they were taken in.",
+      "default": "UTC"
+    },
+    {
+      "env_variable": "IMMICH_ML_ADDRESS",
+      "label": "Machine learning address",
+      "type": "text",
+      "required": false,
+      "hint": "Like http://192.168.1.20:3003, if you run that part on a faster machine. This is IMMICH_ML_ADDRESS in the notes.",
+      "default": "http://machine-learning:3003"
+    }
+  ]
+}

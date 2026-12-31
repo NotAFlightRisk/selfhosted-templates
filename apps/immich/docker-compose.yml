@@ -1,0 +1,64 @@
+services:
+  immich:
+    image: ghcr.io/immich-app/immich-server:v4
+    restart: unless-stopped
+    environment:
+      DB_HOSTNAME: postgres
+      DB_USERNAME: immich
+      DB_DATABASE_NAME: immich
+      DB_PASSWORD: ${IMMICH_DB_PASSWORD:?Set a database password}
+      REDIS_HOSTNAME: valkey
+      IMMICH_CONFIG_MACHINE_LEARNING_URLS: ${IMMICH_ML_ADDRESS:-http://machine-learning:3003}
+      TZ: ${IMMICH_TZ:-UTC}
+    volumes:
+      - ${APP_DATA_DIR}/data/immich-photos:/data
+      - ${APP_DATA_DIR}/data/immich-cache:/cache
+    healthcheck:
+      interval: 10s
+      start_period: 5m
+    depends_on:
+      postgres:
+        condition: service_healthy
+      valkey:
+        condition: service_healthy
+    x-runtipi:
+      is_main: true
+      internal_port: 2283
+  machine-learning:
+    image: ghcr.io/immich-app/immich-machine-learning:v4
+    restart: unless-stopped
+    volumes:
+      - ${APP_DATA_DIR}/data/immich-models:/cache
+  postgres:
+    image: ghcr.io/immich-app/postgres:19-vectorchord1.5.0
+    restart: unless-stopped
+    shm_size: 128mb
+    environment:
+      POSTGRES_DB: immich
+      POSTGRES_USER: immich
+      POSTGRES_PASSWORD: ${IMMICH_DB_PASSWORD:?Set a database password}
+      POSTGRES_INITDB_ARGS: --data-checksums
+    volumes:
+      - ${APP_DATA_DIR}/data/immich-db:/var/lib/postgresql/data
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U immich -d immich
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 1m
+  valkey:
+    image: valkey/valkey:9-alpine
+    restart: unless-stopped
+    healthcheck:
+      test:
+        - CMD
+        - valkey-cli
+        - ping
+      interval: 10s
+      timeout: 5s
+      retries: 5
+x-runtipi:
+  schema_version: 2
+  overrides: []
