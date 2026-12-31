@@ -18,13 +18,13 @@ Find your platform, paste in the URL, and the apps show up in its list. If you n
 <!-- platforms -->
 | Platform | Apps | Where to go | What to paste |
 | --- | --- | --- | --- |
-| [Portainer](https://selfhosted-templates.peng.ly/portainer) | 165 | Settings --> App Templates | `https://selfhosted-templates.peng.ly/templates.json` |
-| [Dockhand](https://selfhosted-templates.peng.ly/dockhand) | 165 | Templates --> Sources --> Add source | `https://selfhosted-templates.peng.ly/templates.json` |
-| [Arcane](https://selfhosted-templates.peng.ly/arcane) | 165 | Templates --> Registries --> Add Registry | `https://selfhosted-templates.peng.ly/arcane.json` |
-| [Dokploy](https://selfhosted-templates.peng.ly/dokploy) | 165 | Create --> Template --> Template source | `https://selfhosted-templates.peng.ly/dokploy` |
-| [CapRover](https://selfhosted-templates.peng.ly/caprover) | 158 | Apps --> Create App --> One-Click App | `https://selfhosted-templates.peng.ly/caprover` |
-| [Runtipi](https://selfhosted-templates.peng.ly/runtipi) | 164 | Settings --> App Stores --> Add appstore | `https://selfhosted-templates.peng.ly/runtipi.git` |
-| [Umbrel](https://selfhosted-templates.peng.ly/umbrel) | 164 | App Store --> three dots --> Community App Stores | `https://selfhosted-templates.peng.ly/umbrel.git` |
+| [Portainer](https://selfhosted-templates.peng.ly/portainer) | 166 | Settings --> App Templates | `https://selfhosted-templates.peng.ly/templates.json` |
+| [Dockhand](https://selfhosted-templates.peng.ly/dockhand) | 166 | Templates --> Sources --> Add source | `https://selfhosted-templates.peng.ly/templates.json` |
+| [Arcane](https://selfhosted-templates.peng.ly/arcane) | 166 | Templates --> Registries --> Add Registry | `https://selfhosted-templates.peng.ly/arcane.json` |
+| [Dokploy](https://selfhosted-templates.peng.ly/dokploy) | 166 | Create --> Template --> Template source | `https://selfhosted-templates.peng.ly/dokploy` |
+| [CapRover](https://selfhosted-templates.peng.ly/caprover) | 159 | Apps --> Create App --> One-Click App | `https://selfhosted-templates.peng.ly/caprover` |
+| [Runtipi](https://selfhosted-templates.peng.ly/runtipi) | 165 | Settings --> App Stores --> Add appstore | `https://selfhosted-templates.peng.ly/runtipi.git` |
+| [Umbrel](https://selfhosted-templates.peng.ly/umbrel) | 165 | App Store --> three dots --> Community App Stores | `https://selfhosted-templates.peng.ly/umbrel.git` |
 | [ZimaOS](https://selfhosted-templates.peng.ly/zimaos) | 63 | App Store --> gear by Community store --> + | `https://selfhosted-templates.peng.ly/zimaos/store.json` |
 | [CasaOS](https://selfhosted-templates.peng.ly/casaos) | 63 | App Store --> number of apps (top right) --> More apps | `https://selfhosted-templates.peng.ly/casaos.zip` |
 <!-- /platforms -->
@@ -131,6 +131,7 @@ The `.env` starts with how to get going, then says what each setting is for. Fil
 | <img src="https://raw.githubusercontent.com/kimai/kimai/main/public/touch-icon-512x512.png" width="16" alt="" /> [Kimai](https://github.com/kimai/kimai) | Track your time, and turn it into invoices | ZimaOS, CasaOS |
 | <img src="https://raw.githubusercontent.com/TomBursch/kitchenowl/main/kitchenowl/macos/Runner/Assets.xcassets/AppIcon.appiconset/app_icon_128.png" width="16" alt="" /> [KitchenOwl](https://github.com/TomBursch/kitchenowl) | Shopping lists and recipes for the household | ZimaOS, CasaOS |
 | <img src="https://raw.githubusercontent.com/langflow-ai/langflow/main/src/frontend/src/assets/LangflowLogoColor.svg" width="16" alt="" /> [Langflow](https://github.com/langflow-ai/langflow) | Build AI agents and workflows by dragging boxes | ZimaOS, CasaOS |
+| <img src="https://raw.githubusercontent.com/Leantime/leantime/master/public/assets/images/icon-192.png" width="16" alt="" /> [Leantime](https://github.com/Leantime/leantime) | Plan projects with tasks, timelines, goals and docs in one place | ZimaOS, CasaOS |
 | <img src="https://raw.githubusercontent.com/LibreChat-AI/LibreChat/main/client/public/assets/logo.svg" width="16" alt="" /> [LibreChat](https://github.com/LibreChat-AI/LibreChat) | One chat for OpenAI, Claude, Gemini and local models |  |
 | <img src="https://avatars.githubusercontent.com/u/77352747?s=256" width="16" alt="" /> [LibreTranslate](https://github.com/LibreTranslate/LibreTranslate) | Translate text and documents on your own server |  |
 | <img src="https://raw.githubusercontent.com/Kovah/LinkAce/2.x/public/apple-touch-icon.png" width="16" alt="" /> [LinkAce](https://github.com/Kovah/LinkAce) | Keep, tag and check on your bookmarks | Runtipi, Umbrel, ZimaOS, CasaOS |
