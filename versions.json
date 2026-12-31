@@ -15,6 +15,10 @@
     "hash": "0f4dc698f0fc31f0c301df6da12074e97c5c9a8fe12ebc2d38ea80f3a88bb9f5",
     "version": 4
   },
+  "apprise": {
+    "hash": "7552df55c9bc7457887f6623382db54c40dbf5f461de7a88f1253290f10dfa00",
+    "version": 1
+  },
   "beaver-habit-tracker": {
     "hash": "6723a72b90e64ceaa8d55b24eb3b6957712a991bfa8c18818dc217abe75dd109",
     "version": 4

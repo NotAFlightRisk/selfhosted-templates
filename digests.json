@@ -9,6 +9,7 @@
   "bellamy/wallos:latest": "sha256:4a1307d062877f39b741844dcd9b2ea33aaf7a9abf33590ecc0c72a186377225",
   "binwiederhier/ntfy:v2": "sha256:d8d5029228fea8cbb61feb0b1e1cc83d4efbf883912adf2c89faeb76cc8ea757",
   "bytebase/bytebase:latest": "sha256:6f4b2f3f4387b358d3fae1930aadae2d5999a4fe4fffb888e8f0464c0b12db03",
+  "caronc/apprise:2": "sha256:de8e106786d77012dd8369b4647a4863ce6a0c28ebba2d8663425f7004898e33",
   "casbin/casdoor:4": "sha256:7c7113de5b67a69cdb3cd2986219eb7fa603678ef52d0dc85818759395cf3720",
   "certimate/certimate:v0.4": "sha256:aa4566396c6323b9fda18235b5cccc73c48428baa2e3b343a04a8d16093f150b",
   "chrisvel/tududi:latest": "sha256:7cc68f9ec7c0ce2ed5e99622b6b4d7419288463853aeae9970dbeb8fb7a78f81",

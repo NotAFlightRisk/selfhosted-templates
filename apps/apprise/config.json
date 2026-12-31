@@ -1,0 +1,42 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "apprise",
+  "available": true,
+  "name": "Apprise",
+  "tipi_version": 1,
+  "version": "2",
+  "short_desc": "Send one message to all your chat apps, phones and inboxes",
+  "author": "caronc",
+  "source": "https://github.com/caronc/apprise-api",
+  "website": "https://selfhosted-templates.peng.ly/apprise",
+  "categories": [
+    "utilities",
+    "automation"
+  ],
+  "port": 8900,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": [
+    {
+      "env_variable": "APPRISE_ADMIN_PASSWORD",
+      "label": "Admin password",
+      "type": "password",
+      "required": true,
+      "hint": "Pick a long one, or generate it with: openssl rand -hex 16"
+    },
+    {
+      "env_variable": "APPRISE_TZ",
+      "label": "Timezone",
+      "type": "text",
+      "required": false,
+      "hint": "Like Europe/London. Reminders go by it, unless you pick another for one.",
+      "default": "UTC"
+    }
+  ]
+}

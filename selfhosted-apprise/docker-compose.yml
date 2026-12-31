@@ -1,0 +1,23 @@
+services:
+  app_proxy:
+    environment:
+      APP_HOST: selfhosted-apprise_apprise_1
+      APP_PORT: 8000
+  apprise:
+    image: caronc/apprise:2@sha256:de8e106786d77012dd8369b4647a4863ce6a0c28ebba2d8663425f7004898e33
+    restart: unless-stopped
+    environment:
+      APPRISE_AUTH_REQUIRED: 'yes'
+      APPRISE_USER: admin
+      APPRISE_PASSWORD: ${APP_PASSWORD}
+      APPRISE_STATEFUL_MODE: simple
+      APPRISE_WORKER_COUNT: '1'
+      TZ: UTC
+    volumes:
+      - ${APP_DATA_DIR}/data/apprise-config:/config
+    healthcheck:
+      test: curl -fsS -o /dev/null -u "admin:$$APPRISE_PASSWORD" http://127.0.0.1:8000/status
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 1m
