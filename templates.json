@@ -6172,6 +6172,47 @@
     {
       "id": 169,
       "type": 3,
+      "title": "wallabag",
+      "name": "wallabag",
+      "description": "Read it later app that saves the text of a page, so you can read it in peace on any of your devices. Has tags, highlights, search, RSS feeds and ebook exports, and imports from Pocket, Instapaper, Readability and Pinboard. Source: https://github.com/wallabag/wallabag",
+      "categories": [
+        "Productivity",
+        "Web"
+      ],
+      "platform": "linux",
+      "logo": "https://raw.githubusercontent.com/wallabag/wallabag/master/web/img/appicon/apple-touch-icon-512.png",
+      "restart_policy": "unless-stopped",
+      "env": [
+        {
+          "name": "WALLABAG_URL",
+          "label": "Address you'll open it on (required)",
+          "description": "Exactly what you'll type in the browser, port included and no slash at the end, like http://192.168.1.20:8510"
+        },
+        {
+          "name": "WALLABAG_PASSWORD",
+          "label": "Password (required)",
+          "description": "For the first login, where the username is wallabag. Pick a long one, or generate it with: openssl rand -hex 16"
+        },
+        {
+          "name": "WALLABAG_SECRET",
+          "label": "Secret (required)",
+          "description": "Keep it the same when you redeploy, or everyone's logged out. Generate one with: openssl rand -hex 32"
+        },
+        {
+          "name": "WALLABAG_PORT",
+          "label": "Host port for the web UI",
+          "default": "8510"
+        }
+      ],
+      "note": "Fill in the <b>address you'll open it on</b>, <b>password</b> and <b>secret</b> before you deploy, since the stack won't start without them. The address is what you type in the browser, like <code>http://192.168.1.20:8510</code>. Every style and picture loads from it, so if it's wrong then you'll get a page of plain text and links. Change it if you move wallabag somewhere else.<br><br>Open <code>http://&lt;your-host&gt;:8510</code> (or whichever port you picked) and log in as <code>wallabag</code> with your password. It's only read on the first start, so change it under Config --&gt; Password after that. Sign-ups are closed, and you can add other people under Users management.<br><br>The browser extensions and phone apps are listed under Howto. They ask for this address, your login, and a client ID and secret, which you make under API clients management.<br><br>Pictures in your articles still load from the original site. To keep your own copies, set Download images locally to 1 under Internal Settings --&gt; Misc, and they'll go in the <code>wallabag-images</code> volume. Everything else is in <code>wallabag-data</code>. It works over plain http, but it can't send any emails, so there's no resetting a password from the login page. Docs: <a href=\"https://doc.wallabag.org\" target=\"_blank\">doc.wallabag.org</a>",
+      "repository": {
+        "url": "https://github.com/NotAFlightRisk/selfhosted-templates",
+        "stackfile": "apps/wallabag/compose.yml"
+      }
+    },
+    {
+      "id": 170,
+      "type": 3,
       "title": "Wallos",
       "name": "wallos",
       "description": "Subscription tracker for keeping an eye on recurring bills, with stats, multiple currencies and reminders before things renew. Source: https://github.com/ellite/wallos",
@@ -6201,7 +6242,7 @@
       }
     },
     {
-      "id": 170,
+      "id": 171,
       "type": 3,
       "title": "Warracker",
       "name": "warracker",
@@ -6231,7 +6272,7 @@
       }
     },
     {
-      "id": 171,
+      "id": 172,
       "type": 3,
       "title": "Watcharr",
       "name": "watcharr",
@@ -6257,7 +6298,7 @@
       }
     },
     {
-      "id": 172,
+      "id": 173,
       "type": 3,
       "title": "WBO",
       "name": "wbo",
@@ -6283,7 +6324,7 @@
       }
     },
     {
-      "id": 173,
+      "id": 174,
       "type": 3,
       "title": "Wiki.js",
       "name": "wiki-js",
@@ -6326,7 +6367,7 @@
       }
     },
     {
-      "id": 174,
+      "id": 175,
       "type": 3,
       "title": "WordPress",
       "name": "wordpress",
@@ -6363,7 +6404,7 @@
       }
     },
     {
-      "id": 175,
+      "id": 176,
       "type": 3,
       "title": "Yamtrack",
       "name": "yamtrack",
@@ -6400,7 +6441,7 @@
       }
     },
     {
-      "id": 176,
+      "id": 177,
       "type": 3,
       "title": "YOURLS",
       "name": "yourls",
@@ -6451,7 +6492,7 @@
       }
     },
     {
-      "id": 177,
+      "id": 178,
       "type": 3,
       "title": "Zipline",
       "name": "zipline",

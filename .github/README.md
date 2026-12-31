@@ -18,13 +18,13 @@ Find your platform, paste in the URL, and the apps show up in its list. If you n
 <!-- platforms -->
 | Platform | Apps | Where to go | What to paste |
 | --- | --- | --- | --- |
-| [Portainer](https://selfhosted-templates.peng.ly/portainer) | 177 | Settings --> App Templates | `https://selfhosted-templates.peng.ly/templates.json` |
-| [Dockhand](https://selfhosted-templates.peng.ly/dockhand) | 177 | Templates --> Sources --> Add source | `https://selfhosted-templates.peng.ly/templates.json` |
-| [Arcane](https://selfhosted-templates.peng.ly/arcane) | 177 | Templates --> Registries --> Add Registry | `https://selfhosted-templates.peng.ly/arcane.json` |
-| [Dokploy](https://selfhosted-templates.peng.ly/dokploy) | 177 | Create --> Template --> Template source | `https://selfhosted-templates.peng.ly/dokploy` |
-| [CapRover](https://selfhosted-templates.peng.ly/caprover) | 170 | Apps --> Create App --> One-Click App | `https://selfhosted-templates.peng.ly/caprover` |
-| [Runtipi](https://selfhosted-templates.peng.ly/runtipi) | 176 | Settings --> App Stores --> Add appstore | `https://selfhosted-templates.peng.ly/runtipi.git` |
-| [Umbrel](https://selfhosted-templates.peng.ly/umbrel) | 176 | App Store --> three dots --> Community App Stores | `https://selfhosted-templates.peng.ly/umbrel.git` |
+| [Portainer](https://selfhosted-templates.peng.ly/portainer) | 178 | Settings --> App Templates | `https://selfhosted-templates.peng.ly/templates.json` |
+| [Dockhand](https://selfhosted-templates.peng.ly/dockhand) | 178 | Templates --> Sources --> Add source | `https://selfhosted-templates.peng.ly/templates.json` |
+| [Arcane](https://selfhosted-templates.peng.ly/arcane) | 178 | Templates --> Registries --> Add Registry | `https://selfhosted-templates.peng.ly/arcane.json` |
+| [Dokploy](https://selfhosted-templates.peng.ly/dokploy) | 178 | Create --> Template --> Template source | `https://selfhosted-templates.peng.ly/dokploy` |
+| [CapRover](https://selfhosted-templates.peng.ly/caprover) | 171 | Apps --> Create App --> One-Click App | `https://selfhosted-templates.peng.ly/caprover` |
+| [Runtipi](https://selfhosted-templates.peng.ly/runtipi) | 177 | Settings --> App Stores --> Add appstore | `https://selfhosted-templates.peng.ly/runtipi.git` |
+| [Umbrel](https://selfhosted-templates.peng.ly/umbrel) | 177 | App Store --> three dots --> Community App Stores | `https://selfhosted-templates.peng.ly/umbrel.git` |
 | [ZimaOS](https://selfhosted-templates.peng.ly/zimaos) | 67 | App Store --> gear by Community store --> + | `https://selfhosted-templates.peng.ly/zimaos/store.json` |
 | [CasaOS](https://selfhosted-templates.peng.ly/casaos) | 67 | App Store --> number of apps (top right) --> More apps | `https://selfhosted-templates.peng.ly/casaos.zip` |
 <!-- /platforms -->
@@ -233,6 +233,7 @@ The `.env` starts with how to get going, then says what each setting is for. Fil
 | <img src="https://raw.githubusercontent.com/cmgfender/playtracker/main/public/icon-512.png" width="16" alt="" /> [Vestigo](https://github.com/cmgfender/playtracker) | Track what you play on every console and PC | ZimaOS, CasaOS |
 | <img src="https://raw.githubusercontent.com/go-vikunja/vikunja/main/frontend/public/images/icons/android-chrome-512x512.png" width="16" alt="" /> [Vikunja](https://github.com/go-vikunja/vikunja) | To-do lists and projects, on your own or with other people | CapRover, ZimaOS, CasaOS |
 | <img src="https://raw.githubusercontent.com/muety/wakapi/master/static/assets/images/icon-192x192.png" width="16" alt="" /> [Wakapi](https://github.com/muety/wakapi) | See how long you spend coding, and on what | ZimaOS, CasaOS |
+| <img src="https://raw.githubusercontent.com/wallabag/wallabag/master/web/img/appicon/apple-touch-icon-512.png" width="16" alt="" /> [wallabag](https://github.com/wallabag/wallabag) | Save articles to read later, without the ads | ZimaOS, CasaOS |
 | <img src="https://raw.githubusercontent.com/ellite/wallos/main/images/icon/android-chrome-512x512.png" width="16" alt="" /> [Wallos](https://github.com/ellite/wallos) | Keep an eye on your subscriptions |  |
 | <img src="https://raw.githubusercontent.com/sassanix/Warracker/main/frontend/img/favicon-512x512.png" width="16" alt="" /> [Warracker](https://github.com/sassanix/Warracker) | Never lose a receipt or miss a warranty | ZimaOS, CasaOS |
 | <img src="https://raw.githubusercontent.com/sbondCo/Watcharr/dev/static/logo-sqre.png" width="16" alt="" /> [Watcharr](https://github.com/sbondCo/Watcharr) | Keep a list of what you've watched |  |
