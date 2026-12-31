@@ -331,6 +331,10 @@
     "hash": "3d8a848c84ca19cb5b8ffa0c7e509db755319f65f566e4a300ae9dba355ad06c",
     "version": 1
   },
+  "nextcloud": {
+    "hash": "669a69bba32dda7147fb82e838f0fc66a900e1048b7f50f85d751ade0343a915",
+    "version": 1
+  },
   "nocobase": {
     "hash": "bcb653f04132c944c30d3df97c8a79103de070320077f2661de08920bc50aace",
     "version": 4

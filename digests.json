@@ -136,6 +136,7 @@
   "n8nio/n8n:stable": "sha256:159f0a34add1ebc16dfc788997f2c2d7efafc505527ce735564245520df7d7b4",
   "n8nio/runners:stable": "sha256:1f05131bfb134baeb44e393528e178e5d3e85457fa1b47312c089198035f0c44",
   "neosmemo/memos:stable": "sha256:544d36b5f2a0747addb16e320bd601fddf626e29d71ddcbd371c3443c2636274",
+  "nextcloud:35": "sha256:8c1f902eaa3790823facb734357a6697d606ef483a19a9db2b4999635085cfe1",
   "nocobase/nocobase:latest": "sha256:026a0a3e10c98251b1e2e4ba7087ba199abd941a70310e64d1154ab6ef68c692",
   "nocodb/nocodb:latest": "sha256:21ad9b7518dce838a8c858a642405b2341f1f795b0ac5f5f98e4c89fbdde9d11",
   "nodered/node-red:5": "sha256:00fffe22270e5d7428240f1ba249dcb5ef7559e2744ffe0878d6d5eb94d032c8",

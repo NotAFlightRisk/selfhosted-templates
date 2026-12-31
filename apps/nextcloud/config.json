@@ -1,0 +1,40 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "nextcloud",
+  "available": true,
+  "name": "Nextcloud",
+  "tipi_version": 1,
+  "version": "35",
+  "short_desc": "Your own cloud for files, calendars and contacts",
+  "author": "nextcloud",
+  "source": "https://github.com/nextcloud/server",
+  "website": "https://selfhosted-templates.peng.ly/nextcloud",
+  "categories": [
+    "utilities"
+  ],
+  "port": 8810,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": [
+    {
+      "env_variable": "NEXTCLOUD_DB_PASSWORD",
+      "label": "Database password",
+      "type": "random",
+      "encoding": "hex",
+      "min": 64
+    },
+    {
+      "env_variable": "NEXTCLOUD_DOMAIN",
+      "label": "Domain, once it's behind HTTPS",
+      "type": "text",
+      "required": false,
+      "hint": "Just the name, like cloud.example.com. This is NEXTCLOUD_DOMAIN in the notes."
+    }
+  ]
+}

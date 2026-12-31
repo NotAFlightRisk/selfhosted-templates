@@ -1,0 +1,49 @@
+manifestVersion: 1.1
+id: selfhosted-nextcloud
+name: Nextcloud
+tagline: Your own cloud for files, calendars and contacts
+icon: https://raw.githubusercontent.com/nextcloud/server/master/core/img/favicon.svg
+category: files
+version: 35-6bf5cc3
+port: 28810
+path: ''
+description: |-
+  File sync and sharing that you run yourself, with apps for your computer and phone. You can add a calendar, contacts, notes, tasks, chat and lots more from its app store. It comes with MariaDB, a cache and a container for the background jobs.
+
+  Open `http://umbrel.local:28810` straight away, as whoever gets there first makes the admin account. Pick a username and password, leave the database part how it is, and click Install. That takes up to a minute, then it offers you a few extras like Calendar and Contacts, which you can skip. Nobody can sign up themselves, so you add other people under Accounts.
+
+  It only answers on the address that you set it up on. To move it to your own domain later, put it behind a proxy with HTTPS, then add `OVERWRITEHOST` to its environment variables, with just the name in it, like `cloud.example.com`. After that the old address sends you to the new one. The proxy has to be on a private address for Nextcloud to trust it, which it will be at home.
+
+  The admin page lists some warnings to start with. The ones about HTTPS are for when you've got it on a domain, and the rest are optional.
+
+  Your files, settings and any apps you add are in the `nextcloud-data` folder, and `nextcloud-db` has the accounts, shares and calendars, so back up both. Nextcloud can only go up one major version at a time, so update it at least a couple of times a year.
+
+  Umbrel asks for your Umbrel password before it opens an app. To let other people or other apps in, right-click its icon, open Settings and turn off **Require Umbrel login**. Its environment variables are in there too, under Advanced.
+
+  Docs: https://docs.nextcloud.com/server/latest/user_manual/en/
+developer: nextcloud
+website: https://selfhosted-templates.peng.ly/nextcloud
+repo: https://github.com/nextcloud/server
+support: https://github.com/NotAFlightRisk/selfhosted-templates/issues
+gallery: []
+dependencies: []
+releaseNotes: ''
+storage:
+  dataRoot: data
+environment:
+  - name: OVERWRITEHOST
+    services:
+      - nextcloud
+      - cron
+    default: ''
+    note: Domain, once it's behind HTTPS. Just the name, like cloud.example.com.
+  - name: OVERWRITEPROTOCOL
+    services:
+      - nextcloud
+    default: ''
+    note: Set this to https once you've filled in OVERWRITEHOST.
+  - name: OVERWRITEPROTOCOL
+    services:
+      - cron
+    default: ''
+    note: Set this to https once you've filled in OVERWRITEHOST.

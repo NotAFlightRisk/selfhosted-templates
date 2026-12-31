@@ -1,0 +1,95 @@
+services:
+  app_proxy:
+    environment:
+      APP_HOST: selfhosted-nextcloud_nextcloud_1
+      APP_PORT: 80
+  nextcloud:
+    image: nextcloud:35@sha256:8c1f902eaa3790823facb734357a6697d606ef483a19a9db2b4999635085cfe1
+    restart: unless-stopped
+    environment:
+      MYSQL_HOST: selfhosted-nextcloud-db
+      MYSQL_DATABASE: nextcloud
+      MYSQL_USER: nextcloud
+      MYSQL_PASSWORD: ${NEXTCLOUD_DB_PASSWORD}
+      REDIS_HOST: selfhosted-nextcloud-valkey
+      APACHE_DISABLE_REWRITE_IP: '1'
+      TRUSTED_PROXIES: 10.0.0.0/8 172.16.0.0/12 192.168.0.0/16
+      OVERWRITEHOST: ''
+      OVERWRITEPROTOCOL: ${NEXTCLOUD_DOMAIN:+https}
+      OVERWRITECLIURL: ${NEXTCLOUD_DOMAIN:+https://}
+    volumes:
+      - ${APP_DATA_DIR}/data/nextcloud-data:/var/www/html
+    healthcheck:
+      test: curl -fsS http://127.0.0.1/status.php
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 5m
+    depends_on:
+      db:
+        condition: service_healthy
+      valkey:
+        condition: service_healthy
+    networks:
+      default:
+        aliases:
+          - selfhosted-nextcloud-nextcloud
+  cron:
+    image: nextcloud:35@sha256:8c1f902eaa3790823facb734357a6697d606ef483a19a9db2b4999635085cfe1
+    restart: unless-stopped
+    environment:
+      MYSQL_HOST: selfhosted-nextcloud-db
+      MYSQL_DATABASE: nextcloud
+      MYSQL_USER: nextcloud
+      MYSQL_PASSWORD: ${NEXTCLOUD_DB_PASSWORD}
+      REDIS_HOST: selfhosted-nextcloud-valkey
+      APACHE_DISABLE_REWRITE_IP: '1'
+      TRUSTED_PROXIES: 10.0.0.0/8 172.16.0.0/12 192.168.0.0/16
+      OVERWRITEHOST: ''
+      OVERWRITEPROTOCOL: ${NEXTCLOUD_DOMAIN:+https}
+      OVERWRITECLIURL: ${NEXTCLOUD_DOMAIN:+https://}
+    volumes:
+      - ${APP_DATA_DIR}/data/nextcloud-data:/var/www/html
+    entrypoint: /cron.sh
+    depends_on:
+      nextcloud:
+        condition: service_healthy
+    networks:
+      default:
+        aliases:
+          - selfhosted-nextcloud-cron
+  db:
+    image: mariadb:11.4@sha256:a106fece95d9c406df814614fb6c7922df0687a04b38810c794223e12758eca0
+    restart: unless-stopped
+    command: --transaction-isolation=READ-COMMITTED
+    environment:
+      MARIADB_DATABASE: nextcloud
+      MARIADB_USER: nextcloud
+      MARIADB_PASSWORD: ${NEXTCLOUD_DB_PASSWORD}
+      MARIADB_RANDOM_ROOT_PASSWORD: '1'
+    volumes:
+      - ${APP_DATA_DIR}/data/nextcloud-db:/var/lib/mysql
+    healthcheck:
+      test: mariadb-admin ping -h 127.0.0.1 -u nextcloud -p"$$MARIADB_PASSWORD"
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    networks:
+      default:
+        aliases:
+          - selfhosted-nextcloud-db
+  valkey:
+    image: valkey/valkey:9-alpine@sha256:63acba13b60aa26caba528dd1db935fc635607daf043cd49f76162187059784c
+    restart: unless-stopped
+    healthcheck:
+      test:
+        - CMD
+        - valkey-cli
+        - ping
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      default:
+        aliases:
+          - selfhosted-nextcloud-valkey
