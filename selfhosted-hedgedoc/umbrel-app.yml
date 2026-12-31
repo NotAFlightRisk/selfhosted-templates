@@ -1,0 +1,60 @@
+manifestVersion: 1.1
+id: selfhosted-hedgedoc
+name: HedgeDoc
+tagline: Write Markdown notes together, live, and share them with a link
+icon: https://avatars.githubusercontent.com/u/67865462?s=256
+category: files
+version: latest-435caae
+port: 28890
+path: ''
+description: |-
+  Markdown notes that several people can write in at once, with a live preview next to the text. It does diagrams, maths, code and slides, and you share a note by sending its link.
+
+  Open `http://umbrel.local:28890`. It has to be exactly the address you filled in, as on any other the page has no styling and none of the buttons do anything.
+
+  You don't need an account to make a note. For one, press Sign In, type an email and password, then press Register and sign in. There's no admin. Anyone can read a note if they've got its link, and if you're signed in when you make it then only other people with an account can edit it. You can change that for each note, from the menu at its top right.
+
+  To stop people making notes without an account, set `CMD_ALLOW_ANONYMOUS` to `false`. They can still read them. Once everyone's got an account you can close sign-ups too, by setting `CMD_ALLOW_EMAIL_REGISTER` to `false` in its environment variables (add it if it isn't there yet), then redeploying.
+
+  It can't send password resets, so if someone forgets theirs then run `bin/manage_users --reset` in its container, with their email on the end.
+
+  If it's behind an HTTPS proxy, then fill in the `https://` address, and check that the proxy sends `X-Forwarded-Proto`, or nobody can sign in. Most of them do.
+
+  Notes are in the `hedgedoc-db` folder, and pictures are in `hedgedoc-uploads`. It gets people's profile pictures from Libravatar.
+
+  `ADDRESS` starts out as `http://umbrel.local:28890`, so change that if you open it on any other address.
+
+  Umbrel asks for your Umbrel password before it opens an app. To let other people or other apps in, right-click its icon, open Settings and turn off **Require Umbrel login**. Its environment variables are in there too, under Advanced.
+
+  Docs: https://docs.hedgedoc.org
+developer: hedgedoc
+website: https://selfhosted-templates.peng.ly/hedgedoc
+repo: https://github.com/hedgedoc/hedgedoc
+support: https://github.com/NotAFlightRisk/selfhosted-templates/issues
+gallery: []
+dependencies: []
+releaseNotes: ''
+storage:
+  dataRoot: data
+environment:
+  - name: ADDRESS
+    services:
+      - hedgedoc
+    default: http://umbrel.local:28890
+    note: Address you'll open it on. Exactly what you'll type in the browser, port included and no slash at the end, like http://192.168.1.20:8890.
+  - name: CMD_ALLOW_ANONYMOUS
+    services:
+      - hedgedoc
+    default: 'true'
+    note: Who can make notes.
+    options:
+      - 'true'
+      - 'false'
+  - name: CMD_ALLOW_EMAIL_REGISTER
+    services:
+      - hedgedoc
+    default: 'true'
+    note: Let people sign up.
+    options:
+      - 'true'
+      - 'false'

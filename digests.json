@@ -157,6 +157,7 @@
   "postgres:17-alpine": "sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325",
   "postgres:18-alpine": "sha256:8b91ad9fee480dd9c050dd82285299bd6922db2a7cf19afb00fdb936ec561ce5",
   "psitrax/psitransfer:v2": "sha256:36efbaa5b41154e2212a7035cd3f656ff2a74a15195fef0f2b0d1a8cdaa1a07c",
+  "quay.io/hedgedoc/hedgedoc:latest": "sha256:f25066ac700801f96a8e73c7bcb963ade377ca93e0fd958b98a6b336991504bf",
   "quay.io/jupyter/scipy-notebook:latest": "sha256:c5cdf01d7c38c4b9aa4dc3e54055eaba348eacecbfb24115b3cdf981e45364ef",
   "rajnandan1/kener:latest": "sha256:1547cab554bda8773d1ceeec6efad32cb50f7300805245c4323e6b5721b0573b",
   "rcourtman/pulse:6": "sha256:31571c65f479726000aeaffcf1ae17f881f4f79b1d9b71766471a4e93e02bbf4",
