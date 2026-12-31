@@ -5695,6 +5695,49 @@
     {
       "id": 160,
       "type": 3,
+      "title": "Wiki.js",
+      "name": "wiki-js",
+      "description": "Wiki for your notes and docs. Write pages in Markdown or a visual editor, see who changed what, and choose who can read or edit each part. It can also copy every page to a Git repo. Source: https://github.com/requarks/wiki",
+      "categories": [
+        "Wiki",
+        "Documents",
+        "Productivity"
+      ],
+      "platform": "linux",
+      "logo": "https://raw.githubusercontent.com/requarks/wiki/scarlett/frontend/public/_assets/logo-wikijs.svg",
+      "restart_policy": "unless-stopped",
+      "env": [
+        {
+          "name": "WIKIJS_EMAIL",
+          "label": "Email",
+          "description": "For the admin account. Only used the first time it starts.",
+          "default": "admin@example.com"
+        },
+        {
+          "name": "WIKIJS_PASSWORD",
+          "label": "Password (required)",
+          "description": "At least 8 characters. Only used the first time it starts. Pick a long one, or generate it with: openssl rand -hex 16"
+        },
+        {
+          "name": "WIKIJS_DB_PASSWORD",
+          "label": "Database password (required)",
+          "description": "Keep it the same when you redeploy, or Wiki.js can't reach its database. Generate one with: openssl rand -hex 32"
+        },
+        {
+          "name": "WIKIJS_PORT",
+          "label": "Host port for the web UI",
+          "default": "8860"
+        }
+      ],
+      "note": "Fill in the <b>password</b> and <b>database password</b> before you deploy, since the stack won't start without them. It's a big image (about 2 GB), so give it a while. Then open <code>http://&lt;your-host&gt;:8860</code> (or whichever port you picked) and log in with the email and password you set. They're only used the first time it starts, so change them in the wiki after that.<br><br>It starts off private, so nobody can read anything until they've got an account. You add those in the administration area, under Users. To let people read it without one, go to Groups --&gt; Guests --&gt; Rules and change Deny to Allow.<br><br>Most of it works over plain http, but Bases (its version of a spreadsheet) come up blank without HTTPS. If you put it behind a proxy, turn on the setting for proxy headers under Security.<br><br>To send emails, like password resets, fill in your mail server and the Default Base URL under Mail.<br><br>Your pages, uploads and accounts are all in the <code>wiki-js-db</code> volume. The other two are only used if you tell it to keep a copy on disk or in a Git repo, under Storage. It checks GitHub for new versions, and gets its icons from iconify.design. Docs: <a href=\"https://docs.js.wiki\" target=\"_blank\">docs.js.wiki</a>",
+      "repository": {
+        "url": "https://github.com/NotAFlightRisk/selfhosted-templates",
+        "stackfile": "apps/wiki-js/compose.yml"
+      }
+    },
+    {
+      "id": 161,
+      "type": 3,
       "title": "WordPress",
       "name": "wordpress",
       "description": "Website builder and blog that runs a good chunk of the web. Write posts and lay out pages in the browser, and there's a theme or plugin for nearly everything else. This one runs on MariaDB. Source: https://github.com/WordPress/WordPress",
@@ -5730,7 +5773,7 @@
       }
     },
     {
-      "id": 161,
+      "id": 162,
       "type": 3,
       "title": "Yamtrack",
       "name": "yamtrack",
@@ -5767,7 +5810,7 @@
       }
     },
     {
-      "id": 162,
+      "id": 163,
       "type": 3,
       "title": "YOURLS",
       "name": "yourls",
@@ -5818,7 +5861,7 @@
       }
     },
     {
-      "id": 163,
+      "id": 164,
       "type": 3,
       "title": "Zipline",
       "name": "zipline",

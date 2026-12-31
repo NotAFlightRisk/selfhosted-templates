@@ -18,13 +18,13 @@ Find your platform, paste in the URL, and the apps show up in its list. If you n
 <!-- platforms -->
 | Platform | Apps | Where to go | What to paste |
 | --- | --- | --- | --- |
-| [Portainer](https://selfhosted-templates.peng.ly/portainer) | 163 | Settings --> App Templates | `https://selfhosted-templates.peng.ly/templates.json` |
-| [Dockhand](https://selfhosted-templates.peng.ly/dockhand) | 163 | Templates --> Sources --> Add source | `https://selfhosted-templates.peng.ly/templates.json` |
-| [Arcane](https://selfhosted-templates.peng.ly/arcane) | 163 | Templates --> Registries --> Add Registry | `https://selfhosted-templates.peng.ly/arcane.json` |
-| [Dokploy](https://selfhosted-templates.peng.ly/dokploy) | 163 | Create --> Template --> Template source | `https://selfhosted-templates.peng.ly/dokploy` |
-| [CapRover](https://selfhosted-templates.peng.ly/caprover) | 156 | Apps --> Create App --> One-Click App | `https://selfhosted-templates.peng.ly/caprover` |
-| [Runtipi](https://selfhosted-templates.peng.ly/runtipi) | 162 | Settings --> App Stores --> Add appstore | `https://selfhosted-templates.peng.ly/runtipi.git` |
-| [Umbrel](https://selfhosted-templates.peng.ly/umbrel) | 162 | App Store --> three dots --> Community App Stores | `https://selfhosted-templates.peng.ly/umbrel.git` |
+| [Portainer](https://selfhosted-templates.peng.ly/portainer) | 164 | Settings --> App Templates | `https://selfhosted-templates.peng.ly/templates.json` |
+| [Dockhand](https://selfhosted-templates.peng.ly/dockhand) | 164 | Templates --> Sources --> Add source | `https://selfhosted-templates.peng.ly/templates.json` |
+| [Arcane](https://selfhosted-templates.peng.ly/arcane) | 164 | Templates --> Registries --> Add Registry | `https://selfhosted-templates.peng.ly/arcane.json` |
+| [Dokploy](https://selfhosted-templates.peng.ly/dokploy) | 164 | Create --> Template --> Template source | `https://selfhosted-templates.peng.ly/dokploy` |
+| [CapRover](https://selfhosted-templates.peng.ly/caprover) | 157 | Apps --> Create App --> One-Click App | `https://selfhosted-templates.peng.ly/caprover` |
+| [Runtipi](https://selfhosted-templates.peng.ly/runtipi) | 163 | Settings --> App Stores --> Add appstore | `https://selfhosted-templates.peng.ly/runtipi.git` |
+| [Umbrel](https://selfhosted-templates.peng.ly/umbrel) | 163 | App Store --> three dots --> Community App Stores | `https://selfhosted-templates.peng.ly/umbrel.git` |
 | [ZimaOS](https://selfhosted-templates.peng.ly/zimaos) | 63 | App Store --> gear by Community store --> + | `https://selfhosted-templates.peng.ly/zimaos/store.json` |
 | [CasaOS](https://selfhosted-templates.peng.ly/casaos) | 63 | App Store --> number of apps (top right) --> More apps | `https://selfhosted-templates.peng.ly/casaos.zip` |
 <!-- /platforms -->
@@ -224,6 +224,7 @@ The `.env` starts with how to get going, then says what each setting is for. Fil
 | <img src="https://raw.githubusercontent.com/sassanix/Warracker/main/frontend/img/favicon-512x512.png" width="16" alt="" /> [Warracker](https://github.com/sassanix/Warracker) | Never lose a receipt or miss a warranty | ZimaOS, CasaOS |
 | <img src="https://raw.githubusercontent.com/sbondCo/Watcharr/dev/static/logo-sqre.png" width="16" alt="" /> [Watcharr](https://github.com/sbondCo/Watcharr) | Keep a list of what you've watched |  |
 | <img src="https://raw.githubusercontent.com/lovasoa/whitebophir/master/client-data/apple-touch-icon.png" width="16" alt="" /> [WBO](https://github.com/lovasoa/whitebophir) | Whiteboard that everyone can draw on at once |  |
+| <img src="https://raw.githubusercontent.com/requarks/wiki/scarlett/frontend/public/_assets/logo-wikijs.svg" width="16" alt="" /> [Wiki.js](https://github.com/requarks/wiki) | Wiki with a good editor, for your team or just for you | ZimaOS, CasaOS |
 | <img src="https://avatars.githubusercontent.com/u/276006?s=256" width="16" alt="" /> [WordPress](https://github.com/WordPress/WordPress) | Build a website or blog, with thousands of themes and plugins | ZimaOS, CasaOS |
 | <img src="https://raw.githubusercontent.com/FuzzyGrim/Yamtrack/dev/src/static/favicon/android-chrome-512x512.png" width="16" alt="" /> [Yamtrack](https://github.com/FuzzyGrim/Yamtrack) | Track films, shows, games, books and anime | ZimaOS, CasaOS |
 | <img src="https://raw.githubusercontent.com/YOURLS/YOURLS/master/images/favicon.svg" width="16" alt="" /> [YOURLS](https://github.com/YOURLS/YOURLS) | Make your own short links, with click stats | ZimaOS, CasaOS |
