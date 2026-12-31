@@ -15,6 +15,7 @@ services:
     ports:
       - "${THELOUNGE_PORT:-8990}:9000"
     environment:
+      THELOUNGE_HOME: /var/opt/thelounge/home
       THELOUNGE_USER: ${THELOUNGE_USER:-admin}
       THELOUNGE_PASSWORD: ${THELOUNGE_PASSWORD:?Set a password}
       THELOUNGE_PREVIEWS: ${THELOUNGE_PREVIEWS:-false}
