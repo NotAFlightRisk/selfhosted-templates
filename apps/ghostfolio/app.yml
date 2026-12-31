@@ -1,0 +1,31 @@
+name: Ghostfolio
+tagline: Track your shares, funds and crypto in one private dashboard
+description: >-
+  Investment tracker for shares, funds and crypto across all of your accounts. It works out how you've
+  done over any stretch of time, how your money's spread out, and what you've had in dividends.
+categories: [Finance]
+source: https://github.com/ghostfolio/ghostfolio
+docs: https://github.com/ghostfolio/ghostfolio#self-hosting
+logo: https://avatars.githubusercontent.com/u/82473144?s=256
+
+web:
+  service: ghostfolio
+  port: 3333
+
+settings:
+  GHOSTFOLIO_SECRET:
+    label: Secret key
+    help: Checks the tokens people log in with. If it changes, nobody can get back in.
+    secret: hex 32
+  GHOSTFOLIO_DB_PASSWORD:
+    label: Database password
+    help: Keep it the same when you redeploy, or Ghostfolio can't reach its database.
+    secret: hex 32
+  GHOSTFOLIO_PORT:
+    label: Host port for the web UI
+
+owner:
+  ghostfolio-db: "70:70"
+
+note: |
+  Open {url}
