@@ -1,0 +1,25 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "filestash",
+  "available": true,
+  "name": "Filestash",
+  "tipi_version": 1,
+  "version": "latest",
+  "short_desc": "Browse, edit and share files from S3, SFTP, SMB and more",
+  "author": "mickael-kerjean",
+  "source": "https://github.com/mickael-kerjean/filestash",
+  "website": "https://selfhosted-templates.peng.ly/filestash",
+  "categories": [
+    "utilities"
+  ],
+  "port": 8940,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": []
+}

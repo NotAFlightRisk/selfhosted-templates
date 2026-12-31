@@ -1,0 +1,19 @@
+services:
+  app_proxy:
+    environment:
+      APP_HOST: selfhosted-filestash_filestash_1
+      APP_PORT: 8334
+  filestash:
+    image: machines/filestash:latest@sha256:b0b111272efc8b846fdb8dc5d969be1c347e949e85c6e36b1294405edf93dfd2
+    restart: unless-stopped
+    command: sh -c "mkdir -p data/state/files && exec ./filestash"
+    environment:
+      HOME: /app/data/state/files
+    volumes:
+      - ${APP_DATA_DIR}/data/filestash-data:/app/data/state
+    healthcheck:
+      test: curl -fsS -o /dev/null http://127.0.0.1:8334/healthz
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 1m

@@ -143,6 +143,10 @@
     "hash": "f1f49d5a56fc7c9ca1780a484b03c3109cb6369ec26ff0395f95af18b4d9900e",
     "version": 4
   },
+  "filestash": {
+    "hash": "fd3bdc511e5a912d5993d52f931645dd10366f4a26b048c36a31cf94477a42ac",
+    "version": 1
+  },
   "firefly-iii": {
     "hash": "8fe6bb9bdf6abfa974d3c99a853dbce8535385487919c051a687350693d4632c",
     "version": 4

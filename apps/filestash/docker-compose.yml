@@ -1,0 +1,21 @@
+services:
+  filestash:
+    image: machines/filestash:latest
+    restart: unless-stopped
+    command: sh -c "mkdir -p data/state/files && exec ./filestash"
+    environment:
+      HOME: /app/data/state/files
+    volumes:
+      - ${APP_DATA_DIR}/data/filestash-data:/app/data/state
+    healthcheck:
+      test: curl -fsS -o /dev/null http://127.0.0.1:8334/healthz
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 1m
+    x-runtipi:
+      is_main: true
+      internal_port: 8334
+x-runtipi:
+  schema_version: 2
+  overrides: []

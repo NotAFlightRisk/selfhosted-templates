@@ -1,0 +1,35 @@
+manifestVersion: 1.1
+id: selfhosted-filestash
+name: Filestash
+tagline: Browse, edit and share files from S3, SFTP, SMB and more
+icon: https://raw.githubusercontent.com/mickael-kerjean/filestash/master/public/assets/logo/android-chrome-512x512.png
+category: files
+version: latest-420f12c
+port: 28940
+path: ''
+description: |-
+  File manager for the storage you already have. It connects to S3, SFTP, FTP, WebDAV, Windows shares, Git, Dropbox, Google Drive and others, and lets you open, edit, search and share what's on them from a browser.
+
+  Open `http://umbrel.local:28940` as soon as it's running and pick an admin password, since whoever gets there first is the one who picks it. Then choose where your files are.
+
+  If they're on another server, there are presets for SFTP and S3, and the Storage page in the admin area has the rest. You log in with whatever you use for that server.
+
+  To keep files here instead, pick "Local files - just for me", then log in at `http://umbrel.local:28940/login` with your admin password. You'll start in the `files` folder, so keep everything in there, as anything you put outside of it is gone the next time this updates.
+
+  Get back to the settings at `http://umbrel.local:28940/admin`. If you'll be using it from outside your home, put it behind HTTPS, since you're typing in passwords to your other servers.
+
+  Your settings and any files you keep here are in the `filestash-data` folder.
+
+  Umbrel asks for your Umbrel password before it opens an app. To let other people or other apps in, right-click its icon, open Settings and turn off **Require Umbrel login**.
+
+  Docs: https://www.filestash.app/docs/
+developer: mickael-kerjean
+website: https://selfhosted-templates.peng.ly/filestash
+repo: https://github.com/mickael-kerjean/filestash
+support: https://github.com/NotAFlightRisk/selfhosted-templates/issues
+gallery: []
+dependencies: []
+releaseNotes: ''
+storage:
+  dataRoot: data
+environment: []
