@@ -1,0 +1,50 @@
+services:
+  ghostfolio:
+    image: ghostfolio/ghostfolio:3
+    restart: unless-stopped
+    init: true
+    ports:
+      - "${GHOSTFOLIO_PORT:-3333}:3333"
+    environment:
+      ACCESS_TOKEN_SALT: ${GHOSTFOLIO_SECRET:?Set a secret key}
+      JWT_SECRET_KEY: ${GHOSTFOLIO_SECRET:?Set a secret key}
+      DATABASE_URL: postgresql://ghostfolio:${GHOSTFOLIO_DB_PASSWORD:?Set a database password}@postgres:5432/ghostfolio?connect_timeout=300
+      REDIS_HOST: redis
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "-o", "/dev/null", "http://127.0.0.1:3333/api/v1/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 3m
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  postgres:
+    image: postgres:18-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ghostfolio
+      POSTGRES_USER: ghostfolio
+      POSTGRES_PASSWORD: ${GHOSTFOLIO_DB_PASSWORD:?Set a database password}
+    volumes:
+      - ghostfolio-db:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ghostfolio -d ghostfolio"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:8-alpine
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  ghostfolio-db:
