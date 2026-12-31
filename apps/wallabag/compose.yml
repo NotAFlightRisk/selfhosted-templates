@@ -1,0 +1,34 @@
+services:
+  wallabag:
+    image: wallabag/wallabag:2
+    restart: unless-stopped
+    command:
+      - sh
+      - -c
+      - |
+        set -e
+        test -x /entrypoint.sh
+        [ -s data/db/wallabag.sqlite ] || touch data/.first-start
+        [ ! -e data/.first-start ] || rm -f data/db/wallabag.sqlite*
+        /entrypoint.sh migrate
+        if [ -e data/.first-start ]; then
+          su -s /bin/sh nobody -c 'php bin/console fos:user:change-password --env=prod -- wallabag "$$WALLABAG_PASSWORD"'
+          rm data/.first-start
+        fi
+        exec s6-svscan /etc/s6/
+    ports:
+      - "${WALLABAG_PORT:-8510}:80"
+    environment:
+      SYMFONY__ENV__DOMAIN_NAME: ${WALLABAG_URL:?Set the address you'll open it on}
+      SYMFONY__ENV__SECRET: ${WALLABAG_SECRET:?Set a secret}
+      WALLABAG_PASSWORD: ${WALLABAG_PASSWORD:?Set a password}
+    volumes:
+      - wallabag-data:/var/www/wallabag/data
+      - wallabag-images:/var/www/wallabag/web/assets/images
+    healthcheck:
+      interval: 10s
+      start_period: 5m
+
+volumes:
+  wallabag-data:
+  wallabag-images:
