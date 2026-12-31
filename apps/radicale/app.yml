@@ -1,0 +1,49 @@
+name: Radicale
+tagline: Keep your calendars, contacts and to-do lists in sync on all your devices
+description: >-
+  Calendar and contacts server that works with the apps already on your phone and computer, over CalDAV
+  and CardDAV. It's tiny, it does to-do lists as well, and everything's saved as ordinary files.
+categories: [Productivity]
+source: https://github.com/Kozea/Radicale
+docs: https://radicale.org/v3.html
+logo: https://raw.githubusercontent.com/Kozea/Radicale/master/radicale/web/internal_data/css/logo.svg
+
+web:
+  service: radicale
+  port: 5232
+
+settings:
+  RADICALE_USER:
+    label: Username
+    help: It's part of your calendars' addresses too. Changing it later makes a second user.
+  RADICALE_PASSWORD:
+    label: Password
+    password: hex 16
+  RADICALE_PORT:
+    label: Host port for the web UI and your devices
+
+login:
+  username: RADICALE_USER
+  password: RADICALE_PASSWORD
+
+owner:
+  radicale-data: "1000:1000"
+
+note: |
+  Open {url} and log in with your username and password. Press the green plus to make a calendar, an
+  address book or a to-do list, or the arrow above it to upload one that you've exported from somewhere
+  else. The page is only for managing them, so you see what's in them from an app.
+
+  In your calendar or contacts app, add a CalDAV or CardDAV account with this same address, username and
+  password. DAVx⁵ does both on Android, and Thunderbird is one that does it on a computer. If an app
+  can't find your calendars from that, give it the address that's shown under each one on the page.
+
+  To change your password, change `RADICALE_PASSWORD` in the stack's environment variables.
+
+  Nobody can sign up by themselves. To add someone, run `htpasswd -B /var/lib/radicale/users <name>` in
+  the container's console, and it'll ask for their password. Everyone only gets to see their own.
+
+  Your password goes over the network as it is, so put it behind a reverse proxy with HTTPS if you want
+  to sync when you're out. Some apps, like Calendar on a Mac, might not log in without it.
+
+  Everything's in the `radicale-data` volume. It doesn't send its makers any stats.
