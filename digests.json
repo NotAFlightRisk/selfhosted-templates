@@ -88,6 +88,7 @@
   "ghcr.io/pouzor/homelable-backend:latest": "sha256:0e40d1b9841654bad6be04efc932e3eb81b7517c4166e73877dedfe7af4827b0",
   "ghcr.io/pouzor/homelable-frontend:latest": "sha256:e0c4f6b184647ea4eb71283ca85e46472489af4cbb9c6990ce91e5167f25c44b",
   "ghcr.io/reactive-resume/reactive-resume:v6": "sha256:dba9a5670a1c4583beb70054fa8424d5a743b5a2b93d5664651825e3027216b3",
+  "ghcr.io/requarks/wiki:3": "sha256:8eb431a4af58e9eded7713e420f170d929b396eec16dd6a8f5d724f1f83d0567",
   "ghcr.io/sassanix/warracker/main:latest": "sha256:66051d0db16ee8f6c2f50755d34ea1136231be4188fb21ca8f21afe70685ee41",
   "ghcr.io/sbondco/watcharr:latest": "sha256:1684857726d3b93274f58ec5764ca1a04a707ce0a0089e1f23fa7fef37d8ce6b",
   "ghcr.io/seerr-team/seerr:v3": "sha256:aadee014b40e28cf9aa4928bc9d1183a6eb08f8c44d543cddc9efdcb16549be2",

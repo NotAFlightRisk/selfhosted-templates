@@ -1,0 +1,39 @@
+services:
+  wiki:
+    image: ghcr.io/requarks/wiki:3
+    restart: unless-stopped
+    environment:
+      ADMIN_EMAIL: ${WIKIJS_EMAIL:-admin@example.com}
+      ADMIN_PASS: ${WIKIJS_PASSWORD:?Set a password}
+      DB_HOST: postgres
+      DB_NAME: wiki
+      DB_USER: wiki
+      DB_PASS: ${WIKIJS_DB_PASSWORD:?Set a database password}
+    volumes:
+      - ${APP_DATA_DIR}/data/wiki-js-content:/wiki/data/content
+      - ${APP_DATA_DIR}/data/wiki-js-repo:/wiki/data/repo
+    depends_on:
+      postgres:
+        condition: service_healthy
+    x-runtipi:
+      is_main: true
+      internal_port: 3000
+  postgres:
+    image: postgres:18-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: wiki
+      POSTGRES_USER: wiki
+      POSTGRES_PASSWORD: ${WIKIJS_DB_PASSWORD:?Set a database password}
+    volumes:
+      - ${APP_DATA_DIR}/data/wiki-js-db:/var/lib/postgresql
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U wiki -d wiki
+      interval: 10s
+      timeout: 5s
+      retries: 5
+x-runtipi:
+  schema_version: 2
+  overrides: []

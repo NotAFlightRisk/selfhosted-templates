@@ -635,6 +635,10 @@
     "hash": "ecdc62f69aec35102a2280999fcfc05d0a716cdf20577e60705b3326e75e7359",
     "version": 4
   },
+  "wiki-js": {
+    "hash": "455d2f1fdfa9f34146ac8e0033865cef33024460d06363dfb2fc030b4f7b14dd",
+    "version": 1
+  },
   "wordpress": {
     "hash": "25a09735a45676e65e067e84d2544c6add55ea959eb302fb3d937723b22bcb0e",
     "version": 1

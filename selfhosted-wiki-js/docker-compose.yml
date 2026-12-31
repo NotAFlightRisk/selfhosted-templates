@@ -1,0 +1,45 @@
+services:
+  app_proxy:
+    environment:
+      APP_HOST: selfhosted-wiki-js_wiki_1
+      APP_PORT: 3000
+  wiki:
+    image: ghcr.io/requarks/wiki:3@sha256:8eb431a4af58e9eded7713e420f170d929b396eec16dd6a8f5d724f1f83d0567
+    restart: unless-stopped
+    environment:
+      ADMIN_EMAIL: admin@example.com
+      ADMIN_PASS: ${APP_PASSWORD}
+      DB_HOST: selfhosted-wiki-js-postgres
+      DB_NAME: wiki
+      DB_USER: wiki
+      DB_PASS: ${WIKIJS_DB_PASSWORD}
+    volumes:
+      - ${APP_DATA_DIR}/data/wiki-js-content:/wiki/data/content
+      - ${APP_DATA_DIR}/data/wiki-js-repo:/wiki/data/repo
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      default:
+        aliases:
+          - selfhosted-wiki-js-wiki
+  postgres:
+    image: postgres:18-alpine@sha256:8b91ad9fee480dd9c050dd82285299bd6922db2a7cf19afb00fdb936ec561ce5
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: wiki
+      POSTGRES_USER: wiki
+      POSTGRES_PASSWORD: ${WIKIJS_DB_PASSWORD}
+    volumes:
+      - ${APP_DATA_DIR}/data/wiki-js-db:/var/lib/postgresql
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U wiki -d wiki
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      default:
+        aliases:
+          - selfhosted-wiki-js-postgres
