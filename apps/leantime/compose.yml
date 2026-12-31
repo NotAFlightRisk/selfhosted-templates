@@ -1,0 +1,53 @@
+services:
+  leantime:
+    image: leantime/leantime:latest
+    restart: unless-stopped
+    ports:
+      - "${LEANTIME_PORT:-8910}:8080"
+    environment:
+      LEAN_APP_URL: ${LEANTIME_URL:-}
+      LEAN_SESSION_PASSWORD: ${LEANTIME_SECRET:?Set a secret key}
+      LEAN_DEFAULT_TIMEZONE: ${LEANTIME_TZ:-UTC}
+      LEAN_DB_HOST: mariadb
+      LEAN_DB_USER: leantime
+      LEAN_DB_PASSWORD: ${LEANTIME_DB_PASSWORD:?Set a database password}
+      LEAN_DB_DATABASE: leantime
+      LEAN_EMAIL_USE_SMTP: ${LEANTIME_MAIL:-false}
+      LEAN_EMAIL_SMTP_HOSTS: ${LEANTIME_MAIL_HOST:-}
+      LEAN_EMAIL_SMTP_PORT: ${LEANTIME_MAIL_PORT:-587}
+      LEAN_EMAIL_SMTP_USERNAME: ${LEANTIME_MAIL_USER:-}
+      LEAN_EMAIL_SMTP_PASSWORD: ${LEANTIME_MAIL_PASSWORD:-}
+      LEAN_EMAIL_RETURN: ${LEANTIME_MAIL_FROM:-}
+    volumes:
+      - leantime-files:/var/www/html/userfiles
+      - leantime-public:/var/www/html/public/userfiles
+      - leantime-plugins:/var/www/html/app/Plugins
+    healthcheck:
+      interval: 10s
+      start_period: 2m
+    depends_on:
+      mariadb:
+        condition: service_healthy
+
+  mariadb:
+    image: mariadb:11.4
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: leantime
+      MARIADB_USER: leantime
+      MARIADB_PASSWORD: ${LEANTIME_DB_PASSWORD:?Set a database password}
+      MARIADB_RANDOM_ROOT_PASSWORD: "1"
+    volumes:
+      - leantime-db:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mariadb-admin ping -h 127.0.0.1 -u leantime -p\"$$MARIADB_PASSWORD\""]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 1m
+
+volumes:
+  leantime-files:
+  leantime-public:
+  leantime-plugins:
+  leantime-db:
