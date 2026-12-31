@@ -4410,6 +4410,58 @@
     {
       "id": 124,
       "type": 3,
+      "title": "RomM",
+      "name": "romm",
+      "description": "Game library for your old consoles. Upload your games and it finds the covers, screenshots and descriptions, keeps your saves, and lets you play a lot of them right there in the browser. Source: https://github.com/rommapp/romm",
+      "categories": [
+        "Games",
+        "Media"
+      ],
+      "platform": "linux",
+      "logo": "https://raw.githubusercontent.com/rommapp/romm/master/.github/resources/isotipo.png",
+      "restart_policy": "unless-stopped",
+      "env": [
+        {
+          "name": "ROMM_SECRET",
+          "label": "Secret key (required)",
+          "description": "Signs logins. Keep it the same when you redeploy. Generate one with: openssl rand -hex 32"
+        },
+        {
+          "name": "ROMM_DB_PASSWORD",
+          "label": "Database password (required)",
+          "description": "Keep it the same when you redeploy, or RomM can't reach its database. Generate one with: openssl rand -hex 32"
+        },
+        {
+          "name": "ROMM_WEB_PORT",
+          "label": "Host port for the web UI",
+          "default": "8960"
+        },
+        {
+          "name": "ROMM_HASHEOUS",
+          "label": "Look games up on Hasheous?",
+          "description": "It's free and doesn't need an account. RomM sends it a fingerprint of each game.",
+          "select": [
+            {
+              "text": "Yes",
+              "value": "true",
+              "default": true
+            },
+            {
+              "text": "No",
+              "value": "false"
+            }
+          ]
+        }
+      ],
+      "note": "Fill in the <b>secret key</b> and <b>database password</b> before you deploy, since the stack won't start without them. Open <code>http://&lt;your-host&gt;:8960</code> (or whichever port you picked) as soon as it's running and go through the setup, since whoever gets there first makes the admin account. Pick the consoles you've got games for, and it makes a folder for each of them. Nobody else can get in unless you add them.<br><br>Then add your games from the upload page. A lot of the older consoles play right in the browser, and your saves are kept with the game.<br><br>It sends a fingerprint of each game to <a href=\"https://hasheous.org\" target=\"_blank\">Hasheous</a> to find out what it is, and you can turn that off. For more covers and descriptions, get a key from one or more of the places that RomM can use, and add it to the stack's environment variables. They're <code>ROMM_IGDB_ID</code> and <code>ROMM_IGDB_SECRET</code>, <code>ROMM_SCREENSCRAPER_USER</code> and <code>ROMM_SCREENSCRAPER_PASSWORD</code>, <code>ROMM_STEAMGRIDDB_KEY</code>, or <code>ROMM_RETROACHIEVEMENTS_KEY</code>. <a href=\"https://docs.romm.app/latest/Getting-Started/Metadata-Providers/\" target=\"_blank\">RomM's docs</a> say how to get each one.<br><br>Your games, saves and covers are in the <code>romm-data</code> volume, and everything RomM knows about them is in <code>romm-db</code>, so back up both. Docs: <a href=\"https://docs.romm.app/latest/\" target=\"_blank\">docs.romm.app/latest</a>",
+      "repository": {
+        "url": "https://github.com/NotAFlightRisk/selfhosted-templates",
+        "stackfile": "apps/romm/compose.yml"
+      }
+    },
+    {
+      "id": 125,
+      "type": 3,
       "title": "RSS-Bridge",
       "name": "rss-bridge",
       "description": "Feed generator that makes RSS and Atom feeds for hundreds of sites that don't have one, like YouTube channels, GitHub issues and news sites, so you can follow them in any feed reader. Source: https://github.com/RSS-Bridge/rss-bridge",
@@ -4439,7 +4491,7 @@
       }
     },
     {
-      "id": 125,
+      "id": 126,
       "type": 3,
       "title": "RSSHub",
       "name": "rsshub",
@@ -4470,7 +4522,7 @@
       }
     },
     {
-      "id": 126,
+      "id": 127,
       "type": 3,
       "title": "RustFS",
       "name": "rustfs",
@@ -4511,7 +4563,7 @@
       }
     },
     {
-      "id": 127,
+      "id": 128,
       "type": 3,
       "title": "Rustrak",
       "name": "rustrak",
@@ -4575,7 +4627,7 @@
       }
     },
     {
-      "id": 128,
+      "id": 129,
       "type": 3,
       "title": "Ryot",
       "name": "ryot",
@@ -4622,7 +4674,7 @@
       }
     },
     {
-      "id": 129,
+      "id": 130,
       "type": 3,
       "title": "SearXNG",
       "name": "searxng",
@@ -4653,7 +4705,7 @@
       }
     },
     {
-      "id": 130,
+      "id": 131,
       "type": 3,
       "title": "Seerr",
       "name": "seerr",
@@ -4684,7 +4736,7 @@
       }
     },
     {
-      "id": 131,
+      "id": 132,
       "type": 3,
       "title": "Semaphore UI",
       "name": "semaphore",
@@ -4726,7 +4778,7 @@
       }
     },
     {
-      "id": 132,
+      "id": 133,
       "type": 3,
       "title": "SFTPGo",
       "name": "sftpgo",
@@ -4757,7 +4809,7 @@
       }
     },
     {
-      "id": 133,
+      "id": 134,
       "type": 3,
       "title": "SillyTavern",
       "name": "sillytavern",
@@ -4792,7 +4844,7 @@
       }
     },
     {
-      "id": 134,
+      "id": 135,
       "type": 3,
       "title": "SilverBullet",
       "name": "silverbullet",
@@ -4819,7 +4871,7 @@
       }
     },
     {
-      "id": 135,
+      "id": 136,
       "type": 3,
       "title": "SiYuan",
       "name": "siyuan",
@@ -4857,7 +4909,7 @@
       }
     },
     {
-      "id": 136,
+      "id": 137,
       "type": 3,
       "title": "SnapOtter",
       "name": "snapotter",
@@ -4889,7 +4941,7 @@
       }
     },
     {
-      "id": 137,
+      "id": 138,
       "type": 3,
       "title": "SnappyMail",
       "name": "snappymail",
@@ -4914,7 +4966,7 @@
       }
     },
     {
-      "id": 138,
+      "id": 139,
       "type": 3,
       "title": "Snipe-IT",
       "name": "snipe-it",
@@ -4961,7 +5013,7 @@
       }
     },
     {
-      "id": 139,
+      "id": 140,
       "type": 3,
       "title": "SparkyFitness",
       "name": "sparkyfitness",
@@ -5011,7 +5063,7 @@
       }
     },
     {
-      "id": 140,
+      "id": 141,
       "type": 3,
       "title": "Spliit",
       "name": "spliit",
@@ -5041,7 +5093,7 @@
       }
     },
     {
-      "id": 141,
+      "id": 142,
       "type": 3,
       "title": "Spoolman",
       "name": "spoolman",
@@ -5066,7 +5118,7 @@
       }
     },
     {
-      "id": 142,
+      "id": 143,
       "type": 3,
       "title": "Stirling PDF",
       "name": "stirling-pdf",
@@ -5102,7 +5154,7 @@
       }
     },
     {
-      "id": 143,
+      "id": 144,
       "type": 3,
       "title": "Super Productivity",
       "name": "super-productivity",
@@ -5128,7 +5180,7 @@
       }
     },
     {
-      "id": 144,
+      "id": 145,
       "type": 3,
       "title": "Sure",
       "name": "sure",
@@ -5163,7 +5215,7 @@
       }
     },
     {
-      "id": 145,
+      "id": 146,
       "type": 3,
       "title": "Syncthing",
       "name": "syncthing",
@@ -5206,7 +5258,7 @@
       }
     },
     {
-      "id": 146,
+      "id": 147,
       "type": 3,
       "title": "Tandoor Recipes",
       "name": "tandoor",
@@ -5247,7 +5299,7 @@
       }
     },
     {
-      "id": 147,
+      "id": 148,
       "type": 3,
       "title": "Teable",
       "name": "teable",
@@ -5289,7 +5341,7 @@
       }
     },
     {
-      "id": 148,
+      "id": 149,
       "type": 3,
       "title": "Teedy",
       "name": "teedy",
@@ -5320,7 +5372,7 @@
       }
     },
     {
-      "id": 149,
+      "id": 150,
       "type": 3,
       "title": "Termix",
       "name": "termix",
@@ -5346,7 +5398,7 @@
       }
     },
     {
-      "id": 150,
+      "id": 151,
       "type": 3,
       "title": "Tolgee",
       "name": "tolgee",
@@ -5382,7 +5434,7 @@
       }
     },
     {
-      "id": 151,
+      "id": 152,
       "type": 3,
       "title": "transfer.sh",
       "name": "transfer-sh",
@@ -5424,7 +5476,7 @@
       }
     },
     {
-      "id": 152,
+      "id": 153,
       "type": 3,
       "title": "TREK",
       "name": "trek",
@@ -5472,7 +5524,7 @@
       }
     },
     {
-      "id": 153,
+      "id": 154,
       "type": 3,
       "title": "Trilium Notes",
       "name": "trilium",
@@ -5498,7 +5550,7 @@
       }
     },
     {
-      "id": 154,
+      "id": 155,
       "type": 3,
       "title": "tududi",
       "name": "tududi",
@@ -5545,7 +5597,7 @@
       }
     },
     {
-      "id": 155,
+      "id": 156,
       "type": 3,
       "title": "Twenty",
       "name": "twenty",
@@ -5602,7 +5654,7 @@
       }
     },
     {
-      "id": 156,
+      "id": 157,
       "type": 3,
       "title": "Umami",
       "name": "umami",
@@ -5643,7 +5695,7 @@
       }
     },
     {
-      "id": 157,
+      "id": 158,
       "type": 3,
       "title": "Uptime Kuma",
       "name": "uptime-kuma",
@@ -5668,7 +5720,7 @@
       }
     },
     {
-      "id": 158,
+      "id": 159,
       "type": 3,
       "title": "Verdaccio",
       "name": "verdaccio",
@@ -5694,7 +5746,7 @@
       }
     },
     {
-      "id": 159,
+      "id": 160,
       "type": 3,
       "title": "Vestigo",
       "name": "vestigo",
@@ -5745,7 +5797,7 @@
       }
     },
     {
-      "id": 160,
+      "id": 161,
       "type": 3,
       "title": "Vikunja",
       "name": "vikunja",
@@ -5781,7 +5833,7 @@
       }
     },
     {
-      "id": 161,
+      "id": 162,
       "type": 3,
       "title": "Wakapi",
       "name": "wakapi",
@@ -5817,7 +5869,7 @@
       }
     },
     {
-      "id": 162,
+      "id": 163,
       "type": 3,
       "title": "Wallos",
       "name": "wallos",
@@ -5848,7 +5900,7 @@
       }
     },
     {
-      "id": 163,
+      "id": 164,
       "type": 3,
       "title": "Warracker",
       "name": "warracker",
@@ -5878,7 +5930,7 @@
       }
     },
     {
-      "id": 164,
+      "id": 165,
       "type": 3,
       "title": "Watcharr",
       "name": "watcharr",
@@ -5904,7 +5956,7 @@
       }
     },
     {
-      "id": 165,
+      "id": 166,
       "type": 3,
       "title": "WBO",
       "name": "wbo",
@@ -5930,7 +5982,7 @@
       }
     },
     {
-      "id": 166,
+      "id": 167,
       "type": 3,
       "title": "Wiki.js",
       "name": "wiki-js",
@@ -5973,7 +6025,7 @@
       }
     },
     {
-      "id": 167,
+      "id": 168,
       "type": 3,
       "title": "WordPress",
       "name": "wordpress",
@@ -6010,7 +6062,7 @@
       }
     },
     {
-      "id": 168,
+      "id": 169,
       "type": 3,
       "title": "Yamtrack",
       "name": "yamtrack",
@@ -6047,7 +6099,7 @@
       }
     },
     {
-      "id": 169,
+      "id": 170,
       "type": 3,
       "title": "YOURLS",
       "name": "yourls",
@@ -6098,7 +6150,7 @@
       }
     },
     {
-      "id": 170,
+      "id": 171,
       "type": 3,
       "title": "Zipline",
       "name": "zipline",

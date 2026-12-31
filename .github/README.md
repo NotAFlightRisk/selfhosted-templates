@@ -18,13 +18,13 @@ Find your platform, paste in the URL, and the apps show up in its list. If you n
 <!-- platforms -->
 | Platform | Apps | Where to go | What to paste |
 | --- | --- | --- | --- |
-| [Portainer](https://selfhosted-templates.peng.ly/portainer) | 170 | Settings --> App Templates | `https://selfhosted-templates.peng.ly/templates.json` |
-| [Dockhand](https://selfhosted-templates.peng.ly/dockhand) | 170 | Templates --> Sources --> Add source | `https://selfhosted-templates.peng.ly/templates.json` |
-| [Arcane](https://selfhosted-templates.peng.ly/arcane) | 170 | Templates --> Registries --> Add Registry | `https://selfhosted-templates.peng.ly/arcane.json` |
-| [Dokploy](https://selfhosted-templates.peng.ly/dokploy) | 170 | Create --> Template --> Template source | `https://selfhosted-templates.peng.ly/dokploy` |
-| [CapRover](https://selfhosted-templates.peng.ly/caprover) | 163 | Apps --> Create App --> One-Click App | `https://selfhosted-templates.peng.ly/caprover` |
-| [Runtipi](https://selfhosted-templates.peng.ly/runtipi) | 169 | Settings --> App Stores --> Add appstore | `https://selfhosted-templates.peng.ly/runtipi.git` |
-| [Umbrel](https://selfhosted-templates.peng.ly/umbrel) | 169 | App Store --> three dots --> Community App Stores | `https://selfhosted-templates.peng.ly/umbrel.git` |
+| [Portainer](https://selfhosted-templates.peng.ly/portainer) | 171 | Settings --> App Templates | `https://selfhosted-templates.peng.ly/templates.json` |
+| [Dockhand](https://selfhosted-templates.peng.ly/dockhand) | 171 | Templates --> Sources --> Add source | `https://selfhosted-templates.peng.ly/templates.json` |
+| [Arcane](https://selfhosted-templates.peng.ly/arcane) | 171 | Templates --> Registries --> Add Registry | `https://selfhosted-templates.peng.ly/arcane.json` |
+| [Dokploy](https://selfhosted-templates.peng.ly/dokploy) | 171 | Create --> Template --> Template source | `https://selfhosted-templates.peng.ly/dokploy` |
+| [CapRover](https://selfhosted-templates.peng.ly/caprover) | 164 | Apps --> Create App --> One-Click App | `https://selfhosted-templates.peng.ly/caprover` |
+| [Runtipi](https://selfhosted-templates.peng.ly/runtipi) | 170 | Settings --> App Stores --> Add appstore | `https://selfhosted-templates.peng.ly/runtipi.git` |
+| [Umbrel](https://selfhosted-templates.peng.ly/umbrel) | 170 | App Store --> three dots --> Community App Stores | `https://selfhosted-templates.peng.ly/umbrel.git` |
 | [ZimaOS](https://selfhosted-templates.peng.ly/zimaos) | 65 | App Store --> gear by Community store --> + | `https://selfhosted-templates.peng.ly/zimaos/store.json` |
 | [CasaOS](https://selfhosted-templates.peng.ly/casaos) | 65 | App Store --> number of apps (top right) --> More apps | `https://selfhosted-templates.peng.ly/casaos.zip` |
 <!-- /platforms -->
@@ -188,6 +188,7 @@ The `.env` starts with how to get going, then says what each setting is for. Fil
 | <img src="https://raw.githubusercontent.com/reactive-resume/reactive-resume/main/apps/web/public/pwa-192x192.png" width="16" alt="" /> [Reactive Resume](https://github.com/reactive-resume/reactive-resume) | Make a CV that looks good, and share it or save it as a PDF | ZimaOS, CasaOS |
 | <img src="https://codeberg.org/readeck/readeck/raw/branch/main/web/media/logo-square.svg" width="16" alt="" /> [Readeck](https://codeberg.org/readeck/readeck) | Save web pages to read later |  |
 | <img src="https://raw.githubusercontent.com/dedicatedcode/reitti/main/src/main/resources/static/img/logo-256x256.png" width="16" alt="" /> [Reitti](https://github.com/dedicatedcode/reitti) | Your own private location history, on a map | ZimaOS, CasaOS |
+| <img src="https://raw.githubusercontent.com/rommapp/romm/master/.github/resources/isotipo.png" width="16" alt="" /> [RomM](https://github.com/rommapp/romm) | Keep your retro games together, and play them in the browser | ZimaOS, CasaOS |
 | <img src="https://avatars.githubusercontent.com/u/20958263?s=256" width="16" alt="" /> [RSS-Bridge](https://github.com/RSS-Bridge/rss-bridge) | Make RSS feeds for sites that don't have one |  |
 | <img src="https://raw.githubusercontent.com/DIYgod/RSSHub/master/public/logo.png" width="16" alt="" /> [RSSHub](https://github.com/DIYgod/RSSHub) | RSS feeds for thousands of sites without one |  |
 | <img src="https://raw.githubusercontent.com/rustfs/console/main/app/icon.svg" width="16" alt="" /> [RustFS](https://github.com/rustfs/rustfs) | S3-compatible storage for your files and apps | ZimaOS, CasaOS |
