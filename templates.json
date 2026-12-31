@@ -4127,6 +4127,52 @@
     {
       "id": 116,
       "type": 3,
+      "title": "Reactive Resume",
+      "name": "reactive-resume",
+      "description": "CV builder with a live preview. Fill in your details, pick a template, change the fonts and colours, and save it as a PDF or share a link. It can import a CV you've already got too. Source: https://github.com/reactive-resume/reactive-resume",
+      "categories": [
+        "Productivity",
+        "Documents"
+      ],
+      "platform": "linux",
+      "logo": "https://raw.githubusercontent.com/reactive-resume/reactive-resume/main/apps/web/public/pwa-192x192.png",
+      "restart_policy": "unless-stopped",
+      "env": [
+        {
+          "name": "REACTIVE_RESUME_URL",
+          "label": "Address you'll open it on (required)",
+          "description": "Exactly what you'll type in the browser, port included and no slash at the end, like http://192.168.1.20:8870."
+        },
+        {
+          "name": "REACTIVE_RESUME_SECRET",
+          "label": "Secret (required)",
+          "description": "Signs everyone's logins. Changing it logs everyone out and breaks two-factor codes. Generate one with: openssl rand -hex 32"
+        },
+        {
+          "name": "REACTIVE_RESUME_ENCRYPTION_KEY",
+          "label": "Encryption key (required)",
+          "description": "Locks up any AI keys that people save. Keep it the same, or they can't be read. Generate one with: openssl rand -hex 32"
+        },
+        {
+          "name": "REACTIVE_RESUME_DB_PASSWORD",
+          "label": "Database password (required)",
+          "description": "Letters and numbers only, since it goes into a database URL. Generate one with: openssl rand -hex 32"
+        },
+        {
+          "name": "REACTIVE_RESUME_PORT",
+          "label": "Host port for the web UI",
+          "default": "8870"
+        }
+      ],
+      "note": "Fill in the <b>address you'll open it on</b>, <b>secret</b>, <b>encryption key</b> and <b>database password</b> before you deploy, since the stack won't start without them. Open <code>http://&lt;your-host&gt;:8870</code> (or whichever port you picked) and make your account. It only works on the address that you filled in, so if you open it on any other then signing up just says Invalid origin. Plain http is fine.<br><br>Anyone who can reach it can sign up too. Once you've got your account, set <code>REACTIVE_RESUME_CLOSE_SIGNUPS</code> to <code>true</code> in the stack's environment variables (add it if it isn't there yet), and redeploy.<br><br>You don't need AI for any of the main bits, but you can add OpenAI, Anthropic and so on under Settings --&gt; AI. For one on your own network, like Ollama, set <code>REACTIVE_RESUME_LAN_AI</code> to <code>true</code> the same way. That lets everyone with an account point it at anything on your network, so only do it if you trust them.<br><br>It uses email for password resets. To set that up, add <code>REACTIVE_RESUME_MAIL_HOST</code>, <code>REACTIVE_RESUME_MAIL_USER</code>, <code>REACTIVE_RESUME_MAIL_PASSWORD</code> and <code>REACTIVE_RESUME_MAIL_FROM</code>, as it won't send anything without all four. The port is 587 unless you set <code>REACTIVE_RESUME_MAIL_PORT</code>, and for 465 you'll need <code>REACTIVE_RESUME_MAIL_TLS</code> set to <code>true</code> as well.<br><br>Your CVs are in the <code>reactive-resume-db</code> volume, and photos are in <code>reactive-resume-data</code>. The fonts load from Google. Docs: <a href=\"https://docs.rxresu.me/self-hosting/docker\" target=\"_blank\">docs.rxresu.me/self-hosting/docker</a>",
+      "repository": {
+        "url": "https://github.com/NotAFlightRisk/selfhosted-templates",
+        "stackfile": "apps/reactive-resume/compose.yml"
+      }
+    },
+    {
+      "id": 117,
+      "type": 3,
       "title": "Readeck",
       "name": "readeck",
       "description": "Read-it-later app that saves the full text and images of web pages, with highlights, labels, collections, full-text search and e-book export. Source: https://codeberg.org/readeck/readeck",
@@ -4151,7 +4197,7 @@
       }
     },
     {
-      "id": 117,
+      "id": 118,
       "type": 3,
       "title": "Reitti",
       "name": "reitti",
@@ -4182,7 +4228,7 @@
       }
     },
     {
-      "id": 118,
+      "id": 119,
       "type": 3,
       "title": "RSS-Bridge",
       "name": "rss-bridge",
@@ -4213,7 +4259,7 @@
       }
     },
     {
-      "id": 119,
+      "id": 120,
       "type": 3,
       "title": "RSSHub",
       "name": "rsshub",
@@ -4244,7 +4290,7 @@
       }
     },
     {
-      "id": 120,
+      "id": 121,
       "type": 3,
       "title": "RustFS",
       "name": "rustfs",
@@ -4285,7 +4331,7 @@
       }
     },
     {
-      "id": 121,
+      "id": 122,
       "type": 3,
       "title": "Rustrak",
       "name": "rustrak",
@@ -4349,7 +4395,7 @@
       }
     },
     {
-      "id": 122,
+      "id": 123,
       "type": 3,
       "title": "Ryot",
       "name": "ryot",
@@ -4396,7 +4442,7 @@
       }
     },
     {
-      "id": 123,
+      "id": 124,
       "type": 3,
       "title": "SearXNG",
       "name": "searxng",
@@ -4427,7 +4473,7 @@
       }
     },
     {
-      "id": 124,
+      "id": 125,
       "type": 3,
       "title": "Seerr",
       "name": "seerr",
@@ -4458,7 +4504,7 @@
       }
     },
     {
-      "id": 125,
+      "id": 126,
       "type": 3,
       "title": "Semaphore UI",
       "name": "semaphore",
@@ -4500,7 +4546,7 @@
       }
     },
     {
-      "id": 126,
+      "id": 127,
       "type": 3,
       "title": "SFTPGo",
       "name": "sftpgo",
@@ -4531,7 +4577,7 @@
       }
     },
     {
-      "id": 127,
+      "id": 128,
       "type": 3,
       "title": "SillyTavern",
       "name": "sillytavern",
@@ -4566,7 +4612,7 @@
       }
     },
     {
-      "id": 128,
+      "id": 129,
       "type": 3,
       "title": "SilverBullet",
       "name": "silverbullet",
@@ -4593,7 +4639,7 @@
       }
     },
     {
-      "id": 129,
+      "id": 130,
       "type": 3,
       "title": "SiYuan",
       "name": "siyuan",
@@ -4631,7 +4677,7 @@
       }
     },
     {
-      "id": 130,
+      "id": 131,
       "type": 3,
       "title": "SnapOtter",
       "name": "snapotter",
@@ -4663,7 +4709,7 @@
       }
     },
     {
-      "id": 131,
+      "id": 132,
       "type": 3,
       "title": "SnappyMail",
       "name": "snappymail",
@@ -4688,7 +4734,7 @@
       }
     },
     {
-      "id": 132,
+      "id": 133,
       "type": 3,
       "title": "Snipe-IT",
       "name": "snipe-it",
@@ -4735,7 +4781,7 @@
       }
     },
     {
-      "id": 133,
+      "id": 134,
       "type": 3,
       "title": "SparkyFitness",
       "name": "sparkyfitness",
@@ -4785,7 +4831,7 @@
       }
     },
     {
-      "id": 134,
+      "id": 135,
       "type": 3,
       "title": "Spliit",
       "name": "spliit",
@@ -4815,7 +4861,7 @@
       }
     },
     {
-      "id": 135,
+      "id": 136,
       "type": 3,
       "title": "Spoolman",
       "name": "spoolman",
@@ -4840,7 +4886,7 @@
       }
     },
     {
-      "id": 136,
+      "id": 137,
       "type": 3,
       "title": "Stirling PDF",
       "name": "stirling-pdf",
@@ -4876,7 +4922,7 @@
       }
     },
     {
-      "id": 137,
+      "id": 138,
       "type": 3,
       "title": "Super Productivity",
       "name": "super-productivity",
@@ -4902,7 +4948,7 @@
       }
     },
     {
-      "id": 138,
+      "id": 139,
       "type": 3,
       "title": "Sure",
       "name": "sure",
@@ -4937,7 +4983,7 @@
       }
     },
     {
-      "id": 139,
+      "id": 140,
       "type": 3,
       "title": "Syncthing",
       "name": "syncthing",
@@ -4980,7 +5026,7 @@
       }
     },
     {
-      "id": 140,
+      "id": 141,
       "type": 3,
       "title": "Tandoor Recipes",
       "name": "tandoor",
@@ -5021,7 +5067,7 @@
       }
     },
     {
-      "id": 141,
+      "id": 142,
       "type": 3,
       "title": "Teable",
       "name": "teable",
@@ -5063,7 +5109,7 @@
       }
     },
     {
-      "id": 142,
+      "id": 143,
       "type": 3,
       "title": "Teedy",
       "name": "teedy",
@@ -5094,7 +5140,7 @@
       }
     },
     {
-      "id": 143,
+      "id": 144,
       "type": 3,
       "title": "Termix",
       "name": "termix",
@@ -5120,7 +5166,7 @@
       }
     },
     {
-      "id": 144,
+      "id": 145,
       "type": 3,
       "title": "Tolgee",
       "name": "tolgee",
@@ -5156,7 +5202,7 @@
       }
     },
     {
-      "id": 145,
+      "id": 146,
       "type": 3,
       "title": "transfer.sh",
       "name": "transfer-sh",
@@ -5198,7 +5244,7 @@
       }
     },
     {
-      "id": 146,
+      "id": 147,
       "type": 3,
       "title": "TREK",
       "name": "trek",
@@ -5246,7 +5292,7 @@
       }
     },
     {
-      "id": 147,
+      "id": 148,
       "type": 3,
       "title": "Trilium Notes",
       "name": "trilium",
@@ -5272,7 +5318,7 @@
       }
     },
     {
-      "id": 148,
+      "id": 149,
       "type": 3,
       "title": "tududi",
       "name": "tududi",
@@ -5319,7 +5365,7 @@
       }
     },
     {
-      "id": 149,
+      "id": 150,
       "type": 3,
       "title": "Umami",
       "name": "umami",
@@ -5360,7 +5406,7 @@
       }
     },
     {
-      "id": 150,
+      "id": 151,
       "type": 3,
       "title": "Uptime Kuma",
       "name": "uptime-kuma",
@@ -5385,7 +5431,7 @@
       }
     },
     {
-      "id": 151,
+      "id": 152,
       "type": 3,
       "title": "Verdaccio",
       "name": "verdaccio",
@@ -5411,7 +5457,7 @@
       }
     },
     {
-      "id": 152,
+      "id": 153,
       "type": 3,
       "title": "Vestigo",
       "name": "vestigo",
@@ -5462,7 +5508,7 @@
       }
     },
     {
-      "id": 153,
+      "id": 154,
       "type": 3,
       "title": "Vikunja",
       "name": "vikunja",
@@ -5498,7 +5544,7 @@
       }
     },
     {
-      "id": 154,
+      "id": 155,
       "type": 3,
       "title": "Wakapi",
       "name": "wakapi",
@@ -5534,7 +5580,7 @@
       }
     },
     {
-      "id": 155,
+      "id": 156,
       "type": 3,
       "title": "Wallos",
       "name": "wallos",
@@ -5565,7 +5611,7 @@
       }
     },
     {
-      "id": 156,
+      "id": 157,
       "type": 3,
       "title": "Warracker",
       "name": "warracker",
@@ -5595,7 +5641,7 @@
       }
     },
     {
-      "id": 157,
+      "id": 158,
       "type": 3,
       "title": "Watcharr",
       "name": "watcharr",
@@ -5621,7 +5667,7 @@
       }
     },
     {
-      "id": 158,
+      "id": 159,
       "type": 3,
       "title": "WBO",
       "name": "wbo",
@@ -5647,7 +5693,7 @@
       }
     },
     {
-      "id": 159,
+      "id": 160,
       "type": 3,
       "title": "WordPress",
       "name": "wordpress",
@@ -5684,7 +5730,7 @@
       }
     },
     {
-      "id": 160,
+      "id": 161,
       "type": 3,
       "title": "Yamtrack",
       "name": "yamtrack",
@@ -5721,7 +5767,7 @@
       }
     },
     {
-      "id": 161,
+      "id": 162,
       "type": 3,
       "title": "YOURLS",
       "name": "yourls",
@@ -5772,7 +5818,7 @@
       }
     },
     {
-      "id": 162,
+      "id": 163,
       "type": 3,
       "title": "Zipline",
       "name": "zipline",
