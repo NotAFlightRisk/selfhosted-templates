@@ -18,15 +18,15 @@ Find your platform, paste in the URL, and the apps show up in its list. If you n
 <!-- platforms -->
 | Platform | Apps | Where to go | What to paste |
 | --- | --- | --- | --- |
-| [Portainer](https://selfhosted-templates.peng.ly/portainer) | 158 | Settings --> App Templates | `https://selfhosted-templates.peng.ly/templates.json` |
-| [Dockhand](https://selfhosted-templates.peng.ly/dockhand) | 158 | Templates --> Sources --> Add source | `https://selfhosted-templates.peng.ly/templates.json` |
-| [Arcane](https://selfhosted-templates.peng.ly/arcane) | 158 | Templates --> Registries --> Add Registry | `https://selfhosted-templates.peng.ly/arcane.json` |
-| [Dokploy](https://selfhosted-templates.peng.ly/dokploy) | 158 | Create --> Template --> Template source | `https://selfhosted-templates.peng.ly/dokploy` |
-| [CapRover](https://selfhosted-templates.peng.ly/caprover) | 151 | Apps --> Create App --> One-Click App | `https://selfhosted-templates.peng.ly/caprover` |
-| [Runtipi](https://selfhosted-templates.peng.ly/runtipi) | 157 | Settings --> App Stores --> Add appstore | `https://selfhosted-templates.peng.ly/runtipi.git` |
-| [Umbrel](https://selfhosted-templates.peng.ly/umbrel) | 157 | App Store --> three dots --> Community App Stores | `https://selfhosted-templates.peng.ly/umbrel.git` |
-| [ZimaOS](https://selfhosted-templates.peng.ly/zimaos) | 62 | App Store --> gear by Community store --> + | `https://selfhosted-templates.peng.ly/zimaos/store.json` |
-| [CasaOS](https://selfhosted-templates.peng.ly/casaos) | 62 | App Store --> number of apps (top right) --> More apps | `https://selfhosted-templates.peng.ly/casaos.zip` |
+| [Portainer](https://selfhosted-templates.peng.ly/portainer) | 159 | Settings --> App Templates | `https://selfhosted-templates.peng.ly/templates.json` |
+| [Dockhand](https://selfhosted-templates.peng.ly/dockhand) | 159 | Templates --> Sources --> Add source | `https://selfhosted-templates.peng.ly/templates.json` |
+| [Arcane](https://selfhosted-templates.peng.ly/arcane) | 159 | Templates --> Registries --> Add Registry | `https://selfhosted-templates.peng.ly/arcane.json` |
+| [Dokploy](https://selfhosted-templates.peng.ly/dokploy) | 159 | Create --> Template --> Template source | `https://selfhosted-templates.peng.ly/dokploy` |
+| [CapRover](https://selfhosted-templates.peng.ly/caprover) | 152 | Apps --> Create App --> One-Click App | `https://selfhosted-templates.peng.ly/caprover` |
+| [Runtipi](https://selfhosted-templates.peng.ly/runtipi) | 158 | Settings --> App Stores --> Add appstore | `https://selfhosted-templates.peng.ly/runtipi.git` |
+| [Umbrel](https://selfhosted-templates.peng.ly/umbrel) | 158 | App Store --> three dots --> Community App Stores | `https://selfhosted-templates.peng.ly/umbrel.git` |
+| [ZimaOS](https://selfhosted-templates.peng.ly/zimaos) | 63 | App Store --> gear by Community store --> + | `https://selfhosted-templates.peng.ly/zimaos/store.json` |
+| [CasaOS](https://selfhosted-templates.peng.ly/casaos) | 63 | App Store --> number of apps (top right) --> More apps | `https://selfhosted-templates.peng.ly/casaos.zip` |
 <!-- /platforms -->
 
 Portainer and Dokploy only take one URL, so ours replaces the list you've got now, but it won't touch anything you've already installed. The main [Portainer Templates](https://portainer-templates.as93.net) list pulls in every app here too, so if you're using that, you've already got them. Ours is for when you only want these, or want the newest ones before the main list picks them up.
@@ -146,6 +146,7 @@ The `.env` starts with how to get going, then says what each setting is for. Fil
 | <img src="https://raw.githubusercontent.com/usememos/memos/main/web/public/android-chrome-192x192.png" width="16" alt="" /> [Memos](https://github.com/usememos/memos) | Quick notes in a private timeline |  |
 | <img src="https://raw.githubusercontent.com/mermaid-js/mermaid-live-editor/develop/static/favicon.svg" width="16" alt="" /> [Mermaid Live Editor](https://github.com/mermaid-js/mermaid-live-editor) | Write diagrams as text and see them as you type |  |
 | <img src="https://avatars.githubusercontent.com/u/10520629?v=4" width="16" alt="" /> [Metabase](https://github.com/metabase/metabase) | Ask questions of your database, and get charts back | ZimaOS, CasaOS |
+| <img src="https://raw.githubusercontent.com/alexta69/metube/master/ui/src/assets/icons/android-chrome-192x192.png" width="16" alt="" /> [MeTube](https://github.com/alexta69/metube) | Paste a link to a video and download it |  |
 | <img src="https://raw.githubusercontent.com/miniflux/v2/main/internal/ui/static/bin/icon-512.png" width="16" alt="" /> [Miniflux](https://github.com/miniflux/v2) | Fast, simple feed reader without the clutter | ZimaOS, CasaOS |
 | <img src="https://raw.githubusercontent.com/jason5ng32/MyIP/main/public/logos/ios-logo-512.png" width="16" alt="" /> [MyIP](https://github.com/jason5ng32/MyIP) | Check your IP, DNS leaks and connection speed | ZimaOS, CasaOS |
 | <img src="https://raw.githubusercontent.com/n8n-io/n8n/master/packages/@n8n/backend-docs-site/public/favicon.svg" width="16" alt="" /> [n8n](https://github.com/n8n-io/n8n) | Connect your apps together and automate the boring bits | ZimaOS, CasaOS |
