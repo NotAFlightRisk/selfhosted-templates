@@ -1,0 +1,39 @@
+services:
+  wiki:
+    image: ghcr.io/requarks/wiki:3
+    restart: unless-stopped
+    ports:
+      - "${WIKIJS_PORT:-8860}:3000"
+    environment:
+      ADMIN_EMAIL: ${WIKIJS_EMAIL:-admin@example.com}
+      ADMIN_PASS: ${WIKIJS_PASSWORD:?Set a password}
+      DB_HOST: postgres
+      DB_NAME: wiki
+      DB_USER: wiki
+      DB_PASS: ${WIKIJS_DB_PASSWORD:?Set a database password}
+    volumes:
+      - wiki-js-content:/wiki/data/content
+      - wiki-js-repo:/wiki/data/repo
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  postgres:
+    image: postgres:18-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: wiki
+      POSTGRES_USER: wiki
+      POSTGRES_PASSWORD: ${WIKIJS_DB_PASSWORD:?Set a database password}
+    volumes:
+      - wiki-js-db:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U wiki -d wiki"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  wiki-js-content:
+  wiki-js-repo:
+  wiki-js-db:
