@@ -1,0 +1,25 @@
+name: InfluxDB 2
+tagline: Store readings from sensors, servers and smart homes over time
+description: >-
+  Database for anything you measure over time, like temperatures, energy use or how busy a server is.
+  It has a web page for exploring your data, drawing graphs and setting up alerts, and it works with
+  Home Assistant, Telegraf and Grafana.
+categories: [Database, Monitoring]
+source: https://github.com/influxdata/influxdb
+docs: https://docs.influxdata.com/influxdb/v2/
+logo: https://avatars.githubusercontent.com/u/5713248?s=256
+
+web:
+  service: influxdb
+  port: 8086
+
+settings:
+  INFLUXDB_PORT:
+    label: Host port for the web UI and API
+  INFLUXDB_REPORTING_DISABLED:
+    label: Turn off usage stats?
+    options: { "false": "No", "true": "Yes" }
+    advanced: true
+
+note: |
+  TODO {url}
