@@ -1,0 +1,33 @@
+services:
+  thelounge:
+    image: ghcr.io/thelounge/thelounge:4
+    restart: unless-stopped
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        set -e
+        command -v thelounge > /dev/null
+        mkdir -p -m 700 "$$THELOUNGE_HOME/users"
+        if [ ! -f "$$THELOUNGE_HOME/users/$$THELOUNGE_USER.json" ]; then
+          thelounge add --password="$$THELOUNGE_PASSWORD" --save-logs -- "$$THELOUNGE_USER"
+        fi
+        exec thelounge start -c prefetch="$$THELOUNGE_PREVIEWS" -c reverseProxy="$$THELOUNGE_BEHIND_PROXY"
+    ports:
+      - "${THELOUNGE_PORT:-8990}:9000"
+    environment:
+      THELOUNGE_HOME: /var/opt/thelounge/home
+      THELOUNGE_USER: ${THELOUNGE_USER:-admin}
+      THELOUNGE_PASSWORD: ${THELOUNGE_PASSWORD:?Set a password}
+      THELOUNGE_PREVIEWS: ${THELOUNGE_PREVIEWS:-false}
+      THELOUNGE_BEHIND_PROXY: ${THELOUNGE_BEHIND_PROXY:-false}
+    volumes:
+      - thelounge-data:/var/opt/thelounge
+    healthcheck:
+      test: wget -q -O /dev/null http://127.0.0.1:9000/
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 1m
+
+volumes:
+  thelounge-data:

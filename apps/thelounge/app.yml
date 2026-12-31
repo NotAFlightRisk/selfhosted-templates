@@ -1,0 +1,59 @@
+name: The Lounge
+tagline: IRC in your browser that stays connected when you leave
+description: >-
+  Web client for IRC that stays connected while you're away, so you can read what you missed when you
+  come back. Works on your phone as well, with notifications, link previews and search.
+categories: [Chat]
+source: https://github.com/thelounge/thelounge
+docs: https://thelounge.chat/docs
+logo: https://avatars.githubusercontent.com/u/14336958?s=256
+
+web:
+  service: thelounge
+  port: 9000
+
+settings:
+  THELOUNGE_USER:
+    label: Username
+    help: What you log in with, not your nickname on IRC. Changing it later makes a second user.
+  THELOUNGE_PASSWORD:
+    label: Password
+    help: Only used when it makes the user, so change it in the app after that.
+    password: hex 16
+  THELOUNGE_PREVIEWS:
+    label: Show previews of links?
+    help: Your server opens every link that's posted to get its title. The pictures come straight from the site, so it can see your IP address.
+    options: { "false": "No", "true": "Yes" }
+  THELOUNGE_PORT:
+    label: Host port for the web UI
+  THELOUNGE_BEHIND_PROXY:
+    label: Is it behind a reverse proxy?
+    options: { "false": "No", "true": "Yes" }
+    advanced: true
+    proxied: "true"
+
+login:
+  username: THELOUNGE_USER
+  password: THELOUNGE_PASSWORD
+
+owner:
+  thelounge-data: "1000:1000"
+
+note: |
+  Open {url} and log in with your username and password. They're only used to make you a user when it
+  first starts, so after that you change your password under Settings --> Account.
+
+  Then pick a nickname and press Connect. It's filled in for Libera.Chat, where lots of open source
+  projects talk, but it works with any IRC network if you change the server.
+
+  It stays connected from then on, even once you've closed the page, and anything you miss will be there
+  when you're back. IRC networks see your server's IP address, and some show it to other people too.
+
+  Nobody can sign up by themselves. To add someone, run `thelounge add <name>` in the container's
+  console and it'll ask for their password.
+
+  Notifications need HTTPS. If that's from a reverse proxy, add `THELOUNGE_BEHIND_PROXY` to the
+  stack's environment variables, set to `true`.
+
+  Everything's in the `thelounge-data` volume, chats included. The rest of its settings, like letting
+  people upload files, are in `config.js` in there. Restart it after you change them.
