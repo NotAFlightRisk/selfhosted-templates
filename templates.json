@@ -3621,6 +3621,73 @@
     {
       "id": 101,
       "type": 3,
+      "title": "Odoo",
+      "name": "odoo",
+      "description": "Business software made up of apps that you switch on as you need them, like sales, invoicing, stock, projects, a website and a shop. This is the free Community edition, on Postgres. Source: https://github.com/odoo/odoo",
+      "categories": [
+        "Finance",
+        "Productivity"
+      ],
+      "platform": "linux",
+      "logo": "https://avatars.githubusercontent.com/u/6368483?s=256",
+      "restart_policy": "unless-stopped",
+      "env": [
+        {
+          "name": "ODOO_MASTER_PASSWORD",
+          "label": "Master password (required)",
+          "description": "You need it to set Odoo up, and to back up, restore or delete a database. Pick a long one, or generate it with: openssl rand -hex 16"
+        },
+        {
+          "name": "ODOO_DB_PASSWORD",
+          "label": "Database password (required)",
+          "description": "Keep it the same when you redeploy, or Odoo can't reach its database. Generate one with: openssl rand -hex 32"
+        },
+        {
+          "name": "ODOO_WEB_PORT",
+          "label": "Host port for the web UI",
+          "default": "8069"
+        },
+        {
+          "name": "ODOO_PROXIED",
+          "label": "Behind a reverse proxy?",
+          "select": [
+            {
+              "text": "No",
+              "value": "false",
+              "default": true
+            },
+            {
+              "text": "Yes",
+              "value": "true"
+            }
+          ]
+        },
+        {
+          "name": "ODOO_WEEKLY_REPORT",
+          "label": "Send Odoo a weekly report?",
+          "description": "Has your company's name, email and phone number, how many users you've got and which apps.",
+          "select": [
+            {
+              "text": "No",
+              "value": "false",
+              "default": true
+            },
+            {
+              "text": "Yes",
+              "value": "true"
+            }
+          ]
+        }
+      ],
+      "note": "Fill in the <b>master password</b> and <b>database password</b> before you deploy, since the stack won't start without them. Open <code>http://&lt;your-host&gt;:8069</code> (or whichever port you picked) and fill in the page to make your database. It asks for the master password first, then the email and password that you put there are what you log in with. It takes about a minute, and after that you can switch on the apps you want.<br><br>Keep the master password safe, as anyone who has it can download or delete your database at <code>/web/database/manager</code>. If you change it there, it goes back to this one the next time you redeploy, so change it in the stack's environment variables.<br><br>Once a week, Odoo normally sends its makers your company's name, email and phone number, with how many users and which apps you've got. That's off here. Odoo will tell you a few times that a job called \"Publisher: Update Notification\" is failing, which is just this, and it gives up after about five weeks. To let it send them, set <code>ODOO_WEEKLY_REPORT</code> to <code>true</code>.<br><br>Your files are in the <code>odoo-data</code> volume and everything else is in <code>odoo-db</code>, so back up both. Any extra modules go in <code>odoo-addons</code>.<br><br>This is Odoo 19, which gets fixes until September 2028. Odoo 20 is out, but it only works properly over HTTPS, and moving to it means <a href=\"https://www.odoo.com/documentation/19.0/administration/upgrade.html\" target=\"_blank\">upgrading your database</a> as well. Docs: <a href=\"https://www.odoo.com/documentation/19.0/\" target=\"_blank\">odoo.com/documentation/19.0</a>",
+      "repository": {
+        "url": "https://github.com/NotAFlightRisk/selfhosted-templates",
+        "stackfile": "apps/odoo/compose.yml"
+      }
+    },
+    {
+      "id": 102,
+      "type": 3,
       "title": "OmniTools",
       "name": "omnitools",
       "description": "Toolbox of over a hundred small utilities for images, PDFs, video, audio, text, JSON, CSV and lists, like resizing, compressing, merging, trimming and converting, all run in your browser so files never reach the server. Source: https://github.com/iib0011/omni-tools",
@@ -3646,7 +3713,7 @@
       }
     },
     {
-      "id": 102,
+      "id": 103,
       "type": 3,
       "title": "OneDev",
       "name": "onedev",
@@ -3677,7 +3744,7 @@
       }
     },
     {
-      "id": 103,
+      "id": 104,
       "type": 3,
       "title": "Open Notebook",
       "name": "open-notebook",
@@ -3719,7 +3786,7 @@
       }
     },
     {
-      "id": 104,
+      "id": 105,
       "type": 3,
       "title": "Open WebUI",
       "name": "open-webui",
@@ -3751,7 +3818,7 @@
       }
     },
     {
-      "id": 105,
+      "id": 106,
       "type": 3,
       "title": "Opengist",
       "name": "opengist",
@@ -3782,7 +3849,7 @@
       }
     },
     {
-      "id": 106,
+      "id": 107,
       "type": 3,
       "title": "openGym",
       "name": "opengym",
@@ -3813,7 +3880,7 @@
       }
     },
     {
-      "id": 107,
+      "id": 108,
       "type": 3,
       "title": "OpenList",
       "name": "openlist",
@@ -3840,7 +3907,7 @@
       }
     },
     {
-      "id": 108,
+      "id": 109,
       "type": 3,
       "title": "Paperless-AI",
       "name": "paperless-ai",
@@ -3866,7 +3933,7 @@
       }
     },
     {
-      "id": 109,
+      "id": 110,
       "type": 3,
       "title": "Paperless-ngx",
       "name": "paperless-ngx",
@@ -3914,7 +3981,7 @@
       }
     },
     {
-      "id": 110,
+      "id": 111,
       "type": 3,
       "title": "Papra",
       "name": "papra",
@@ -3950,7 +4017,7 @@
       }
     },
     {
-      "id": 111,
+      "id": 112,
       "type": 3,
       "title": "Part-DB",
       "name": "part-db",
@@ -3985,7 +4052,7 @@
       }
     },
     {
-      "id": 112,
+      "id": 113,
       "type": 3,
       "title": "Password Pusher",
       "name": "password-pusher",
@@ -4021,7 +4088,7 @@
       }
     },
     {
-      "id": 113,
+      "id": 114,
       "type": 3,
       "title": "pgAdmin",
       "name": "pgadmin",
@@ -4058,7 +4125,7 @@
       }
     },
     {
-      "id": 114,
+      "id": 115,
       "type": 3,
       "title": "phpIPAM",
       "name": "phpipam",
@@ -4095,7 +4162,7 @@
       }
     },
     {
-      "id": 115,
+      "id": 116,
       "type": 3,
       "title": "PicoShare",
       "name": "picoshare",
@@ -4125,7 +4192,7 @@
       }
     },
     {
-      "id": 116,
+      "id": 117,
       "type": 3,
       "title": "Pinry",
       "name": "pinry",
@@ -4166,7 +4233,7 @@
       }
     },
     {
-      "id": 117,
+      "id": 118,
       "type": 3,
       "title": "PLANKA",
       "name": "planka",
@@ -4218,7 +4285,7 @@
       }
     },
     {
-      "id": 118,
+      "id": 119,
       "type": 3,
       "title": "PlantUML Server",
       "name": "plantuml-server",
@@ -4244,7 +4311,7 @@
       }
     },
     {
-      "id": 119,
+      "id": 120,
       "type": 3,
       "title": "PsiTransfer",
       "name": "psitransfer",
@@ -4279,7 +4346,7 @@
       }
     },
     {
-      "id": 120,
+      "id": 121,
       "type": 3,
       "title": "Pulse",
       "name": "pulse",
@@ -4305,7 +4372,7 @@
       }
     },
     {
-      "id": 121,
+      "id": 122,
       "type": 3,
       "title": "Reactive Resume",
       "name": "reactive-resume",
@@ -4351,7 +4418,7 @@
       }
     },
     {
-      "id": 122,
+      "id": 123,
       "type": 3,
       "title": "Readeck",
       "name": "readeck",
@@ -4377,7 +4444,7 @@
       }
     },
     {
-      "id": 123,
+      "id": 124,
       "type": 3,
       "title": "Reitti",
       "name": "reitti",
@@ -4408,7 +4475,7 @@
       }
     },
     {
-      "id": 124,
+      "id": 125,
       "type": 3,
       "title": "RomM",
       "name": "romm",
@@ -4460,7 +4527,7 @@
       }
     },
     {
-      "id": 125,
+      "id": 126,
       "type": 3,
       "title": "RSS-Bridge",
       "name": "rss-bridge",
@@ -4491,7 +4558,7 @@
       }
     },
     {
-      "id": 126,
+      "id": 127,
       "type": 3,
       "title": "RSSHub",
       "name": "rsshub",
@@ -4522,7 +4589,7 @@
       }
     },
     {
-      "id": 127,
+      "id": 128,
       "type": 3,
       "title": "RustFS",
       "name": "rustfs",
@@ -4563,7 +4630,7 @@
       }
     },
     {
-      "id": 128,
+      "id": 129,
       "type": 3,
       "title": "Rustrak",
       "name": "rustrak",
@@ -4627,7 +4694,7 @@
       }
     },
     {
-      "id": 129,
+      "id": 130,
       "type": 3,
       "title": "Ryot",
       "name": "ryot",
@@ -4674,7 +4741,7 @@
       }
     },
     {
-      "id": 130,
+      "id": 131,
       "type": 3,
       "title": "SearXNG",
       "name": "searxng",
@@ -4705,7 +4772,7 @@
       }
     },
     {
-      "id": 131,
+      "id": 132,
       "type": 3,
       "title": "Seerr",
       "name": "seerr",
@@ -4736,7 +4803,7 @@
       }
     },
     {
-      "id": 132,
+      "id": 133,
       "type": 3,
       "title": "Semaphore UI",
       "name": "semaphore",
@@ -4778,7 +4845,7 @@
       }
     },
     {
-      "id": 133,
+      "id": 134,
       "type": 3,
       "title": "SFTPGo",
       "name": "sftpgo",
@@ -4809,7 +4876,7 @@
       }
     },
     {
-      "id": 134,
+      "id": 135,
       "type": 3,
       "title": "SillyTavern",
       "name": "sillytavern",
@@ -4844,7 +4911,7 @@
       }
     },
     {
-      "id": 135,
+      "id": 136,
       "type": 3,
       "title": "SilverBullet",
       "name": "silverbullet",
@@ -4871,7 +4938,7 @@
       }
     },
     {
-      "id": 136,
+      "id": 137,
       "type": 3,
       "title": "SiYuan",
       "name": "siyuan",
@@ -4909,7 +4976,7 @@
       }
     },
     {
-      "id": 137,
+      "id": 138,
       "type": 3,
       "title": "SnapOtter",
       "name": "snapotter",
@@ -4941,7 +5008,7 @@
       }
     },
     {
-      "id": 138,
+      "id": 139,
       "type": 3,
       "title": "SnappyMail",
       "name": "snappymail",
@@ -4966,7 +5033,7 @@
       }
     },
     {
-      "id": 139,
+      "id": 140,
       "type": 3,
       "title": "Snipe-IT",
       "name": "snipe-it",
@@ -5013,7 +5080,7 @@
       }
     },
     {
-      "id": 140,
+      "id": 141,
       "type": 3,
       "title": "SparkyFitness",
       "name": "sparkyfitness",
@@ -5063,7 +5130,7 @@
       }
     },
     {
-      "id": 141,
+      "id": 142,
       "type": 3,
       "title": "Spliit",
       "name": "spliit",
@@ -5093,7 +5160,7 @@
       }
     },
     {
-      "id": 142,
+      "id": 143,
       "type": 3,
       "title": "Spoolman",
       "name": "spoolman",
@@ -5118,7 +5185,7 @@
       }
     },
     {
-      "id": 143,
+      "id": 144,
       "type": 3,
       "title": "Stirling PDF",
       "name": "stirling-pdf",
@@ -5154,7 +5221,7 @@
       }
     },
     {
-      "id": 144,
+      "id": 145,
       "type": 3,
       "title": "Super Productivity",
       "name": "super-productivity",
@@ -5180,7 +5247,7 @@
       }
     },
     {
-      "id": 145,
+      "id": 146,
       "type": 3,
       "title": "Sure",
       "name": "sure",
@@ -5215,7 +5282,7 @@
       }
     },
     {
-      "id": 146,
+      "id": 147,
       "type": 3,
       "title": "Syncthing",
       "name": "syncthing",
@@ -5258,7 +5325,7 @@
       }
     },
     {
-      "id": 147,
+      "id": 148,
       "type": 3,
       "title": "Tandoor Recipes",
       "name": "tandoor",
@@ -5299,7 +5366,7 @@
       }
     },
     {
-      "id": 148,
+      "id": 149,
       "type": 3,
       "title": "Teable",
       "name": "teable",
@@ -5341,7 +5408,7 @@
       }
     },
     {
-      "id": 149,
+      "id": 150,
       "type": 3,
       "title": "Teedy",
       "name": "teedy",
@@ -5372,7 +5439,7 @@
       }
     },
     {
-      "id": 150,
+      "id": 151,
       "type": 3,
       "title": "Termix",
       "name": "termix",
@@ -5398,7 +5465,7 @@
       }
     },
     {
-      "id": 151,
+      "id": 152,
       "type": 3,
       "title": "Tolgee",
       "name": "tolgee",
@@ -5434,7 +5501,7 @@
       }
     },
     {
-      "id": 152,
+      "id": 153,
       "type": 3,
       "title": "transfer.sh",
       "name": "transfer-sh",
@@ -5476,7 +5543,7 @@
       }
     },
     {
-      "id": 153,
+      "id": 154,
       "type": 3,
       "title": "TREK",
       "name": "trek",
@@ -5524,7 +5591,7 @@
       }
     },
     {
-      "id": 154,
+      "id": 155,
       "type": 3,
       "title": "Trilium Notes",
       "name": "trilium",
@@ -5550,7 +5617,7 @@
       }
     },
     {
-      "id": 155,
+      "id": 156,
       "type": 3,
       "title": "tududi",
       "name": "tududi",
@@ -5597,7 +5664,7 @@
       }
     },
     {
-      "id": 156,
+      "id": 157,
       "type": 3,
       "title": "Twenty",
       "name": "twenty",
@@ -5654,7 +5721,7 @@
       }
     },
     {
-      "id": 157,
+      "id": 158,
       "type": 3,
       "title": "Umami",
       "name": "umami",
@@ -5695,7 +5762,7 @@
       }
     },
     {
-      "id": 158,
+      "id": 159,
       "type": 3,
       "title": "Uptime Kuma",
       "name": "uptime-kuma",
@@ -5720,7 +5787,7 @@
       }
     },
     {
-      "id": 159,
+      "id": 160,
       "type": 3,
       "title": "Verdaccio",
       "name": "verdaccio",
@@ -5746,7 +5813,7 @@
       }
     },
     {
-      "id": 160,
+      "id": 161,
       "type": 3,
       "title": "Vestigo",
       "name": "vestigo",
@@ -5797,7 +5864,7 @@
       }
     },
     {
-      "id": 161,
+      "id": 162,
       "type": 3,
       "title": "Vikunja",
       "name": "vikunja",
@@ -5833,7 +5900,7 @@
       }
     },
     {
-      "id": 162,
+      "id": 163,
       "type": 3,
       "title": "Wakapi",
       "name": "wakapi",
@@ -5869,7 +5936,7 @@
       }
     },
     {
-      "id": 163,
+      "id": 164,
       "type": 3,
       "title": "Wallos",
       "name": "wallos",
@@ -5900,7 +5967,7 @@
       }
     },
     {
-      "id": 164,
+      "id": 165,
       "type": 3,
       "title": "Warracker",
       "name": "warracker",
@@ -5930,7 +5997,7 @@
       }
     },
     {
-      "id": 165,
+      "id": 166,
       "type": 3,
       "title": "Watcharr",
       "name": "watcharr",
@@ -5956,7 +6023,7 @@
       }
     },
     {
-      "id": 166,
+      "id": 167,
       "type": 3,
       "title": "WBO",
       "name": "wbo",
@@ -5982,7 +6049,7 @@
       }
     },
     {
-      "id": 167,
+      "id": 168,
       "type": 3,
       "title": "Wiki.js",
       "name": "wiki-js",
@@ -6025,7 +6092,7 @@
       }
     },
     {
-      "id": 168,
+      "id": 169,
       "type": 3,
       "title": "WordPress",
       "name": "wordpress",
@@ -6062,7 +6129,7 @@
       }
     },
     {
-      "id": 169,
+      "id": 170,
       "type": 3,
       "title": "Yamtrack",
       "name": "yamtrack",
@@ -6099,7 +6166,7 @@
       }
     },
     {
-      "id": 170,
+      "id": 171,
       "type": 3,
       "title": "YOURLS",
       "name": "yourls",
@@ -6150,7 +6217,7 @@
       }
     },
     {
-      "id": 171,
+      "id": 172,
       "type": 3,
       "title": "Zipline",
       "name": "zipline",
