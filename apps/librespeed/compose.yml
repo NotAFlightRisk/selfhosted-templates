@@ -1,0 +1,19 @@
+services:
+  librespeed:
+    image: ghcr.io/librespeed/speedtest:6
+    restart: unless-stopped
+    ports:
+      - "${LIBRESPEED_PORT:-8970}:8080"
+    environment:
+      TITLE: ${LIBRESPEED_TITLE:-LibreSpeed}
+      USE_NEW_DESIGN: ${LIBRESPEED_NEW_DESIGN:-false}
+      TELEMETRY: ${LIBRESPEED_HISTORY:-false}
+      PASSWORD: ${LIBRESPEED_PASSWORD:-}
+      GDPR_EMAIL: ${LIBRESPEED_EMAIL:-}
+    # the history stays locked for as long as this is PASSWORD, but a blank one lets anyone in
+    command: ["bash", "-c", "PASSWORD=\"$${PASSWORD:-PASSWORD}\" exec bash /entrypoint.sh"]
+    volumes:
+      - librespeed-data:/database
+
+volumes:
+  librespeed-data:
