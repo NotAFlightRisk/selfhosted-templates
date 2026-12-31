@@ -3787,6 +3787,43 @@
     {
       "id": 107,
       "type": 3,
+      "title": "pgAdmin",
+      "name": "pgadmin",
+      "description": "The usual admin tool for PostgreSQL. Browse your databases, edit rows, write queries and see how they run, and take backups or restore them, for as many servers as you like. Source: https://github.com/pgadmin-org/pgadmin4",
+      "categories": [
+        "Database",
+        "Development"
+      ],
+      "platform": "linux",
+      "logo": "https://avatars.githubusercontent.com/u/113517144?s=256",
+      "restart_policy": "unless-stopped",
+      "env": [
+        {
+          "name": "PGADMIN_EMAIL",
+          "label": "Email",
+          "description": "What you log in with. It doesn't get sent anything, and it's only used the first time it starts.",
+          "default": "admin@example.com"
+        },
+        {
+          "name": "PGADMIN_PASSWORD",
+          "label": "Password (required)",
+          "description": "At least 6 characters. Only used the first time it starts. Pick a long one, or generate it with: openssl rand -hex 16"
+        },
+        {
+          "name": "PGADMIN_PORT",
+          "label": "Host port for the web UI",
+          "default": "8850"
+        }
+      ],
+      "note": "Fill in the <b>password</b> before you deploy, since the stack won't start without it. The first start takes about half a minute. Then open <code>http://&lt;your-host&gt;:8850</code> (or whichever port you picked) and log in with the email and password you set. They're only used the first time, so change them in pgAdmin after that.<br><br>It doesn't come with a database, so add yours with Add New Server. For the host, use your server's IP address or name, as <code>localhost</code> is pgAdmin's own container. The database has to have its port open to the network, or be on the same Docker network as pgAdmin.<br><br>Nobody can sign up by themselves, so add people under User Management, in the menu at the top right.<br><br>Your servers, saved passwords and backups are in the <code>pgadmin-data</code> volume. It gets your picture from Gravatar, and checks pgadmin.org for new versions. Docs: <a href=\"https://www.pgadmin.org/docs/pgadmin4/latest/container_deployment.html\" target=\"_blank\">pgadmin.org/docs/pgadmin4/latest/container_deployment.html</a>",
+      "repository": {
+        "url": "https://github.com/NotAFlightRisk/selfhosted-templates",
+        "stackfile": "apps/pgadmin/compose.yml"
+      }
+    },
+    {
+      "id": 108,
+      "type": 3,
       "title": "phpIPAM",
       "name": "phpipam",
       "description": "IP address management for keeping track of your networks: subnets, VLANs, VRFs and every address in them, with scans that find which hosts are alive, DNS lookups and an API. Source: https://github.com/phpipam/phpipam",
@@ -3822,7 +3859,7 @@
       }
     },
     {
-      "id": 108,
+      "id": 109,
       "type": 3,
       "title": "PicoShare",
       "name": "picoshare",
@@ -3852,7 +3889,7 @@
       }
     },
     {
-      "id": 109,
+      "id": 110,
       "type": 3,
       "title": "Pinry",
       "name": "pinry",
@@ -3893,7 +3930,7 @@
       }
     },
     {
-      "id": 110,
+      "id": 111,
       "type": 3,
       "title": "PLANKA",
       "name": "planka",
@@ -3945,7 +3982,7 @@
       }
     },
     {
-      "id": 111,
+      "id": 112,
       "type": 3,
       "title": "PlantUML Server",
       "name": "plantuml-server",
@@ -3971,7 +4008,7 @@
       }
     },
     {
-      "id": 112,
+      "id": 113,
       "type": 3,
       "title": "PsiTransfer",
       "name": "psitransfer",
@@ -4006,7 +4043,7 @@
       }
     },
     {
-      "id": 113,
+      "id": 114,
       "type": 3,
       "title": "Pulse",
       "name": "pulse",
@@ -4032,7 +4069,7 @@
       }
     },
     {
-      "id": 114,
+      "id": 115,
       "type": 3,
       "title": "Readeck",
       "name": "readeck",
@@ -4058,7 +4095,7 @@
       }
     },
     {
-      "id": 115,
+      "id": 116,
       "type": 3,
       "title": "Reitti",
       "name": "reitti",
@@ -4089,7 +4126,7 @@
       }
     },
     {
-      "id": 116,
+      "id": 117,
       "type": 3,
       "title": "RSS-Bridge",
       "name": "rss-bridge",
@@ -4120,7 +4157,7 @@
       }
     },
     {
-      "id": 117,
+      "id": 118,
       "type": 3,
       "title": "RSSHub",
       "name": "rsshub",
@@ -4151,7 +4188,7 @@
       }
     },
     {
-      "id": 118,
+      "id": 119,
       "type": 3,
       "title": "RustFS",
       "name": "rustfs",
@@ -4192,7 +4229,7 @@
       }
     },
     {
-      "id": 119,
+      "id": 120,
       "type": 3,
       "title": "Rustrak",
       "name": "rustrak",
@@ -4256,7 +4293,7 @@
       }
     },
     {
-      "id": 120,
+      "id": 121,
       "type": 3,
       "title": "Ryot",
       "name": "ryot",
@@ -4303,7 +4340,7 @@
       }
     },
     {
-      "id": 121,
+      "id": 122,
       "type": 3,
       "title": "SearXNG",
       "name": "searxng",
@@ -4334,7 +4371,7 @@
       }
     },
     {
-      "id": 122,
+      "id": 123,
       "type": 3,
       "title": "Seerr",
       "name": "seerr",
@@ -4365,7 +4402,7 @@
       }
     },
     {
-      "id": 123,
+      "id": 124,
       "type": 3,
       "title": "Semaphore UI",
       "name": "semaphore",
@@ -4407,7 +4444,7 @@
       }
     },
     {
-      "id": 124,
+      "id": 125,
       "type": 3,
       "title": "SFTPGo",
       "name": "sftpgo",
@@ -4438,7 +4475,7 @@
       }
     },
     {
-      "id": 125,
+      "id": 126,
       "type": 3,
       "title": "SillyTavern",
       "name": "sillytavern",
@@ -4473,7 +4510,7 @@
       }
     },
     {
-      "id": 126,
+      "id": 127,
       "type": 3,
       "title": "SilverBullet",
       "name": "silverbullet",
@@ -4500,7 +4537,7 @@
       }
     },
     {
-      "id": 127,
+      "id": 128,
       "type": 3,
       "title": "SiYuan",
       "name": "siyuan",
@@ -4538,7 +4575,7 @@
       }
     },
     {
-      "id": 128,
+      "id": 129,
       "type": 3,
       "title": "SnapOtter",
       "name": "snapotter",
@@ -4570,7 +4607,7 @@
       }
     },
     {
-      "id": 129,
+      "id": 130,
       "type": 3,
       "title": "SnappyMail",
       "name": "snappymail",
@@ -4595,7 +4632,7 @@
       }
     },
     {
-      "id": 130,
+      "id": 131,
       "type": 3,
       "title": "Snipe-IT",
       "name": "snipe-it",
@@ -4642,7 +4679,7 @@
       }
     },
     {
-      "id": 131,
+      "id": 132,
       "type": 3,
       "title": "SparkyFitness",
       "name": "sparkyfitness",
@@ -4692,7 +4729,7 @@
       }
     },
     {
-      "id": 132,
+      "id": 133,
       "type": 3,
       "title": "Spliit",
       "name": "spliit",
@@ -4722,7 +4759,7 @@
       }
     },
     {
-      "id": 133,
+      "id": 134,
       "type": 3,
       "title": "Spoolman",
       "name": "spoolman",
@@ -4747,7 +4784,7 @@
       }
     },
     {
-      "id": 134,
+      "id": 135,
       "type": 3,
       "title": "Stirling PDF",
       "name": "stirling-pdf",
@@ -4783,7 +4820,7 @@
       }
     },
     {
-      "id": 135,
+      "id": 136,
       "type": 3,
       "title": "Super Productivity",
       "name": "super-productivity",
@@ -4809,7 +4846,7 @@
       }
     },
     {
-      "id": 136,
+      "id": 137,
       "type": 3,
       "title": "Sure",
       "name": "sure",
@@ -4844,7 +4881,7 @@
       }
     },
     {
-      "id": 137,
+      "id": 138,
       "type": 3,
       "title": "Syncthing",
       "name": "syncthing",
@@ -4887,7 +4924,7 @@
       }
     },
     {
-      "id": 138,
+      "id": 139,
       "type": 3,
       "title": "Tandoor Recipes",
       "name": "tandoor",
@@ -4928,7 +4965,7 @@
       }
     },
     {
-      "id": 139,
+      "id": 140,
       "type": 3,
       "title": "Teable",
       "name": "teable",
@@ -4970,7 +5007,7 @@
       }
     },
     {
-      "id": 140,
+      "id": 141,
       "type": 3,
       "title": "Teedy",
       "name": "teedy",
@@ -5001,7 +5038,7 @@
       }
     },
     {
-      "id": 141,
+      "id": 142,
       "type": 3,
       "title": "Termix",
       "name": "termix",
@@ -5027,7 +5064,7 @@
       }
     },
     {
-      "id": 142,
+      "id": 143,
       "type": 3,
       "title": "Tolgee",
       "name": "tolgee",
@@ -5063,7 +5100,7 @@
       }
     },
     {
-      "id": 143,
+      "id": 144,
       "type": 3,
       "title": "transfer.sh",
       "name": "transfer-sh",
@@ -5105,7 +5142,7 @@
       }
     },
     {
-      "id": 144,
+      "id": 145,
       "type": 3,
       "title": "TREK",
       "name": "trek",
@@ -5153,7 +5190,7 @@
       }
     },
     {
-      "id": 145,
+      "id": 146,
       "type": 3,
       "title": "Trilium Notes",
       "name": "trilium",
@@ -5179,7 +5216,7 @@
       }
     },
     {
-      "id": 146,
+      "id": 147,
       "type": 3,
       "title": "tududi",
       "name": "tududi",
@@ -5226,7 +5263,7 @@
       }
     },
     {
-      "id": 147,
+      "id": 148,
       "type": 3,
       "title": "Umami",
       "name": "umami",
@@ -5267,7 +5304,7 @@
       }
     },
     {
-      "id": 148,
+      "id": 149,
       "type": 3,
       "title": "Uptime Kuma",
       "name": "uptime-kuma",
@@ -5292,7 +5329,7 @@
       }
     },
     {
-      "id": 149,
+      "id": 150,
       "type": 3,
       "title": "Verdaccio",
       "name": "verdaccio",
@@ -5318,7 +5355,7 @@
       }
     },
     {
-      "id": 150,
+      "id": 151,
       "type": 3,
       "title": "Vestigo",
       "name": "vestigo",
@@ -5369,7 +5406,7 @@
       }
     },
     {
-      "id": 151,
+      "id": 152,
       "type": 3,
       "title": "Vikunja",
       "name": "vikunja",
@@ -5405,7 +5442,7 @@
       }
     },
     {
-      "id": 152,
+      "id": 153,
       "type": 3,
       "title": "Wakapi",
       "name": "wakapi",
@@ -5441,7 +5478,7 @@
       }
     },
     {
-      "id": 153,
+      "id": 154,
       "type": 3,
       "title": "Wallos",
       "name": "wallos",
@@ -5472,7 +5509,7 @@
       }
     },
     {
-      "id": 154,
+      "id": 155,
       "type": 3,
       "title": "Warracker",
       "name": "warracker",
@@ -5502,7 +5539,7 @@
       }
     },
     {
-      "id": 155,
+      "id": 156,
       "type": 3,
       "title": "Watcharr",
       "name": "watcharr",
@@ -5528,7 +5565,7 @@
       }
     },
     {
-      "id": 156,
+      "id": 157,
       "type": 3,
       "title": "WBO",
       "name": "wbo",
@@ -5554,7 +5591,7 @@
       }
     },
     {
-      "id": 157,
+      "id": 158,
       "type": 3,
       "title": "WordPress",
       "name": "wordpress",
@@ -5591,7 +5628,7 @@
       }
     },
     {
-      "id": 158,
+      "id": 159,
       "type": 3,
       "title": "Yamtrack",
       "name": "yamtrack",
@@ -5628,7 +5665,7 @@
       }
     },
     {
-      "id": 159,
+      "id": 160,
       "type": 3,
       "title": "YOURLS",
       "name": "yourls",
@@ -5679,7 +5716,7 @@
       }
     },
     {
-      "id": 160,
+      "id": 161,
       "type": 3,
       "title": "Zipline",
       "name": "zipline",

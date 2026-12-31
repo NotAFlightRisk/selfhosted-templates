@@ -18,13 +18,13 @@ Find your platform, paste in the URL, and the apps show up in its list. If you n
 <!-- platforms -->
 | Platform | Apps | Where to go | What to paste |
 | --- | --- | --- | --- |
-| [Portainer](https://selfhosted-templates.peng.ly/portainer) | 160 | Settings --> App Templates | `https://selfhosted-templates.peng.ly/templates.json` |
-| [Dockhand](https://selfhosted-templates.peng.ly/dockhand) | 160 | Templates --> Sources --> Add source | `https://selfhosted-templates.peng.ly/templates.json` |
-| [Arcane](https://selfhosted-templates.peng.ly/arcane) | 160 | Templates --> Registries --> Add Registry | `https://selfhosted-templates.peng.ly/arcane.json` |
-| [Dokploy](https://selfhosted-templates.peng.ly/dokploy) | 160 | Create --> Template --> Template source | `https://selfhosted-templates.peng.ly/dokploy` |
-| [CapRover](https://selfhosted-templates.peng.ly/caprover) | 153 | Apps --> Create App --> One-Click App | `https://selfhosted-templates.peng.ly/caprover` |
-| [Runtipi](https://selfhosted-templates.peng.ly/runtipi) | 159 | Settings --> App Stores --> Add appstore | `https://selfhosted-templates.peng.ly/runtipi.git` |
-| [Umbrel](https://selfhosted-templates.peng.ly/umbrel) | 159 | App Store --> three dots --> Community App Stores | `https://selfhosted-templates.peng.ly/umbrel.git` |
+| [Portainer](https://selfhosted-templates.peng.ly/portainer) | 161 | Settings --> App Templates | `https://selfhosted-templates.peng.ly/templates.json` |
+| [Dockhand](https://selfhosted-templates.peng.ly/dockhand) | 161 | Templates --> Sources --> Add source | `https://selfhosted-templates.peng.ly/templates.json` |
+| [Arcane](https://selfhosted-templates.peng.ly/arcane) | 161 | Templates --> Registries --> Add Registry | `https://selfhosted-templates.peng.ly/arcane.json` |
+| [Dokploy](https://selfhosted-templates.peng.ly/dokploy) | 161 | Create --> Template --> Template source | `https://selfhosted-templates.peng.ly/dokploy` |
+| [CapRover](https://selfhosted-templates.peng.ly/caprover) | 154 | Apps --> Create App --> One-Click App | `https://selfhosted-templates.peng.ly/caprover` |
+| [Runtipi](https://selfhosted-templates.peng.ly/runtipi) | 160 | Settings --> App Stores --> Add appstore | `https://selfhosted-templates.peng.ly/runtipi.git` |
+| [Umbrel](https://selfhosted-templates.peng.ly/umbrel) | 160 | App Store --> three dots --> Community App Stores | `https://selfhosted-templates.peng.ly/umbrel.git` |
 | [ZimaOS](https://selfhosted-templates.peng.ly/zimaos) | 63 | App Store --> gear by Community store --> + | `https://selfhosted-templates.peng.ly/zimaos/store.json` |
 | [CasaOS](https://selfhosted-templates.peng.ly/casaos) | 63 | App Store --> number of apps (top right) --> More apps | `https://selfhosted-templates.peng.ly/casaos.zip` |
 <!-- /platforms -->
@@ -171,6 +171,7 @@ The `.env` starts with how to get going, then says what each setting is for. Fil
 | <img src="https://avatars.githubusercontent.com/u/193336953?s=256" width="16" alt="" /> [Papra](https://github.com/papra-hq/papra) | Archive for receipts, contracts and other paperwork | ZimaOS, CasaOS |
 | <img src="https://raw.githubusercontent.com/Part-DB/Part-DB-server/master/public/icon/apple-touch-icon.png" width="16" alt="" /> [Part-DB](https://github.com/Part-DB/Part-DB-server) | Know which drawer every electronic part is in | ZimaOS, CasaOS |
 | <img src="https://raw.githubusercontent.com/pglombardo/PasswordPusher/master/app/assets/images/android-icon-192x192.png" width="16" alt="" /> [Password Pusher](https://github.com/pglombardo/PasswordPusher) | Share passwords as links that expire | ZimaOS, CasaOS |
+| <img src="https://avatars.githubusercontent.com/u/113517144?s=256" width="16" alt="" /> [pgAdmin](https://github.com/pgadmin-org/pgadmin4) | Look after your PostgreSQL databases from a browser | ZimaOS, CasaOS |
 | <img src="https://raw.githubusercontent.com/phpipam/phpipam/master/public/css/images/favicon.png" width="16" alt="" /> [phpIPAM](https://github.com/phpipam/phpipam) | Keep track of subnets, VLANs and IP addresses | ZimaOS, CasaOS |
 | <img src="https://raw.githubusercontent.com/mtlynch/picoshare/master/handlers/static/android-chrome-384x384.png" width="16" alt="" /> [PicoShare](https://codefloe.com/mtlynch/picoshare) | Upload a file and get a direct link to it | ZimaOS, CasaOS |
 | <img src="https://raw.githubusercontent.com/pinry/pinry/master/pinry-spa/public/favicon.png" width="16" alt="" /> [Pinry](https://github.com/pinry/pinry) | Pin and share images on your own boards |  |
