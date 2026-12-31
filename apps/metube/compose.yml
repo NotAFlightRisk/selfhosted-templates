@@ -1,0 +1,11 @@
+services:
+  metube:
+    image: ghcr.io/alexta69/metube:latest
+    restart: unless-stopped
+    ports:
+      - "${METUBE_PORT:-8830}:8081"
+    volumes:
+      - metube-downloads:/downloads
+
+volumes:
+  metube-downloads:
