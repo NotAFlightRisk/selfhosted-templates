@@ -1,0 +1,14 @@
+services:
+  dokuwiki:
+    image: dokuwiki/dokuwiki:stable
+    restart: unless-stopped
+    ports:
+      - "${DOKUWIKI_PORT:-8950}:8080"
+    environment:
+      PHP_TIMEZONE: ${DOKUWIKI_TZ:-UTC}
+      PHP_UPLOADLIMIT: ${DOKUWIKI_UPLOAD_LIMIT:-128M}
+    volumes:
+      - dokuwiki-data:/storage
+
+volumes:
+  dokuwiki-data:

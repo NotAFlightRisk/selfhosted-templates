@@ -1,0 +1,26 @@
+name: DokuWiki
+tagline: A simple wiki that keeps every page as a plain text file
+description: >-
+  Wiki that keeps every page as a plain text file, so there's no database to look after. It has page
+  history, search, uploads and per-page permissions, and well over a thousand plugins and themes.
+categories: [Wiki, Documents]
+source: https://github.com/dokuwiki/dokuwiki
+docs: https://www.dokuwiki.org/manual
+logo: https://raw.githubusercontent.com/dokuwiki/dokuwiki/master/lib/tpl/dokuwiki/images/dokuwiki.svg
+
+web:
+  service: dokuwiki
+  port: 8080
+
+settings:
+  DOKUWIKI_PORT:
+    label: Host port for the web UI
+  DOKUWIKI_TZ:
+    label: Timezone
+    help: Like Europe/London. Used for the dates on pages.
+  DOKUWIKI_UPLOAD_LIMIT:
+    label: Biggest upload
+    help: Like 128M or 1G
+
+note: |
+  Open {url}
