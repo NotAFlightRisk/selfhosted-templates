@@ -1,0 +1,24 @@
+services:
+  apprise:
+    image: caronc/apprise:2
+    restart: unless-stopped
+    ports:
+      - "${APPRISE_WEB_PORT:-8900}:8000"
+    environment:
+      APPRISE_AUTH_REQUIRED: "yes"
+      APPRISE_USER: admin
+      APPRISE_PASSWORD: ${APPRISE_ADMIN_PASSWORD:?Set an admin password}
+      APPRISE_STATEFUL_MODE: simple
+      APPRISE_WORKER_COUNT: "1"
+      TZ: ${APPRISE_TZ:-UTC}
+    volumes:
+      - apprise-config:/config
+    healthcheck:
+      test: curl -fsS -o /dev/null -u "admin:$$APPRISE_PASSWORD" http://127.0.0.1:8000/status
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 1m
+
+volumes:
+  apprise-config:

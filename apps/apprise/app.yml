@@ -1,0 +1,46 @@
+name: Apprise
+tagline: Send one message to all your chat apps, phones and inboxes
+description: >-
+  Notification hub that passes a message on to more than a hundred services, like Telegram, Discord,
+  Slack, ntfy and email. You save where things should go once, then any script or app can reach them
+  all with a single web request.
+categories: [Messaging, Automation, Tools]
+source: https://github.com/caronc/apprise-api
+docs: https://appriseit.com/server/
+logo: https://raw.githubusercontent.com/caronc/apprise-api/master/apprise_api/static/logo.png
+
+web:
+  service: apprise
+  port: 8000
+
+settings:
+  APPRISE_ADMIN_PASSWORD:
+    label: Admin password
+    password: hex 16
+  APPRISE_WEB_PORT:
+    label: Host port for the web UI
+  APPRISE_TZ:
+    label: Timezone
+    help: Like Europe/London. Reminders go by it, unless you pick another for one.
+
+login:
+  username: admin
+  password: APPRISE_ADMIN_PASSWORD
+
+note: |
+  Open {url} and log in as `admin`, with your admin password. Nothing works without a login, sending
+  included.
+
+  Pick New Configuration, give it a name like `home`, and list where your messages should go, one
+  address to a line. Each service has its own format, and the Apprise URL Builder in the menu makes
+  them for you.
+
+  Then anything that can make a web request can use it, like
+  `curl -u admin:<password> -d "body=Backup done" {url}/notify/home`. If you've put tags on your
+  addresses, add `tag=all` or the name of a tag, or it won't send to them.
+
+  So that your scripts don't all need the admin password, give a configuration its own login under
+  Authentication.
+
+  Everything's in the `apprise-config` volume, along with the logins for your services, so keep any
+  backups of it private. To change the admin password, change it here and redeploy.
