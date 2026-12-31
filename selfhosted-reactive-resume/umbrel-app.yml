@@ -1,0 +1,91 @@
+manifestVersion: 1.1
+id: selfhosted-reactive-resume
+name: Reactive Resume
+tagline: Make a CV that looks good, and share it or save it as a PDF
+icon: https://raw.githubusercontent.com/reactive-resume/reactive-resume/main/apps/web/public/pwa-192x192.png
+category: files
+version: v6-cd6a594
+port: 28870
+path: ''
+description: |-
+  CV builder with a live preview. Fill in your details, pick a template, change the fonts and colours, and save it as a PDF or share a link. It can import a CV you've already got too.
+
+  Open `http://umbrel.local:28870` and make your account. It only works on the address that you filled in, so if you open it on any other then signing up just says Invalid origin. Plain http is fine.
+
+  Anyone who can reach it can sign up too. Once you've got your account, set `FLAG_DISABLE_SIGNUPS` to `true` in its environment variables (add it if it isn't there yet), and redeploy.
+
+  You don't need AI for any of the main bits, but you can add OpenAI, Anthropic and so on under Settings --> AI. For one on your own network, like Ollama, set `FLAG_ALLOW_UNSAFE_AI_BASE_URL` to `true` the same way. That lets everyone with an account point it at anything on your network, so only do it if you trust them.
+
+  It uses email for password resets. To set that up, add `SMTP_HOST`, `SMTP_USER`, `SMTP_PASS` and `SMTP_FROM`, as it won't send anything without all four. The port is 587 unless you set `SMTP_PORT`, and for 465 you'll need `SMTP_SECURE` set to `true` as well.
+
+  Your CVs are in the `reactive-resume-db` folder, and photos are in `reactive-resume-data`. The fonts load from Google.
+
+  `APP_URL` starts out as `http://umbrel.local:28870`, so change that if you open it on any other address.
+
+  Umbrel asks for your Umbrel password before it opens an app. To let other people or other apps in, right-click its icon, open Settings and turn off **Require Umbrel login**. Its environment variables are in there too, under Advanced.
+
+  Docs: https://docs.rxresu.me/self-hosting/docker
+developer: reactive-resume
+website: https://selfhosted-templates.peng.ly/reactive-resume
+repo: https://github.com/reactive-resume/reactive-resume
+support: https://github.com/NotAFlightRisk/selfhosted-templates/issues
+gallery: []
+dependencies: []
+releaseNotes: ''
+storage:
+  dataRoot: data
+environment:
+  - name: APP_URL
+    services:
+      - reactive-resume
+    default: http://umbrel.local:28870
+    note: Address you'll open it on. Exactly what you'll type in the browser, port included and no slash at the end, like http://192.168.1.20:8870.
+  - name: FLAG_DISABLE_SIGNUPS
+    services:
+      - reactive-resume
+    default: 'false'
+    note: Close sign-ups.
+    options:
+      - 'false'
+      - 'true'
+  - name: FLAG_ALLOW_UNSAFE_AI_BASE_URL
+    services:
+      - reactive-resume
+    default: 'false'
+    note: Let it use an AI model on your own network.
+    options:
+      - 'false'
+      - 'true'
+  - name: SMTP_HOST
+    services:
+      - reactive-resume
+    default: ''
+    note: Mail server. Like mail.example.com. For password resets.
+  - name: SMTP_PORT
+    services:
+      - reactive-resume
+    default: '587'
+    note: Mail server port.
+  - name: SMTP_USER
+    services:
+      - reactive-resume
+    default: ''
+    note: Mail username.
+  - name: SMTP_PASS
+    services:
+      - reactive-resume
+    default: ''
+    note: Mail password.
+  - name: SMTP_FROM
+    services:
+      - reactive-resume
+    default: ''
+    note: Address it sends from.
+  - name: SMTP_SECURE
+    services:
+      - reactive-resume
+    default: 'false'
+    note: Mail server uses TLS from the start (usually port 465).
+    options:
+      - 'false'
+      - 'true'

@@ -1,0 +1,137 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "reactive-resume",
+  "available": true,
+  "name": "Reactive Resume",
+  "tipi_version": 1,
+  "version": "v6",
+  "short_desc": "Make a CV that looks good, and share it or save it as a PDF",
+  "author": "reactive-resume",
+  "source": "https://github.com/reactive-resume/reactive-resume",
+  "website": "https://selfhosted-templates.peng.ly/reactive-resume",
+  "categories": [
+    "utilities"
+  ],
+  "port": 8870,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": [
+    {
+      "env_variable": "REACTIVE_RESUME_SECRET",
+      "label": "Secret",
+      "type": "random",
+      "encoding": "hex",
+      "min": 64
+    },
+    {
+      "env_variable": "REACTIVE_RESUME_ENCRYPTION_KEY",
+      "label": "Encryption key",
+      "type": "random",
+      "encoding": "hex",
+      "min": 64
+    },
+    {
+      "env_variable": "REACTIVE_RESUME_DB_PASSWORD",
+      "label": "Database password",
+      "type": "random",
+      "encoding": "hex",
+      "min": 64
+    },
+    {
+      "env_variable": "REACTIVE_RESUME_CLOSE_SIGNUPS",
+      "label": "Close sign-ups",
+      "type": "text",
+      "required": false,
+      "hint": "This is REACTIVE_RESUME_CLOSE_SIGNUPS in the notes.",
+      "default": "false",
+      "options": [
+        {
+          "value": "false",
+          "label": "No"
+        },
+        {
+          "value": "true",
+          "label": "Yes"
+        }
+      ]
+    },
+    {
+      "env_variable": "REACTIVE_RESUME_LAN_AI",
+      "label": "Let it use an AI model on your own network",
+      "type": "text",
+      "required": false,
+      "hint": "This is REACTIVE_RESUME_LAN_AI in the notes.",
+      "default": "false",
+      "options": [
+        {
+          "value": "false",
+          "label": "No"
+        },
+        {
+          "value": "true",
+          "label": "Yes"
+        }
+      ]
+    },
+    {
+      "env_variable": "REACTIVE_RESUME_MAIL_HOST",
+      "label": "Mail server",
+      "type": "text",
+      "required": false,
+      "hint": "Like mail.example.com. For password resets. This is REACTIVE_RESUME_MAIL_HOST in the notes."
+    },
+    {
+      "env_variable": "REACTIVE_RESUME_MAIL_PORT",
+      "label": "Mail server port",
+      "type": "text",
+      "required": false,
+      "hint": "This is REACTIVE_RESUME_MAIL_PORT in the notes.",
+      "default": "587"
+    },
+    {
+      "env_variable": "REACTIVE_RESUME_MAIL_USER",
+      "label": "Mail username",
+      "type": "text",
+      "required": false,
+      "hint": "This is REACTIVE_RESUME_MAIL_USER in the notes."
+    },
+    {
+      "env_variable": "REACTIVE_RESUME_MAIL_PASSWORD",
+      "label": "Mail password",
+      "type": "password",
+      "required": false,
+      "hint": "This is REACTIVE_RESUME_MAIL_PASSWORD in the notes."
+    },
+    {
+      "env_variable": "REACTIVE_RESUME_MAIL_FROM",
+      "label": "Address it sends from",
+      "type": "text",
+      "required": false,
+      "hint": "This is REACTIVE_RESUME_MAIL_FROM in the notes."
+    },
+    {
+      "env_variable": "REACTIVE_RESUME_MAIL_TLS",
+      "label": "Mail server uses TLS from the start (usually port 465)",
+      "type": "text",
+      "required": false,
+      "hint": "This is REACTIVE_RESUME_MAIL_TLS in the notes.",
+      "default": "false",
+      "options": [
+        {
+          "value": "false",
+          "label": "No"
+        },
+        {
+          "value": "true",
+          "label": "Yes"
+        }
+      ]
+    }
+  ]
+}

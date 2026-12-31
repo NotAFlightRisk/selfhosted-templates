@@ -1,0 +1,44 @@
+services:
+  reactive-resume:
+    image: ghcr.io/reactive-resume/reactive-resume:v6
+    restart: unless-stopped
+    environment:
+      APP_URL: ${APP_PROTOCOL}://${APP_DOMAIN}
+      DATABASE_URL: postgresql://resume:${REACTIVE_RESUME_DB_PASSWORD:?Set a database password}@postgres:5432/resume
+      AUTH_SECRET: ${REACTIVE_RESUME_SECRET:?Set a secret}
+      ENCRYPTION_SECRET: ${REACTIVE_RESUME_ENCRYPTION_KEY:?Set an encryption key}
+      FLAG_DISABLE_SIGNUPS: ${REACTIVE_RESUME_CLOSE_SIGNUPS:-false}
+      FLAG_ALLOW_UNSAFE_AI_BASE_URL: ${REACTIVE_RESUME_LAN_AI:-false}
+      SMTP_HOST: ${REACTIVE_RESUME_MAIL_HOST:-}
+      SMTP_PORT: ${REACTIVE_RESUME_MAIL_PORT:-587}
+      SMTP_USER: ${REACTIVE_RESUME_MAIL_USER:-}
+      SMTP_PASS: ${REACTIVE_RESUME_MAIL_PASSWORD:-}
+      SMTP_FROM: ${REACTIVE_RESUME_MAIL_FROM:-}
+      SMTP_SECURE: ${REACTIVE_RESUME_MAIL_TLS:-false}
+    volumes:
+      - ${APP_DATA_DIR}/data/reactive-resume-data:/app/data
+    depends_on:
+      postgres:
+        condition: service_healthy
+    x-runtipi:
+      is_main: true
+      internal_port: 3000
+  postgres:
+    image: postgres:18-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: resume
+      POSTGRES_USER: resume
+      POSTGRES_PASSWORD: ${REACTIVE_RESUME_DB_PASSWORD:?Set a database password}
+    volumes:
+      - ${APP_DATA_DIR}/data/reactive-resume-db:/var/lib/postgresql
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U resume -d resume
+      interval: 10s
+      timeout: 5s
+      retries: 5
+x-runtipi:
+  schema_version: 2
+  overrides: []
