@@ -4520,6 +4520,42 @@
     {
       "id": 125,
       "type": 3,
+      "title": "Radicale",
+      "name": "radicale",
+      "description": "Calendar and contacts server that works with the apps already on your phone and computer, over CalDAV and CardDAV. It's tiny, it does to-do lists as well, and everything's saved as ordinary files. Source: https://github.com/Kozea/Radicale",
+      "categories": [
+        "Productivity"
+      ],
+      "platform": "linux",
+      "logo": "https://raw.githubusercontent.com/Kozea/Radicale/master/radicale/web/internal_data/css/logo.svg",
+      "restart_policy": "unless-stopped",
+      "env": [
+        {
+          "name": "RADICALE_USER",
+          "label": "Username",
+          "description": "It's part of your calendars' addresses too. Changing it later makes a second user.",
+          "default": "admin"
+        },
+        {
+          "name": "RADICALE_PASSWORD",
+          "label": "Password (required)",
+          "description": "Pick a long one, or generate it with: openssl rand -hex 16"
+        },
+        {
+          "name": "RADICALE_PORT",
+          "label": "Host port for the web UI and your devices",
+          "default": "5232"
+        }
+      ],
+      "note": "Fill in the <b>password</b> before you deploy, since the stack won't start without it. Open <code>http://&lt;your-host&gt;:5232</code> (or whichever port you picked) and log in with your username and password. Press the green plus to make a calendar, an address book or a to-do list, or the arrow above it to upload one that you've exported from somewhere else. The page is only for managing them, so you see what's in them from an app.<br><br>In your calendar or contacts app, add a CalDAV or CardDAV account with this same address, username and password. DAVx⁵ does both on Android, and Thunderbird is one that does it on a computer. If an app can't find your calendars from that, give it the address that's shown under each one on the page.<br><br>To change your password, change <code>RADICALE_PASSWORD</code> in the stack's environment variables.<br><br>Nobody can sign up by themselves. To add someone, run <code>htpasswd -B /var/lib/radicale/users &lt;name&gt;</code> in the container's console, and it'll ask for their password. Everyone only gets to see their own.<br><br>Your password goes over the network as it is, so put it behind a reverse proxy with HTTPS if you want to sync when you're out. Some apps, like Calendar on a Mac, might not log in without it.<br><br>Everything's in the <code>radicale-data</code> volume. It doesn't send its makers any stats. Docs: <a href=\"https://radicale.org/v3.html\" target=\"_blank\">radicale.org/v3.html</a>",
+      "repository": {
+        "url": "https://github.com/NotAFlightRisk/selfhosted-templates",
+        "stackfile": "apps/radicale/compose.yml"
+      }
+    },
+    {
+      "id": 126,
+      "type": 3,
       "title": "Reactive Resume",
       "name": "reactive-resume",
       "description": "CV builder with a live preview. Fill in your details, pick a template, change the fonts and colours, and save it as a PDF or share a link. It can import a CV you've already got too. Source: https://github.com/reactive-resume/reactive-resume",
@@ -4564,7 +4600,7 @@
       }
     },
     {
-      "id": 126,
+      "id": 127,
       "type": 3,
       "title": "Readeck",
       "name": "readeck",
@@ -4590,7 +4626,7 @@
       }
     },
     {
-      "id": 127,
+      "id": 128,
       "type": 3,
       "title": "Reitti",
       "name": "reitti",
@@ -4621,7 +4657,7 @@
       }
     },
     {
-      "id": 128,
+      "id": 129,
       "type": 3,
       "title": "RomM",
       "name": "romm",
@@ -4673,7 +4709,7 @@
       }
     },
     {
-      "id": 129,
+      "id": 130,
       "type": 3,
       "title": "RSS-Bridge",
       "name": "rss-bridge",
@@ -4704,7 +4740,7 @@
       }
     },
     {
-      "id": 130,
+      "id": 131,
       "type": 3,
       "title": "RSSHub",
       "name": "rsshub",
@@ -4735,7 +4771,7 @@
       }
     },
     {
-      "id": 131,
+      "id": 132,
       "type": 3,
       "title": "RustFS",
       "name": "rustfs",
@@ -4776,7 +4812,7 @@
       }
     },
     {
-      "id": 132,
+      "id": 133,
       "type": 3,
       "title": "Rustrak",
       "name": "rustrak",
@@ -4840,7 +4876,7 @@
       }
     },
     {
-      "id": 133,
+      "id": 134,
       "type": 3,
       "title": "Ryot",
       "name": "ryot",
@@ -4887,7 +4923,7 @@
       }
     },
     {
-      "id": 134,
+      "id": 135,
       "type": 3,
       "title": "SearXNG",
       "name": "searxng",
@@ -4918,7 +4954,7 @@
       }
     },
     {
-      "id": 135,
+      "id": 136,
       "type": 3,
       "title": "Seerr",
       "name": "seerr",
@@ -4949,7 +4985,7 @@
       }
     },
     {
-      "id": 136,
+      "id": 137,
       "type": 3,
       "title": "Semaphore UI",
       "name": "semaphore",
@@ -4991,7 +5027,7 @@
       }
     },
     {
-      "id": 137,
+      "id": 138,
       "type": 3,
       "title": "SFTPGo",
       "name": "sftpgo",
@@ -5022,7 +5058,7 @@
       }
     },
     {
-      "id": 138,
+      "id": 139,
       "type": 3,
       "title": "SillyTavern",
       "name": "sillytavern",
@@ -5057,7 +5093,7 @@
       }
     },
     {
-      "id": 139,
+      "id": 140,
       "type": 3,
       "title": "SilverBullet",
       "name": "silverbullet",
@@ -5084,7 +5120,7 @@
       }
     },
     {
-      "id": 140,
+      "id": 141,
       "type": 3,
       "title": "SiYuan",
       "name": "siyuan",
@@ -5122,7 +5158,7 @@
       }
     },
     {
-      "id": 141,
+      "id": 142,
       "type": 3,
       "title": "SnapOtter",
       "name": "snapotter",
@@ -5154,7 +5190,7 @@
       }
     },
     {
-      "id": 142,
+      "id": 143,
       "type": 3,
       "title": "SnappyMail",
       "name": "snappymail",
@@ -5179,7 +5215,7 @@
       }
     },
     {
-      "id": 143,
+      "id": 144,
       "type": 3,
       "title": "Snipe-IT",
       "name": "snipe-it",
@@ -5226,7 +5262,7 @@
       }
     },
     {
-      "id": 144,
+      "id": 145,
       "type": 3,
       "title": "SparkyFitness",
       "name": "sparkyfitness",
@@ -5276,7 +5312,7 @@
       }
     },
     {
-      "id": 145,
+      "id": 146,
       "type": 3,
       "title": "Spliit",
       "name": "spliit",
@@ -5306,7 +5342,7 @@
       }
     },
     {
-      "id": 146,
+      "id": 147,
       "type": 3,
       "title": "Spoolman",
       "name": "spoolman",
@@ -5331,7 +5367,7 @@
       }
     },
     {
-      "id": 147,
+      "id": 148,
       "type": 3,
       "title": "Stirling PDF",
       "name": "stirling-pdf",
@@ -5367,7 +5403,7 @@
       }
     },
     {
-      "id": 148,
+      "id": 149,
       "type": 3,
       "title": "Super Productivity",
       "name": "super-productivity",
@@ -5393,7 +5429,7 @@
       }
     },
     {
-      "id": 149,
+      "id": 150,
       "type": 3,
       "title": "Sure",
       "name": "sure",
@@ -5428,7 +5464,7 @@
       }
     },
     {
-      "id": 150,
+      "id": 151,
       "type": 3,
       "title": "Syncthing",
       "name": "syncthing",
@@ -5471,7 +5507,7 @@
       }
     },
     {
-      "id": 151,
+      "id": 152,
       "type": 3,
       "title": "Tandoor Recipes",
       "name": "tandoor",
@@ -5512,7 +5548,7 @@
       }
     },
     {
-      "id": 152,
+      "id": 153,
       "type": 3,
       "title": "Teable",
       "name": "teable",
@@ -5554,7 +5590,7 @@
       }
     },
     {
-      "id": 153,
+      "id": 154,
       "type": 3,
       "title": "Teedy",
       "name": "teedy",
@@ -5585,7 +5621,7 @@
       }
     },
     {
-      "id": 154,
+      "id": 155,
       "type": 3,
       "title": "Termix",
       "name": "termix",
@@ -5611,7 +5647,7 @@
       }
     },
     {
-      "id": 155,
+      "id": 156,
       "type": 3,
       "title": "The Lounge",
       "name": "thelounge",
@@ -5663,7 +5699,7 @@
       }
     },
     {
-      "id": 156,
+      "id": 157,
       "type": 3,
       "title": "Tolgee",
       "name": "tolgee",
@@ -5699,7 +5735,7 @@
       }
     },
     {
-      "id": 157,
+      "id": 158,
       "type": 3,
       "title": "transfer.sh",
       "name": "transfer-sh",
@@ -5741,7 +5777,7 @@
       }
     },
     {
-      "id": 158,
+      "id": 159,
       "type": 3,
       "title": "TREK",
       "name": "trek",
@@ -5789,7 +5825,7 @@
       }
     },
     {
-      "id": 159,
+      "id": 160,
       "type": 3,
       "title": "Trilium Notes",
       "name": "trilium",
@@ -5815,7 +5851,7 @@
       }
     },
     {
-      "id": 160,
+      "id": 161,
       "type": 3,
       "title": "tududi",
       "name": "tududi",
@@ -5862,7 +5898,7 @@
       }
     },
     {
-      "id": 161,
+      "id": 162,
       "type": 3,
       "title": "Twenty",
       "name": "twenty",
@@ -5919,7 +5955,7 @@
       }
     },
     {
-      "id": 162,
+      "id": 163,
       "type": 3,
       "title": "Umami",
       "name": "umami",
@@ -5960,7 +5996,7 @@
       }
     },
     {
-      "id": 163,
+      "id": 164,
       "type": 3,
       "title": "Uptime Kuma",
       "name": "uptime-kuma",
@@ -5985,7 +6021,7 @@
       }
     },
     {
-      "id": 164,
+      "id": 165,
       "type": 3,
       "title": "Verdaccio",
       "name": "verdaccio",
@@ -6011,7 +6047,7 @@
       }
     },
     {
-      "id": 165,
+      "id": 166,
       "type": 3,
       "title": "Vestigo",
       "name": "vestigo",
@@ -6062,7 +6098,7 @@
       }
     },
     {
-      "id": 166,
+      "id": 167,
       "type": 3,
       "title": "Vikunja",
       "name": "vikunja",
@@ -6098,7 +6134,7 @@
       }
     },
     {
-      "id": 167,
+      "id": 168,
       "type": 3,
       "title": "Wakapi",
       "name": "wakapi",
@@ -6134,7 +6170,7 @@
       }
     },
     {
-      "id": 168,
+      "id": 169,
       "type": 3,
       "title": "Wallos",
       "name": "wallos",
@@ -6165,7 +6201,7 @@
       }
     },
     {
-      "id": 169,
+      "id": 170,
       "type": 3,
       "title": "Warracker",
       "name": "warracker",
@@ -6195,7 +6231,7 @@
       }
     },
     {
-      "id": 170,
+      "id": 171,
       "type": 3,
       "title": "Watcharr",
       "name": "watcharr",
@@ -6221,7 +6257,7 @@
       }
     },
     {
-      "id": 171,
+      "id": 172,
       "type": 3,
       "title": "WBO",
       "name": "wbo",
@@ -6247,7 +6283,7 @@
       }
     },
     {
-      "id": 172,
+      "id": 173,
       "type": 3,
       "title": "Wiki.js",
       "name": "wiki-js",
@@ -6290,7 +6326,7 @@
       }
     },
     {
-      "id": 173,
+      "id": 174,
       "type": 3,
       "title": "WordPress",
       "name": "wordpress",
@@ -6327,7 +6363,7 @@
       }
     },
     {
-      "id": 174,
+      "id": 175,
       "type": 3,
       "title": "Yamtrack",
       "name": "yamtrack",
@@ -6364,7 +6400,7 @@
       }
     },
     {
-      "id": 175,
+      "id": 176,
       "type": 3,
       "title": "YOURLS",
       "name": "yourls",
@@ -6415,7 +6451,7 @@
       }
     },
     {
-      "id": 176,
+      "id": 177,
       "type": 3,
       "title": "Zipline",
       "name": "zipline",
