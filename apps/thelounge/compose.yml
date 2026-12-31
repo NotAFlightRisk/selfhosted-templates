@@ -5,10 +5,11 @@ services:
     entrypoint: ["/bin/sh", "-c"]
     command:
       - |
-        command -v thelounge > /dev/null || exit 1
+        set -e
+        command -v thelounge > /dev/null
         mkdir -p -m 700 "$$THELOUNGE_HOME/users"
         if [ ! -f "$$THELOUNGE_HOME/users/$$THELOUNGE_USER.json" ]; then
-          thelounge add "$$THELOUNGE_USER" --password="$$THELOUNGE_PASSWORD" --save-logs
+          thelounge add --password="$$THELOUNGE_PASSWORD" --save-logs -- "$$THELOUNGE_USER"
         fi
         exec thelounge start -c prefetch="$$THELOUNGE_PREVIEWS" -c reverseProxy="$$THELOUNGE_BEHIND_PROXY"
     ports:
