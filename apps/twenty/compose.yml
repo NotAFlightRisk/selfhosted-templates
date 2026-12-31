@@ -1,0 +1,79 @@
+services:
+  twenty:
+    image: twentycrm/twenty:v2
+    restart: unless-stopped
+    ports:
+      - "${TWENTY_PORT:-8930}:3000"
+    environment:
+      SERVER_URL: ${TWENTY_URL:?Set the address you'll open it on}
+      ENCRYPTION_KEY: ${TWENTY_SECRET:?Set a secret key}
+      APP_SECRET: ""
+      PG_DATABASE_URL: postgres://twenty:${TWENTY_DB_PASSWORD:?Set a database password}@postgres:5432/twenty
+      REDIS_URL: redis://redis:6379
+      STORAGE_TYPE: local
+      TELEMETRY_ENABLED: ${TWENTY_TELEMETRY:-false}
+    volumes:
+      - twenty-files:/app/packages/twenty-server/.local-storage
+    healthcheck:
+      test: curl -fsS -o /dev/null http://localhost:3000/healthz
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 15m
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  worker:
+    image: twentycrm/twenty:v2
+    restart: unless-stopped
+    command: ["yarn", "worker:prod"]
+    environment:
+      SERVER_URL: ${TWENTY_URL:?Set the address you'll open it on}
+      ENCRYPTION_KEY: ${TWENTY_SECRET:?Set a secret key}
+      APP_SECRET: ""
+      PG_DATABASE_URL: postgres://twenty:${TWENTY_DB_PASSWORD:?Set a database password}@postgres:5432/twenty
+      REDIS_URL: redis://redis:6379
+      STORAGE_TYPE: local
+      TELEMETRY_ENABLED: ${TWENTY_TELEMETRY:-false}
+      DISABLE_DB_MIGRATIONS: "true"
+      DISABLE_CRON_JOBS_REGISTRATION: "true"
+    volumes:
+      - twenty-files:/app/packages/twenty-server/.local-storage
+    depends_on:
+      twenty:
+        condition: service_healthy
+
+  postgres:
+    image: postgres:18-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: twenty
+      POSTGRES_USER: twenty
+      POSTGRES_PASSWORD: ${TWENTY_DB_PASSWORD:?Set a database password}
+    volumes:
+      - twenty-db:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U twenty -d twenty"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:8-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes", "--maxmemory-policy", "noeviction"]
+    volumes:
+      - twenty-redis:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  twenty-files:
+  twenty-db:
+  twenty-redis:
