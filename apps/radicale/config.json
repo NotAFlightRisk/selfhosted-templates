@@ -1,0 +1,41 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "radicale",
+  "available": true,
+  "name": "Radicale",
+  "tipi_version": 1,
+  "version": "3",
+  "short_desc": "Keep your calendars, contacts and to-do lists in sync on all your devices",
+  "author": "Kozea",
+  "source": "https://github.com/Kozea/Radicale",
+  "website": "https://selfhosted-templates.peng.ly/radicale",
+  "categories": [
+    "utilities"
+  ],
+  "port": 5232,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": [
+    {
+      "env_variable": "RADICALE_USER",
+      "label": "Username",
+      "type": "text",
+      "required": false,
+      "hint": "It's part of your calendars' addresses too. Changing it later makes a second user.",
+      "default": "admin"
+    },
+    {
+      "env_variable": "RADICALE_PASSWORD",
+      "label": "Password",
+      "type": "password",
+      "required": true,
+      "hint": "Pick a long one, or generate it with: openssl rand -hex 16 This is RADICALE_PASSWORD in the notes."
+    }
+  ]
+}

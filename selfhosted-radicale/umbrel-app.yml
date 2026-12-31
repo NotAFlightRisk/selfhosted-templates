@@ -1,0 +1,51 @@
+manifestVersion: 1.1
+id: selfhosted-radicale
+name: Radicale
+tagline: Keep your calendars, contacts and to-do lists in sync on all your devices
+icon: https://raw.githubusercontent.com/Kozea/Radicale/master/radicale/web/internal_data/css/logo.svg
+category: files
+version: 3-8dc6935
+port: 25232
+path: ''
+description: |-
+  Calendar and contacts server that works with the apps already on your phone and computer, over CalDAV and CardDAV. It's tiny, it does to-do lists as well, and everything's saved as ordinary files.
+
+  Umbrel makes up the password, and shows you it when you open the app.
+
+  Open `http://umbrel.local:25232` and log in with your username and password. Press the green plus to make a calendar, an address book or a to-do list, or the arrow above it to upload one that you've exported from somewhere else. The page is only for managing them, so you see what's in them from an app.
+
+  In your calendar or contacts app, add a CalDAV or CardDAV account with this same address, username and password. DAVx⁵ does both on Android, and Thunderbird is one that does it on a computer. If an app can't find your calendars from that, give it the address that's shown under each one on the page.
+
+  To change your password, change `RADICALE_PASSWORD` in its environment variables.
+
+  Nobody can sign up by themselves. To add someone, run `htpasswd -B /var/lib/radicale/users <name>` in the container's console, and it'll ask for their password. Everyone only gets to see their own.
+
+  Your password goes over the network as it is, so put it behind a reverse proxy with HTTPS if you want to sync when you're out. Some apps, like Calendar on a Mac, might not log in without it.
+
+  Everything's in the `radicale-data` folder. It doesn't send its makers any stats.
+
+  Umbrel asks for your Umbrel password before it opens an app. To let other people or other apps in, right-click its icon, open Settings and turn off **Require Umbrel login**. Its environment variables are in there too, under Advanced.
+
+  Docs: https://radicale.org/v3.html
+developer: Kozea
+website: https://selfhosted-templates.peng.ly/radicale
+repo: https://github.com/Kozea/Radicale
+support: https://github.com/NotAFlightRisk/selfhosted-templates/issues
+gallery: []
+dependencies: []
+releaseNotes: ''
+defaultUsername: admin
+deterministicPassword: true
+storage:
+  dataRoot: data
+environment:
+  - name: RADICALE_USER
+    services:
+      - radicale
+    default: admin
+    note: Username. It's part of your calendars' addresses too. Changing it later makes a second user.
+  - name: RADICALE_PASSWORD
+    services:
+      - radicale
+    default: made by Umbrel
+    note: Password.

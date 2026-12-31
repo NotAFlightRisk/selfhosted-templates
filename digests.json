@@ -74,6 +74,7 @@
   "ghcr.io/jellystat/jellystat-api-core:latest": "sha256:20fb0c6d4a2cfcb8032846f3979f9f470b067eac3efeb89aa4f7eefd7a79ae57",
   "ghcr.io/karakeep-app/karakeep-chrome:release": "sha256:262d67285177e3cb00dd3746a5eb863330847f4826fb1888624396eeea6a78fc",
   "ghcr.io/karakeep-app/karakeep:release": "sha256:b6edd18580d4db13093fcddc6cd1fafc9787524a265c4060352f34c91ca8c9d2",
+  "ghcr.io/kozea/radicale:3": "sha256:4a257f79ff001850d3b1e94943fc303ef22f24807e2f583289c803ca24c29cff",
   "ghcr.io/librechat-ai/librechat:latest": "sha256:4a3967a47031c1fdba8302a6a341be7671101e40b617f7934ba25aac69fcea2b",
   "ghcr.io/librespeed/speedtest:6": "sha256:01c83d98e8226823b016f14212bfe477aafe9d185af4d75724833f0ce6b268a7",
   "ghcr.io/linkwarden/linkwarden:latest": "sha256:10136c166f73e45e7db677bec1a8051353fff44dbef45875621719464f52da0d",

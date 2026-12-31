@@ -1,0 +1,30 @@
+services:
+  app_proxy:
+    environment:
+      APP_HOST: selfhosted-radicale_radicale_1
+      APP_PORT: 5232
+  radicale:
+    image: ghcr.io/kozea/radicale:3@sha256:4a257f79ff001850d3b1e94943fc303ef22f24807e2f583289c803ca24c29cff
+    restart: unless-stopped
+    entrypoint:
+      - /bin/sh
+      - -c
+    command:
+      - |
+        set -e
+        test -f /app/bin/radicale
+        cd /var/lib/radicale
+        (umask 077; touch users)
+        printf '%s' "$$RADICALE_PASSWORD" | htpasswd -i -B users "$$RADICALE_USER"
+        exec /app/bin/python /app/bin/radicale --hosts=0.0.0.0:5232 --server-type=cheroot --auth-type=htpasswd --auth-htpasswd-filename=/var/lib/radicale/users
+    environment:
+      RADICALE_USER: admin
+      RADICALE_PASSWORD: ${APP_PASSWORD}
+    volumes:
+      - ${APP_DATA_DIR}/data/radicale-data:/var/lib/radicale
+    healthcheck:
+      test: curl -fsS -o /dev/null http://127.0.0.1:5232/.web/
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 30s

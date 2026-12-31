@@ -495,6 +495,10 @@
     "hash": "684d2b2198d1bf54d09506bb8f455a85cf5ee723155c0b1ede4e840b56efc977",
     "version": 4
   },
+  "radicale": {
+    "hash": "e7f69cb850202973412bf86001be0b7f677148698f209096561e83227185f24c",
+    "version": 1
+  },
   "reactive-resume": {
     "hash": "0fd83d7068b422d62e46f910ddc6792d96032fdc86511ff14b74577415b5e570",
     "version": 1

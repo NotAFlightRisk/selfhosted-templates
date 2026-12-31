@@ -1,0 +1,32 @@
+services:
+  radicale:
+    image: ghcr.io/kozea/radicale:3
+    restart: unless-stopped
+    entrypoint:
+      - /bin/sh
+      - -c
+    command:
+      - |
+        set -e
+        test -f /app/bin/radicale
+        cd /var/lib/radicale
+        (umask 077; touch users)
+        printf '%s' "$$RADICALE_PASSWORD" | htpasswd -i -B users "$$RADICALE_USER"
+        exec /app/bin/python /app/bin/radicale --hosts=0.0.0.0:5232 --server-type=cheroot --auth-type=htpasswd --auth-htpasswd-filename=/var/lib/radicale/users
+    environment:
+      RADICALE_USER: ${RADICALE_USER:-admin}
+      RADICALE_PASSWORD: ${RADICALE_PASSWORD:?Set a password}
+    volumes:
+      - ${APP_DATA_DIR}/data/radicale-data:/var/lib/radicale
+    healthcheck:
+      test: curl -fsS -o /dev/null http://127.0.0.1:5232/.web/
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    x-runtipi:
+      is_main: true
+      internal_port: 5232
+x-runtipi:
+  schema_version: 2
+  overrides: []
