@@ -18,13 +18,13 @@ Find your platform, paste in the URL, and the apps show up in its list. If you n
 <!-- platforms -->
 | Platform | Apps | Where to go | What to paste |
 | --- | --- | --- | --- |
-| [Portainer](https://selfhosted-templates.peng.ly/portainer) | 178 | Settings --> App Templates | `https://selfhosted-templates.peng.ly/templates.json` |
-| [Dockhand](https://selfhosted-templates.peng.ly/dockhand) | 178 | Templates --> Sources --> Add source | `https://selfhosted-templates.peng.ly/templates.json` |
-| [Arcane](https://selfhosted-templates.peng.ly/arcane) | 178 | Templates --> Registries --> Add Registry | `https://selfhosted-templates.peng.ly/arcane.json` |
-| [Dokploy](https://selfhosted-templates.peng.ly/dokploy) | 178 | Create --> Template --> Template source | `https://selfhosted-templates.peng.ly/dokploy` |
-| [CapRover](https://selfhosted-templates.peng.ly/caprover) | 171 | Apps --> Create App --> One-Click App | `https://selfhosted-templates.peng.ly/caprover` |
-| [Runtipi](https://selfhosted-templates.peng.ly/runtipi) | 177 | Settings --> App Stores --> Add appstore | `https://selfhosted-templates.peng.ly/runtipi.git` |
-| [Umbrel](https://selfhosted-templates.peng.ly/umbrel) | 177 | App Store --> three dots --> Community App Stores | `https://selfhosted-templates.peng.ly/umbrel.git` |
+| [Portainer](https://selfhosted-templates.peng.ly/portainer) | 179 | Settings --> App Templates | `https://selfhosted-templates.peng.ly/templates.json` |
+| [Dockhand](https://selfhosted-templates.peng.ly/dockhand) | 179 | Templates --> Sources --> Add source | `https://selfhosted-templates.peng.ly/templates.json` |
+| [Arcane](https://selfhosted-templates.peng.ly/arcane) | 179 | Templates --> Registries --> Add Registry | `https://selfhosted-templates.peng.ly/arcane.json` |
+| [Dokploy](https://selfhosted-templates.peng.ly/dokploy) | 179 | Create --> Template --> Template source | `https://selfhosted-templates.peng.ly/dokploy` |
+| [CapRover](https://selfhosted-templates.peng.ly/caprover) | 172 | Apps --> Create App --> One-Click App | `https://selfhosted-templates.peng.ly/caprover` |
+| [Runtipi](https://selfhosted-templates.peng.ly/runtipi) | 178 | Settings --> App Stores --> Add appstore | `https://selfhosted-templates.peng.ly/runtipi.git` |
+| [Umbrel](https://selfhosted-templates.peng.ly/umbrel) | 178 | App Store --> three dots --> Community App Stores | `https://selfhosted-templates.peng.ly/umbrel.git` |
 | [ZimaOS](https://selfhosted-templates.peng.ly/zimaos) | 67 | App Store --> gear by Community store --> + | `https://selfhosted-templates.peng.ly/zimaos/store.json` |
 | [CasaOS](https://selfhosted-templates.peng.ly/casaos) | 67 | App Store --> number of apps (top right) --> More apps | `https://selfhosted-templates.peng.ly/casaos.zip` |
 <!-- /platforms -->
@@ -126,6 +126,7 @@ The `.env` starts with how to get going, then says what each setting is for. Fil
 | <img src="https://avatars.githubusercontent.com/u/5713248?s=256" width="16" alt="" /> [InfluxDB 2](https://github.com/influxdata/influxdb) | Store readings from sensors, servers and smart homes over time |  |
 | <img src="https://raw.githubusercontent.com/JellyStat/Jellystat-UI/main/public/icon-b-512.png" width="16" alt="" /> [Jellystat](https://github.com/JellyStat/Jellystat) | See who watched what on Jellyfin and Emby | CapRover, ZimaOS, CasaOS |
 | <img src="https://avatars.githubusercontent.com/u/107424?v=4" width="16" alt="" /> [Jenkins](https://github.com/jenkinsci/jenkins) | Build, test and deploy your code on a schedule or a push |  |
+| <img src="https://avatars.githubusercontent.com/u/751633?s=256" width="16" alt="" /> [Joomla](https://github.com/joomla/joomla-cms) | Build a website with pages, menus, members and languages built in | ZimaOS, CasaOS |
 | <img src="https://raw.githubusercontent.com/laurent22/joplin/dev/Assets/LinuxIcons/256x256.png" width="16" alt="" /> [Joplin Server](https://github.com/laurent22/joplin) | Sync and share your Joplin notes through your own server | ZimaOS, CasaOS |
 | <img src="https://raw.githubusercontent.com/fccview/jotty/main/public/app-icons/android-chrome-512x512.png" width="16" alt="" /> [jotty·page](https://github.com/fccview/jotty) | Checklists and notes, saved as Markdown files |  |
 | <img src="https://raw.githubusercontent.com/jupyterlab/jupyterlab/main/packages/ui-components/style/icons/jupyter/jupyter.svg" width="16" alt="" /> [JupyterLab](https://github.com/jupyter/docker-stacks) | Python notebooks for poking at data |  |
