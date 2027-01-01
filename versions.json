@@ -243,6 +243,10 @@
     "hash": "c8fbdfbbf92b7ce8719191d944310280bce0c9176c97699ead10c14f626e69dd",
     "version": 1
   },
+  "joomla": {
+    "hash": "838b2620b69ca7c155394d0426a01a198c78885336fd28a63f3099bc7c4a9163",
+    "version": 1
+  },
   "joplin-server": {
     "hash": "e329dc8eef5c5b02570afd7f1e4133fb40579761edc93cfe41a74fd6ca6c4a33",
     "version": 1

@@ -1,0 +1,56 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "joomla",
+  "available": true,
+  "name": "Joomla",
+  "tipi_version": 1,
+  "version": "6",
+  "short_desc": "Build a website with pages, menus, members and languages built in",
+  "author": "joomla",
+  "source": "https://github.com/joomla/joomla-cms",
+  "website": "https://selfhosted-templates.peng.ly/joomla",
+  "categories": [
+    "utilities"
+  ],
+  "port": 8410,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": [
+    {
+      "env_variable": "JOOMLA_ADMIN_PASSWORD",
+      "label": "Admin password",
+      "type": "password",
+      "required": true,
+      "hint": "At least 12 characters, or it won't start. Only used on the very first start, change it in Joomla after that. Pick a long one, or generate it with: openssl rand -hex 16"
+    },
+    {
+      "env_variable": "JOOMLA_DB_PASSWORD",
+      "label": "Database password",
+      "type": "random",
+      "encoding": "hex",
+      "min": 64
+    },
+    {
+      "env_variable": "JOOMLA_SITE_NAME",
+      "label": "Site name",
+      "type": "text",
+      "required": false,
+      "hint": "You can change it later in Joomla.",
+      "default": "My Joomla site"
+    },
+    {
+      "env_variable": "JOOMLA_UPLOAD_LIMIT",
+      "label": "Biggest upload",
+      "type": "text",
+      "required": false,
+      "hint": "Like 64M or 1G",
+      "default": "64M"
+    }
+  ]
+}

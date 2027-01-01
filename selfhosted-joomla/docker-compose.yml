@@ -1,0 +1,64 @@
+services:
+  app_proxy:
+    environment:
+      APP_HOST: selfhosted-joomla_joomla_1
+      APP_PORT: 80
+  joomla:
+    image: joomla:6@sha256:c02ed43cf567752a7d61d1f1f4e449a0065d0ff776e05afbedefb0e86b2c0620
+    restart: unless-stopped
+    environment:
+      JOOMLA_DB_HOST: selfhosted-joomla-db
+      JOOMLA_DB_NAME: joomla
+      JOOMLA_DB_USER: joomla
+      JOOMLA_DB_PASSWORD: ${JOOMLA_DB_PASSWORD}
+      JOOMLA_SITE_NAME: My Joomla site
+      JOOMLA_ADMIN_USER: Admin
+      JOOMLA_ADMIN_USERNAME: admin
+      JOOMLA_ADMIN_PASSWORD: ${APP_PASSWORD}
+      JOOMLA_ADMIN_EMAIL: admin@example.com
+      UPLOAD_LIMIT: 64M
+    command:
+      - sh
+      - -c
+      - |
+        [ -x /entrypoint.sh ] || exit 1
+        printf 'upload_max_filesize=%s\npost_max_size=%s\n' "$$UPLOAD_LIMIT" "$$UPLOAD_LIMIT" > "$$PHP_INI_DIR/conf.d/uploads.ini"
+        # this folder's only there if the first start got cut off, and Joomla won't start again until it's gone
+        if [ -d /var/www/html/.joomla-initializing ]; then
+          find /var/www/html -mindepth 1 ! -name .joomla-initializing -delete && rmdir /var/www/html/.joomla-initializing
+        fi
+        exec /entrypoint.sh apache2-foreground
+    volumes:
+      - ${APP_DATA_DIR}/data/joomla-data:/var/www/html
+    healthcheck:
+      test: curl -fsS -o /dev/null http://127.0.0.1/media/system/images/joomla-favicon.svg
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 3m
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      default:
+        aliases:
+          - selfhosted-joomla-joomla
+  db:
+    image: mariadb:11.4@sha256:a106fece95d9c406df814614fb6c7922df0687a04b38810c794223e12758eca0
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: joomla
+      MARIADB_USER: joomla
+      MARIADB_PASSWORD: ${JOOMLA_DB_PASSWORD}
+      MARIADB_RANDOM_ROOT_PASSWORD: '1'
+    volumes:
+      - ${APP_DATA_DIR}/data/joomla-db:/var/lib/mysql
+    healthcheck:
+      test: mariadb-admin ping -h 127.0.0.1 -u joomla -p"$$MARIADB_PASSWORD"
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    networks:
+      default:
+        aliases:
+          - selfhosted-joomla-db

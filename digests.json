@@ -125,6 +125,7 @@
   "jbtronics/part-db1:latest": "sha256:9dcdf6da71e5c16767ad19f8687acef9365eb1624408034b1cffd2836368e8db",
   "jenkins/jenkins:lts": "sha256:161ec15b027ea80911256552191034bf2aaede1aa39dd06ca1fef60d9b585be5",
   "johannesjo/super-productivity:latest": "sha256:8de78030eac0f9be84f0304c0476991cc18ec55a5ac19d02995b74efdb074a17",
+  "joomla:6": "sha256:c02ed43cf567752a7d61d1f1f4e449a0065d0ff776e05afbedefb0e86b2c0620",
   "joplin/server:latest": "sha256:389203934a6cd710742db0d760be0a71e0fe18777a7f6851dd6bfca6372fb232",
   "kanboard/kanboard:latest": "sha256:b6f8947d588fdb71e2bd7bca22cd9f07ca8b04366265fa20b81ca41b2cd628ce",
   "kimai/kimai2:2": "sha256:c4d8358f14a17d3388bbbcc6e5e19ab3a884076557dce1004eae04b48473cc81",
