@@ -1,0 +1,75 @@
+name: Redmine
+tagline: Keep track of projects, with issues, time and a wiki for each one
+description: >-
+  Project management that's been around since 2006. Every project gets an issue tracker, a Gantt
+  chart, a calendar, a wiki, a forum and time tracking, with roles for who can see and do what.
+categories: [Project Management, Productivity]
+source: https://github.com/redmine/redmine
+docs: https://www.redmine.org/projects/redmine/wiki/Guide
+logo: https://avatars.githubusercontent.com/u/93662?v=4
+
+web:
+  service: redmine
+  port: 3000
+
+settings:
+  REDMINE_ADMIN_PASSWORD:
+    label: Admin password
+    help: At least 8 characters. Only used the first time it starts, change it in Redmine after that.
+    password: hex 16
+  REDMINE_SECRET:
+    label: Secret key
+    help: Signs people's logins. Changing it signs everyone out.
+    secret: hex 64
+  REDMINE_DB_PASSWORD:
+    label: Database password
+    help: Keep it the same when you redeploy, or Redmine can't reach its database.
+    secret: hex 32
+  REDMINE_PORT:
+    label: Host port for the web UI
+  REDMINE_MAIL_HOST:
+    label: Mail server
+    help: Like mail.example.com
+    advanced: true
+  REDMINE_MAIL_PORT:
+    label: Mail server port
+    help: 587 for STARTTLS, or 465 for TLS.
+    advanced: true
+  REDMINE_MAIL_USER:
+    label: Mail username
+    advanced: true
+  REDMINE_MAIL_PASSWORD:
+    label: Mail password
+    password: chosen
+    advanced: true
+
+login:
+  username: admin
+  password: REDMINE_ADMIN_PASSWORD
+  path: /login
+
+owner:
+  redmine-plugins: "999:999"
+  redmine-db: "70:70"
+
+note: |
+  The first start takes a minute or two. Then open `{url}/login` and log in as `admin`, with the
+  password you set.
+
+  Go to Administration first and load the default configuration, as you can't add an issue until
+  there are some trackers, statuses and roles. Uploads stop at 5 MB, and you can raise that under
+  Settings --> Files.
+
+  New projects are public, so anyone who can open Redmine can read them without an account. Untick
+  Public on a project to hide it, or turn on "Authentication required" under Administration -->
+  Settings --> Authentication to make everybody log in. People can sign up, but you have to approve
+  them first.
+
+  It can't send emails until you add `REDMINE_MAIL_HOST` (like `mail.example.com`),
+  `REDMINE_MAIL_USER` and `REDMINE_MAIL_PASSWORD` to the stack's environment variables. It uses port
+  587, so add `REDMINE_MAIL_PORT` too if yours is different. Then set the address to send from under
+  Settings --> Email notifications, and the one you open Redmine on under Settings --> General, or
+  the links in its emails go to `localhost:3000`.
+
+  Your issues and wiki pages are in the `redmine-db` volume, and uploads are in `redmine-files`.
+  Plugins go in `redmine-plugins`, one folder each, and get set up the next time it starts.
