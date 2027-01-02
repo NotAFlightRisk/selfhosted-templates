@@ -1,0 +1,82 @@
+services:
+  plausible:
+    image: ghcr.io/plausible/community-edition:v3
+    restart: unless-stopped
+    command:
+      - sh
+      - -c
+      - |
+        ulimit -n 65535
+        /entrypoint.sh db createdb && /entrypoint.sh db migrate && exec /entrypoint.sh run
+    ports:
+      - "${PLAUSIBLE_PORT:-8530}:8000"
+    environment:
+      BASE_URL: ${PLAUSIBLE_URL:?Set the address you'll open it on}
+      SECRET_KEY_BASE: ${PLAUSIBLE_SECRET:?Set a secret key}
+      DATABASE_URL: postgres://plausible:${PLAUSIBLE_DB_PASSWORD:?Set a database password}@postgres:5432/plausible
+      CLICKHOUSE_DATABASE_URL: http://plausible:${PLAUSIBLE_DB_PASSWORD:?Set a database password}@clickhouse:8123/plausible
+      DISABLE_REGISTRATION: ${PLAUSIBLE_DISABLE_SIGNUPS:-invite_only}
+      TMPDIR: /var/lib/plausible/tmp
+      MAILER_EMAIL:
+      SMTP_HOST_ADDR:
+      SMTP_HOST_PORT:
+      SMTP_USER_NAME:
+      SMTP_USER_PWD:
+    volumes:
+      - plausible-data:/var/lib/plausible
+    healthcheck:
+      test: wget -qO /dev/null http://127.0.0.1:8000/api/health
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 5m
+    depends_on:
+      postgres:
+        condition: service_healthy
+      clickhouse:
+        condition: service_healthy
+
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: plausible
+      POSTGRES_USER: plausible
+      POSTGRES_PASSWORD: ${PLAUSIBLE_DB_PASSWORD:?Set a database password}
+    volumes:
+      - plausible-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U plausible -d plausible"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  clickhouse:
+    image: clickhouse/clickhouse-server:24.12-alpine
+    restart: unless-stopped
+    # the same low memory settings as Plausible's own setup, without the logs about itself
+    entrypoint:
+      - bash
+      - -c
+      - |
+        cd /etc/clickhouse-server || exit 1
+        logs=$$(printf '<%s_log remove="1"/>' asynchronous_insert asynchronous_metric error metric part processors_profile query query_metric query_thread text trace)
+        echo "<clickhouse><logger><level>warning</level><console>1</console><log remove=\"1\"/><errorlog remove=\"1\"/></logger><mark_cache_size>524288000</mark_cache_size>$$logs</clickhouse>" > config.d/plausible.xml
+        echo '<clickhouse><profiles><default><max_threads>1</max_threads><max_block_size>8192</max_block_size><max_download_threads>1</max_download_threads><input_format_parallel_parsing>0</input_format_parallel_parsing><output_format_parallel_formatting>0</output_format_parallel_formatting></default></profiles></clickhouse>' > users.d/plausible.xml
+        exec /entrypoint.sh
+    environment:
+      CLICKHOUSE_USER: plausible
+      CLICKHOUSE_PASSWORD: ${PLAUSIBLE_DB_PASSWORD:?Set a database password}
+    volumes:
+      - plausible-stats:/var/lib/clickhouse
+    healthcheck:
+      test: wget -qO /dev/null http://127.0.0.1:8123/ping
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 1m
+
+volumes:
+  plausible-data:
+  plausible-db:
+  plausible-stats:

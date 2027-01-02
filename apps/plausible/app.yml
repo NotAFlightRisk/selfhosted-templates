@@ -1,0 +1,58 @@
+name: Plausible
+tagline: Simple, private website stats, all on one page
+description: >-
+  Website analytics without cookies that fits on one page. Shows visitors, pages, referrers, countries
+  and devices, and has goals, custom events, funnels, email reports and pages you can share.
+categories: [Analytics, Web]
+source: https://github.com/plausible/analytics
+docs: https://github.com/plausible/community-edition/wiki
+logo: https://avatars.githubusercontent.com/u/54802774?s=256
+
+web:
+  service: plausible
+  port: 8000
+
+settings:
+  PLAUSIBLE_URL:
+    label: Address you'll open it on
+    help: >-
+      Exactly what you'll type in the browser, port included and no slash at the end, like
+      http://192.168.1.20:8530.
+    url: full
+  PLAUSIBLE_SECRET:
+    label: Secret key
+    help: Signs logins, and encrypts two-factor codes. Changing it logs everyone out.
+    secret: hex 32
+  PLAUSIBLE_DB_PASSWORD:
+    label: Database password
+    help: >-
+      Letters and numbers only, since it goes into a database URL. Keep it the same when you
+      redeploy, or Plausible can't reach its databases.
+    secret: hex 32
+  PLAUSIBLE_PORT:
+    label: Host port for the web UI
+  PLAUSIBLE_DISABLE_SIGNUPS:
+    label: Who can sign up
+    options: { invite_only: Only people who are invited, "false": Anyone, "true": Nobody }
+    advanced: true
+  SMTP_HOST_ADDR:
+    label: Mail server
+    help: Like mail.example.com
+    advanced: true
+  SMTP_HOST_PORT:
+    label: Mail server port
+    help: 587 for STARTTLS, or 465 for TLS.
+    advanced: true
+  SMTP_USER_NAME:
+    label: Mail username
+    advanced: true
+  SMTP_USER_PWD:
+    label: Mail password
+    password: chosen
+    advanced: true
+  MAILER_EMAIL:
+    label: Address it sends from
+    advanced: true
+
+note: |
+  TODO
