@@ -18,13 +18,13 @@ Find your platform, paste in the URL, and the apps show up in its list. If you n
 <!-- platforms -->
 | Platform | Apps | Where to go | What to paste |
 | --- | --- | --- | --- |
-| [Portainer](https://selfhosted-templates.peng.ly/portainer) | 179 | Settings --> App Templates | `https://selfhosted-templates.peng.ly/templates.json` |
-| [Dockhand](https://selfhosted-templates.peng.ly/dockhand) | 179 | Templates --> Sources --> Add source | `https://selfhosted-templates.peng.ly/templates.json` |
-| [Arcane](https://selfhosted-templates.peng.ly/arcane) | 179 | Templates --> Registries --> Add Registry | `https://selfhosted-templates.peng.ly/arcane.json` |
-| [Dokploy](https://selfhosted-templates.peng.ly/dokploy) | 179 | Create --> Template --> Template source | `https://selfhosted-templates.peng.ly/dokploy` |
-| [CapRover](https://selfhosted-templates.peng.ly/caprover) | 172 | Apps --> Create App --> One-Click App | `https://selfhosted-templates.peng.ly/caprover` |
-| [Runtipi](https://selfhosted-templates.peng.ly/runtipi) | 178 | Settings --> App Stores --> Add appstore | `https://selfhosted-templates.peng.ly/runtipi.git` |
-| [Umbrel](https://selfhosted-templates.peng.ly/umbrel) | 178 | App Store --> three dots --> Community App Stores | `https://selfhosted-templates.peng.ly/umbrel.git` |
+| [Portainer](https://selfhosted-templates.peng.ly/portainer) | 180 | Settings --> App Templates | `https://selfhosted-templates.peng.ly/templates.json` |
+| [Dockhand](https://selfhosted-templates.peng.ly/dockhand) | 180 | Templates --> Sources --> Add source | `https://selfhosted-templates.peng.ly/templates.json` |
+| [Arcane](https://selfhosted-templates.peng.ly/arcane) | 180 | Templates --> Registries --> Add Registry | `https://selfhosted-templates.peng.ly/arcane.json` |
+| [Dokploy](https://selfhosted-templates.peng.ly/dokploy) | 180 | Create --> Template --> Template source | `https://selfhosted-templates.peng.ly/dokploy` |
+| [CapRover](https://selfhosted-templates.peng.ly/caprover) | 173 | Apps --> Create App --> One-Click App | `https://selfhosted-templates.peng.ly/caprover` |
+| [Runtipi](https://selfhosted-templates.peng.ly/runtipi) | 179 | Settings --> App Stores --> Add appstore | `https://selfhosted-templates.peng.ly/runtipi.git` |
+| [Umbrel](https://selfhosted-templates.peng.ly/umbrel) | 179 | App Store --> three dots --> Community App Stores | `https://selfhosted-templates.peng.ly/umbrel.git` |
 | [ZimaOS](https://selfhosted-templates.peng.ly/zimaos) | 67 | App Store --> gear by Community store --> + | `https://selfhosted-templates.peng.ly/zimaos/store.json` |
 | [CasaOS](https://selfhosted-templates.peng.ly/casaos) | 67 | App Store --> number of apps (top right) --> More apps | `https://selfhosted-templates.peng.ly/casaos.zip` |
 <!-- /platforms -->
@@ -193,6 +193,7 @@ The `.env` starts with how to get going, then says what each setting is for. Fil
 | <img src="https://raw.githubusercontent.com/Kozea/Radicale/master/radicale/web/internal_data/css/logo.svg" width="16" alt="" /> [Radicale](https://github.com/Kozea/Radicale) | Keep your calendars, contacts and to-do lists in sync on all your devices | ZimaOS, CasaOS |
 | <img src="https://raw.githubusercontent.com/reactive-resume/reactive-resume/main/apps/web/public/pwa-192x192.png" width="16" alt="" /> [Reactive Resume](https://github.com/reactive-resume/reactive-resume) | Make a CV that looks good, and share it or save it as a PDF | ZimaOS, CasaOS |
 | <img src="https://codeberg.org/readeck/readeck/raw/branch/main/web/media/logo-square.svg" width="16" alt="" /> [Readeck](https://codeberg.org/readeck/readeck) | Save web pages to read later |  |
+| <img src="https://avatars.githubusercontent.com/u/93662?v=4" width="16" alt="" /> [Redmine](https://github.com/redmine/redmine) | Keep track of projects, with issues, time and a wiki for each one | ZimaOS, CasaOS |
 | <img src="https://raw.githubusercontent.com/dedicatedcode/reitti/main/src/main/resources/static/img/logo-256x256.png" width="16" alt="" /> [Reitti](https://github.com/dedicatedcode/reitti) | Your own private location history, on a map | ZimaOS, CasaOS |
 | <img src="https://raw.githubusercontent.com/rommapp/romm/master/.github/resources/isotipo.png" width="16" alt="" /> [RomM](https://github.com/rommapp/romm) | Keep your retro games together, and play them in the browser | ZimaOS, CasaOS |
 | <img src="https://avatars.githubusercontent.com/u/20958263?s=256" width="16" alt="" /> [RSS-Bridge](https://github.com/RSS-Bridge/rss-bridge) | Make RSS feeds for sites that don't have one |  |

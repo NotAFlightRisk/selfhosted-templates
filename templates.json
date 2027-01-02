@@ -4676,6 +4676,47 @@
     {
       "id": 129,
       "type": 3,
+      "title": "Redmine",
+      "name": "redmine",
+      "description": "Project management that's been around since 2006. Every project gets an issue tracker, a Gantt chart, a calendar, a wiki, a forum and time tracking, with roles for who can see and do what. Source: https://github.com/redmine/redmine",
+      "categories": [
+        "Project Management",
+        "Productivity"
+      ],
+      "platform": "linux",
+      "logo": "https://avatars.githubusercontent.com/u/93662?v=4",
+      "restart_policy": "unless-stopped",
+      "env": [
+        {
+          "name": "REDMINE_ADMIN_PASSWORD",
+          "label": "Admin password (required)",
+          "description": "At least 8 characters. Only used the first time it starts, change it in Redmine after that. Pick a long one, or generate it with: openssl rand -hex 16"
+        },
+        {
+          "name": "REDMINE_SECRET",
+          "label": "Secret key (required)",
+          "description": "Signs people's logins. Changing it signs everyone out. Generate one with: openssl rand -hex 64"
+        },
+        {
+          "name": "REDMINE_DB_PASSWORD",
+          "label": "Database password (required)",
+          "description": "Keep it the same when you redeploy, or Redmine can't reach its database. Generate one with: openssl rand -hex 32"
+        },
+        {
+          "name": "REDMINE_PORT",
+          "label": "Host port for the web UI",
+          "default": "8430"
+        }
+      ],
+      "note": "Fill in the <b>admin password</b>, <b>secret key</b> and <b>database password</b> before you deploy, since the stack won't start without them. The first start takes a minute or two. Then open <code>http://&lt;your-host&gt;:8430/login</code> (or whichever port you picked) and log in as <code>admin</code>, with the password you set.<br><br>Go to Administration first and load the default configuration, as you can't add an issue until there are some trackers, statuses and roles. Uploads stop at 5 MB, and you can raise that under Settings --&gt; Files.<br><br>New projects are public, so anyone who can open Redmine can read them without an account. Untick Public on a project to hide it, or turn on \"Authentication required\" under Administration --&gt; Settings --&gt; Authentication to make everybody log in. People can sign up, but you have to approve them first.<br><br>It can't send emails until you add <code>REDMINE_MAIL_HOST</code> (like <code>mail.example.com</code>), <code>REDMINE_MAIL_USER</code> and <code>REDMINE_MAIL_PASSWORD</code> to the stack's environment variables. It uses port 587, so add <code>REDMINE_MAIL_PORT</code> too if yours is different. Then set the address to send from under Settings --&gt; Email notifications, and the one you open Redmine on under Settings --&gt; General, or the links in its emails go to <code>localhost:3000</code>.<br><br>Your issues and wiki pages are in the <code>redmine-db</code> volume, and uploads are in <code>redmine-files</code>. Plugins go in <code>redmine-plugins</code>, one folder each, and get set up the next time it starts. Docs: <a href=\"https://www.redmine.org/projects/redmine/wiki/Guide\" target=\"_blank\">redmine.org/projects/redmine/wiki/Guide</a>",
+      "repository": {
+        "url": "https://github.com/NotAFlightRisk/selfhosted-templates",
+        "stackfile": "apps/redmine/compose.yml"
+      }
+    },
+    {
+      "id": 130,
+      "type": 3,
       "title": "Reitti",
       "name": "reitti",
       "description": "Personal location history, like Google Timeline but on your own server. Feed it from OwnTracks, GPSLogger, Home Assistant or a Google Takeout export, and it works out your visits and trips and draws them on a map. Source: https://github.com/dedicatedcode/reitti",
@@ -4705,7 +4746,7 @@
       }
     },
     {
-      "id": 130,
+      "id": 131,
       "type": 3,
       "title": "RomM",
       "name": "romm",
@@ -4757,7 +4798,7 @@
       }
     },
     {
-      "id": 131,
+      "id": 132,
       "type": 3,
       "title": "RSS-Bridge",
       "name": "rss-bridge",
@@ -4788,7 +4829,7 @@
       }
     },
     {
-      "id": 132,
+      "id": 133,
       "type": 3,
       "title": "RSSHub",
       "name": "rsshub",
@@ -4819,7 +4860,7 @@
       }
     },
     {
-      "id": 133,
+      "id": 134,
       "type": 3,
       "title": "RustFS",
       "name": "rustfs",
@@ -4860,7 +4901,7 @@
       }
     },
     {
-      "id": 134,
+      "id": 135,
       "type": 3,
       "title": "Rustrak",
       "name": "rustrak",
@@ -4924,7 +4965,7 @@
       }
     },
     {
-      "id": 135,
+      "id": 136,
       "type": 3,
       "title": "Ryot",
       "name": "ryot",
@@ -4971,7 +5012,7 @@
       }
     },
     {
-      "id": 136,
+      "id": 137,
       "type": 3,
       "title": "SearXNG",
       "name": "searxng",
@@ -5002,7 +5043,7 @@
       }
     },
     {
-      "id": 137,
+      "id": 138,
       "type": 3,
       "title": "Seerr",
       "name": "seerr",
@@ -5033,7 +5074,7 @@
       }
     },
     {
-      "id": 138,
+      "id": 139,
       "type": 3,
       "title": "Semaphore UI",
       "name": "semaphore",
@@ -5075,7 +5116,7 @@
       }
     },
     {
-      "id": 139,
+      "id": 140,
       "type": 3,
       "title": "SFTPGo",
       "name": "sftpgo",
@@ -5106,7 +5147,7 @@
       }
     },
     {
-      "id": 140,
+      "id": 141,
       "type": 3,
       "title": "SillyTavern",
       "name": "sillytavern",
@@ -5141,7 +5182,7 @@
       }
     },
     {
-      "id": 141,
+      "id": 142,
       "type": 3,
       "title": "SilverBullet",
       "name": "silverbullet",
@@ -5168,7 +5209,7 @@
       }
     },
     {
-      "id": 142,
+      "id": 143,
       "type": 3,
       "title": "SiYuan",
       "name": "siyuan",
@@ -5206,7 +5247,7 @@
       }
     },
     {
-      "id": 143,
+      "id": 144,
       "type": 3,
       "title": "SnapOtter",
       "name": "snapotter",
@@ -5238,7 +5279,7 @@
       }
     },
     {
-      "id": 144,
+      "id": 145,
       "type": 3,
       "title": "SnappyMail",
       "name": "snappymail",
@@ -5263,7 +5304,7 @@
       }
     },
     {
-      "id": 145,
+      "id": 146,
       "type": 3,
       "title": "Snipe-IT",
       "name": "snipe-it",
@@ -5310,7 +5351,7 @@
       }
     },
     {
-      "id": 146,
+      "id": 147,
       "type": 3,
       "title": "SparkyFitness",
       "name": "sparkyfitness",
@@ -5360,7 +5401,7 @@
       }
     },
     {
-      "id": 147,
+      "id": 148,
       "type": 3,
       "title": "Spliit",
       "name": "spliit",
@@ -5390,7 +5431,7 @@
       }
     },
     {
-      "id": 148,
+      "id": 149,
       "type": 3,
       "title": "Spoolman",
       "name": "spoolman",
@@ -5415,7 +5456,7 @@
       }
     },
     {
-      "id": 149,
+      "id": 150,
       "type": 3,
       "title": "Stirling PDF",
       "name": "stirling-pdf",
@@ -5451,7 +5492,7 @@
       }
     },
     {
-      "id": 150,
+      "id": 151,
       "type": 3,
       "title": "Super Productivity",
       "name": "super-productivity",
@@ -5477,7 +5518,7 @@
       }
     },
     {
-      "id": 151,
+      "id": 152,
       "type": 3,
       "title": "Sure",
       "name": "sure",
@@ -5512,7 +5553,7 @@
       }
     },
     {
-      "id": 152,
+      "id": 153,
       "type": 3,
       "title": "Syncthing",
       "name": "syncthing",
@@ -5555,7 +5596,7 @@
       }
     },
     {
-      "id": 153,
+      "id": 154,
       "type": 3,
       "title": "Tandoor Recipes",
       "name": "tandoor",
@@ -5596,7 +5637,7 @@
       }
     },
     {
-      "id": 154,
+      "id": 155,
       "type": 3,
       "title": "Teable",
       "name": "teable",
@@ -5638,7 +5679,7 @@
       }
     },
     {
-      "id": 155,
+      "id": 156,
       "type": 3,
       "title": "Teedy",
       "name": "teedy",
@@ -5669,7 +5710,7 @@
       }
     },
     {
-      "id": 156,
+      "id": 157,
       "type": 3,
       "title": "Termix",
       "name": "termix",
@@ -5695,7 +5736,7 @@
       }
     },
     {
-      "id": 157,
+      "id": 158,
       "type": 3,
       "title": "The Lounge",
       "name": "thelounge",
@@ -5747,7 +5788,7 @@
       }
     },
     {
-      "id": 158,
+      "id": 159,
       "type": 3,
       "title": "Tolgee",
       "name": "tolgee",
@@ -5783,7 +5824,7 @@
       }
     },
     {
-      "id": 159,
+      "id": 160,
       "type": 3,
       "title": "transfer.sh",
       "name": "transfer-sh",
@@ -5825,7 +5866,7 @@
       }
     },
     {
-      "id": 160,
+      "id": 161,
       "type": 3,
       "title": "TREK",
       "name": "trek",
@@ -5873,7 +5914,7 @@
       }
     },
     {
-      "id": 161,
+      "id": 162,
       "type": 3,
       "title": "Trilium Notes",
       "name": "trilium",
@@ -5899,7 +5940,7 @@
       }
     },
     {
-      "id": 162,
+      "id": 163,
       "type": 3,
       "title": "tududi",
       "name": "tududi",
@@ -5946,7 +5987,7 @@
       }
     },
     {
-      "id": 163,
+      "id": 164,
       "type": 3,
       "title": "Twenty",
       "name": "twenty",
@@ -6003,7 +6044,7 @@
       }
     },
     {
-      "id": 164,
+      "id": 165,
       "type": 3,
       "title": "Umami",
       "name": "umami",
@@ -6044,7 +6085,7 @@
       }
     },
     {
-      "id": 165,
+      "id": 166,
       "type": 3,
       "title": "Uptime Kuma",
       "name": "uptime-kuma",
@@ -6069,7 +6110,7 @@
       }
     },
     {
-      "id": 166,
+      "id": 167,
       "type": 3,
       "title": "Verdaccio",
       "name": "verdaccio",
@@ -6095,7 +6136,7 @@
       }
     },
     {
-      "id": 167,
+      "id": 168,
       "type": 3,
       "title": "Vestigo",
       "name": "vestigo",
@@ -6146,7 +6187,7 @@
       }
     },
     {
-      "id": 168,
+      "id": 169,
       "type": 3,
       "title": "Vikunja",
       "name": "vikunja",
@@ -6182,7 +6223,7 @@
       }
     },
     {
-      "id": 169,
+      "id": 170,
       "type": 3,
       "title": "Wakapi",
       "name": "wakapi",
@@ -6218,7 +6259,7 @@
       }
     },
     {
-      "id": 170,
+      "id": 171,
       "type": 3,
       "title": "wallabag",
       "name": "wallabag",
@@ -6259,7 +6300,7 @@
       }
     },
     {
-      "id": 171,
+      "id": 172,
       "type": 3,
       "title": "Wallos",
       "name": "wallos",
@@ -6290,7 +6331,7 @@
       }
     },
     {
-      "id": 172,
+      "id": 173,
       "type": 3,
       "title": "Warracker",
       "name": "warracker",
@@ -6320,7 +6361,7 @@
       }
     },
     {
-      "id": 173,
+      "id": 174,
       "type": 3,
       "title": "Watcharr",
       "name": "watcharr",
@@ -6346,7 +6387,7 @@
       }
     },
     {
-      "id": 174,
+      "id": 175,
       "type": 3,
       "title": "WBO",
       "name": "wbo",
@@ -6372,7 +6413,7 @@
       }
     },
     {
-      "id": 175,
+      "id": 176,
       "type": 3,
       "title": "Wiki.js",
       "name": "wiki-js",
@@ -6415,7 +6456,7 @@
       }
     },
     {
-      "id": 176,
+      "id": 177,
       "type": 3,
       "title": "WordPress",
       "name": "wordpress",
@@ -6452,7 +6493,7 @@
       }
     },
     {
-      "id": 177,
+      "id": 178,
       "type": 3,
       "title": "Yamtrack",
       "name": "yamtrack",
@@ -6489,7 +6530,7 @@
       }
     },
     {
-      "id": 178,
+      "id": 179,
       "type": 3,
       "title": "YOURLS",
       "name": "yourls",
@@ -6540,7 +6581,7 @@
       }
     },
     {
-      "id": 179,
+      "id": 180,
       "type": 3,
       "title": "Zipline",
       "name": "zipline",
