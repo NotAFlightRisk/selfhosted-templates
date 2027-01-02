@@ -511,6 +511,10 @@
     "hash": "c516509f85ac2f2c02e0256d29f3df6d01e62fbed9da462a7fe96ce3328b2b70",
     "version": 4
   },
+  "redmine": {
+    "hash": "f4eb586aa7e3bf09ff30566daad129b7c9bd0cce846f09fdafe7c48c24ad1b8d",
+    "version": 1
+  },
   "reitti": {
     "hash": "2a905ad770cdb2a65074e4c632b31f56028013a3e7d94983e475d128ebbb7c8a",
     "version": 5

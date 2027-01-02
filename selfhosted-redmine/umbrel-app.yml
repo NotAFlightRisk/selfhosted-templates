@@ -1,0 +1,64 @@
+manifestVersion: 1.1
+id: selfhosted-redmine
+name: Redmine
+tagline: Keep track of projects, with issues, time and a wiki for each one
+icon: https://avatars.githubusercontent.com/u/93662?v=4
+category: files
+version: 7-9624449
+port: 28430
+path: ''
+description: |-
+  Project management that's been around since 2006. Every project gets an issue tracker, a Gantt chart, a calendar, a wiki, a forum and time tracking, with roles for who can see and do what.
+
+  Umbrel makes up the password, and shows you it when you open the app.
+
+  The first start takes a minute or two. Then open `http://umbrel.local:28430/login` and log in as `admin`, with the password you set.
+
+  Go to Administration first and load the default configuration, as you can't add an issue until there are some trackers, statuses and roles. Uploads stop at 5 MB, and you can raise that under Settings --> Files.
+
+  New projects are public, so anyone who can open Redmine can read them without an account. Untick Public on a project to hide it, or turn on "Authentication required" under Administration --> Settings --> Authentication to make everybody log in. People can sign up, but you have to approve them first.
+
+  It can't send emails until you add `SMTP_HOST` (like `mail.example.com`), `SMTP_USER` and `SMTP_PASSWORD` to its environment variables. It uses port 587, so add `SMTP_PORT` too if yours is different. Then set the address to send from under Settings --> Email notifications, and the one you open Redmine on under Settings --> General, or the links in its emails go to `localhost:3000`.
+
+  Your issues and wiki pages are in the `redmine-db` folder, and uploads are in `redmine-files`. Plugins go in `redmine-plugins`, one folder each, and get set up the next time it starts.
+
+  Umbrel asks for your Umbrel password before it opens an app. To let other people or other apps in, right-click its icon, open Settings and turn off **Require Umbrel login**. Its environment variables are in there too, under Advanced.
+
+  Docs: https://www.redmine.org/projects/redmine/wiki/Guide
+developer: redmine
+website: https://selfhosted-templates.peng.ly/redmine
+repo: https://github.com/redmine/redmine
+support: https://github.com/NotAFlightRisk/selfhosted-templates/issues
+gallery: []
+dependencies: []
+releaseNotes: ''
+defaultUsername: admin
+deterministicPassword: true
+storage:
+  dataRoot: data
+environment:
+  - name: ADMIN_PASSWORD
+    services:
+      - redmine
+    default: made by Umbrel
+    note: Admin password. At least 8 characters. Only used the first time it starts, change it in Redmine after that.
+  - name: SMTP_HOST
+    services:
+      - redmine
+    default: ''
+    note: Mail server. Like mail.example.com
+  - name: SMTP_PORT
+    services:
+      - redmine
+    default: '587'
+    note: Mail server port. 587 for STARTTLS, or 465 for TLS.
+  - name: SMTP_USER
+    services:
+      - redmine
+    default: ''
+    note: Mail username.
+  - name: SMTP_PASSWORD
+    services:
+      - redmine
+    default: ''
+    note: Mail password.

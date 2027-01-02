@@ -1,0 +1,76 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "redmine",
+  "available": true,
+  "name": "Redmine",
+  "tipi_version": 1,
+  "version": "7",
+  "short_desc": "Keep track of projects, with issues, time and a wiki for each one",
+  "author": "redmine",
+  "source": "https://github.com/redmine/redmine",
+  "website": "https://selfhosted-templates.peng.ly/redmine",
+  "categories": [
+    "utilities"
+  ],
+  "port": 8430,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": [
+    {
+      "env_variable": "REDMINE_ADMIN_PASSWORD",
+      "label": "Admin password",
+      "type": "password",
+      "required": true,
+      "hint": "At least 8 characters. Only used the first time it starts, change it in Redmine after that. Pick a long one, or generate it with: openssl rand -hex 16"
+    },
+    {
+      "env_variable": "REDMINE_SECRET",
+      "label": "Secret key",
+      "type": "password",
+      "required": true,
+      "hint": "Signs people's logins. Changing it signs everyone out. Generate one with: openssl rand -hex 64"
+    },
+    {
+      "env_variable": "REDMINE_DB_PASSWORD",
+      "label": "Database password",
+      "type": "random",
+      "encoding": "hex",
+      "min": 64
+    },
+    {
+      "env_variable": "REDMINE_MAIL_HOST",
+      "label": "Mail server",
+      "type": "text",
+      "required": false,
+      "hint": "Like mail.example.com This is REDMINE_MAIL_HOST in the notes."
+    },
+    {
+      "env_variable": "REDMINE_MAIL_PORT",
+      "label": "Mail server port",
+      "type": "text",
+      "required": false,
+      "hint": "587 for STARTTLS, or 465 for TLS. This is REDMINE_MAIL_PORT in the notes.",
+      "default": "587"
+    },
+    {
+      "env_variable": "REDMINE_MAIL_USER",
+      "label": "Mail username",
+      "type": "text",
+      "required": false,
+      "hint": "This is REDMINE_MAIL_USER in the notes."
+    },
+    {
+      "env_variable": "REDMINE_MAIL_PASSWORD",
+      "label": "Mail password",
+      "type": "password",
+      "required": false,
+      "hint": "This is REDMINE_MAIL_PASSWORD in the notes."
+    }
+  ]
+}

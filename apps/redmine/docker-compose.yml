@@ -1,0 +1,77 @@
+services:
+  redmine:
+    image: redmine:7
+    restart: unless-stopped
+    environment:
+      DB_HOST: postgres
+      REDMINE_DB_DATABASE: redmine
+      REDMINE_DB_USERNAME: redmine
+      REDMINE_DB_PASSWORD: ${REDMINE_DB_PASSWORD:?Set a database password}
+      SECRET_KEY_BASE: ${REDMINE_SECRET:?Set a secret key}
+      ADMIN_PASSWORD: ${REDMINE_ADMIN_PASSWORD:?Set an admin password}
+      REDMINE_PLUGINS_MIGRATE: '1'
+      SMTP_HOST: ${REDMINE_MAIL_HOST:-}
+      SMTP_PORT: ${REDMINE_MAIL_PORT:-587}
+      SMTP_USER: ${REDMINE_MAIL_USER:-}
+      SMTP_PASSWORD: ${REDMINE_MAIL_PASSWORD:-}
+    command:
+      - sh
+      - -c
+      - |
+        [ -x /docker-entrypoint.sh ] || exit 1
+        export REDMINE_DB_POSTGRES="$$DB_HOST"
+        [ -z "$$SMTP_HOST" ] || cat > config/configuration.yml <<'YML'
+        production:
+          email_delivery:
+            delivery_method: :smtp
+            smtp_settings:
+              address: <%= ENV["SMTP_HOST"].to_json %>
+              port: <%= ENV["SMTP_PORT"].to_i %>
+              tls: <%= ENV["SMTP_PORT"] == "465" %>
+              <% unless ENV["SMTP_USER"].empty? %>
+              authentication: :plain
+              user_name: <%= ENV["SMTP_USER"].to_json %>
+              password: <%= ENV["SMTP_PASSWORD"].to_json %>
+              <% end %>
+        YML
+        # sets up the database, then swaps the admin/admin login for your password
+        /docker-entrypoint.sh rails runner '
+          admin = User.find_by_login("admin")
+          admin.update!(password: ENV["ADMIN_PASSWORD"], must_change_passwd: false) if admin&.check_password?("admin")
+        ' || exit 1
+        export REDMINE_NO_DB_MIGRATE=1 REDMINE_PLUGINS_MIGRATE=
+        exec /docker-entrypoint.sh rails server -b 0.0.0.0
+    volumes:
+      - ${APP_DATA_DIR}/data/redmine-files:/usr/src/redmine/files
+      - ${APP_DATA_DIR}/data/redmine-plugins:/usr/src/redmine/plugins
+    healthcheck:
+      test: wget -qO /dev/null http://127.0.0.1:3000/up
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 5m
+    depends_on:
+      postgres:
+        condition: service_healthy
+    x-runtipi:
+      is_main: true
+      internal_port: 3000
+  postgres:
+    image: postgres:18-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: redmine
+      POSTGRES_USER: redmine
+      POSTGRES_PASSWORD: ${REDMINE_DB_PASSWORD:?Set a database password}
+    volumes:
+      - ${APP_DATA_DIR}/data/redmine-db:/var/lib/postgresql
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U redmine -d redmine
+      interval: 10s
+      timeout: 5s
+      retries: 5
+x-runtipi:
+  schema_version: 2
+  overrides: []
