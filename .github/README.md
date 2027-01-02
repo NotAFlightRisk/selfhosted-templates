@@ -18,13 +18,13 @@ Find your platform, paste in the URL, and the apps show up in its list. If you n
 <!-- platforms -->
 | Platform | Apps | Where to go | What to paste |
 | --- | --- | --- | --- |
-| [Portainer](https://selfhosted-templates.peng.ly/portainer) | 180 | Settings --> App Templates | `https://selfhosted-templates.peng.ly/templates.json` |
-| [Dockhand](https://selfhosted-templates.peng.ly/dockhand) | 180 | Templates --> Sources --> Add source | `https://selfhosted-templates.peng.ly/templates.json` |
-| [Arcane](https://selfhosted-templates.peng.ly/arcane) | 180 | Templates --> Registries --> Add Registry | `https://selfhosted-templates.peng.ly/arcane.json` |
-| [Dokploy](https://selfhosted-templates.peng.ly/dokploy) | 180 | Create --> Template --> Template source | `https://selfhosted-templates.peng.ly/dokploy` |
+| [Portainer](https://selfhosted-templates.peng.ly/portainer) | 181 | Settings --> App Templates | `https://selfhosted-templates.peng.ly/templates.json` |
+| [Dockhand](https://selfhosted-templates.peng.ly/dockhand) | 181 | Templates --> Sources --> Add source | `https://selfhosted-templates.peng.ly/templates.json` |
+| [Arcane](https://selfhosted-templates.peng.ly/arcane) | 181 | Templates --> Registries --> Add Registry | `https://selfhosted-templates.peng.ly/arcane.json` |
+| [Dokploy](https://selfhosted-templates.peng.ly/dokploy) | 181 | Create --> Template --> Template source | `https://selfhosted-templates.peng.ly/dokploy` |
 | [CapRover](https://selfhosted-templates.peng.ly/caprover) | 173 | Apps --> Create App --> One-Click App | `https://selfhosted-templates.peng.ly/caprover` |
-| [Runtipi](https://selfhosted-templates.peng.ly/runtipi) | 179 | Settings --> App Stores --> Add appstore | `https://selfhosted-templates.peng.ly/runtipi.git` |
-| [Umbrel](https://selfhosted-templates.peng.ly/umbrel) | 179 | App Store --> three dots --> Community App Stores | `https://selfhosted-templates.peng.ly/umbrel.git` |
+| [Runtipi](https://selfhosted-templates.peng.ly/runtipi) | 180 | Settings --> App Stores --> Add appstore | `https://selfhosted-templates.peng.ly/runtipi.git` |
+| [Umbrel](https://selfhosted-templates.peng.ly/umbrel) | 180 | App Store --> three dots --> Community App Stores | `https://selfhosted-templates.peng.ly/umbrel.git` |
 | [ZimaOS](https://selfhosted-templates.peng.ly/zimaos) | 67 | App Store --> gear by Community store --> + | `https://selfhosted-templates.peng.ly/zimaos/store.json` |
 | [CasaOS](https://selfhosted-templates.peng.ly/casaos) | 67 | App Store --> number of apps (top right) --> More apps | `https://selfhosted-templates.peng.ly/casaos.zip` |
 <!-- /platforms -->
@@ -86,6 +86,7 @@ The `.env` starts with how to get going, then says what each setting is for. Fil
 | <img src="https://raw.githubusercontent.com/gchq/CyberChef/master/src/web/static/images/logo/cyberchef_512.png" width="16" alt="" /> [CyberChef](https://github.com/gchq/CyberChef) | Encode, decode and pick apart data in your browser |  |
 | <img src="https://raw.githubusercontent.com/lissy93/dashy/master/public/web-icons/dashy-pwa_192x192.png" width="16" alt="" /> [Dashy](https://github.com/lissy93/dashy) | Start page with links to all your apps, and whether they're up |  |
 | <img src="https://raw.githubusercontent.com/databasus/databasus/main/assets/logo-square.svg" width="16" alt="" /> [Databasus](https://github.com/databasus/databasus) | Scheduled database backups, with one-click restores |  |
+| <img src="https://raw.githubusercontent.com/Freika/dawarich/master/public/icon-512.png" width="16" alt="" /> [Dawarich](https://github.com/Freika/dawarich) | See everywhere you've been, on your own private map | CapRover, ZimaOS, CasaOS |
 | <img src="https://raw.githubusercontent.com/dbgate/dbgate/master/app/icons/128x128.png" width="16" alt="" /> [DbGate](https://github.com/dbgate/dbgate) | Browse and edit all your databases in one place | ZimaOS, CasaOS |
 | <img src="https://raw.githubusercontent.com/docmost/docmost/main/apps/client/public/icons/app-icon-512x512.png" width="16" alt="" /> [Docmost](https://github.com/docmost/docmost) | Wiki that a whole team can write in at once | ZimaOS, CasaOS |
 | <img src="https://raw.githubusercontent.com/docusealco/docuseal/master/public/apple-icon-180x180.png" width="16" alt="" /> [DocuSeal](https://github.com/docusealco/docuseal) | Get documents filled in and signed online |  |
