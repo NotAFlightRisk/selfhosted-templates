@@ -1,0 +1,49 @@
+manifestVersion: 1.1
+id: selfhosted-rabbitmq
+name: RabbitMQ
+tagline: Pass messages and jobs between your apps, without losing any
+icon: https://avatars.githubusercontent.com/u/96669?s=256
+category: developer
+version: 4-management-e4b5540
+port: 15672
+path: ''
+description: |-
+  Message broker for developers, which queues up jobs and messages until the app that's meant to handle them is ready. Comes with a dashboard for seeing your queues, sending a test message, and giving each app its own login.
+
+  Umbrel makes up the password, and shows you it when you open the app.
+
+  Open `http://umbrel.local:15672` and log in with the username and password you set.
+
+  Your apps connect to this machine's IP address on port 5672 (or whichever you picked), with an address like `amqp://admin:password@192.168.1.20:5672`. If an app's running in Docker on the same machine, it still needs the IP address and not `localhost`.
+
+  You can use that same login for your apps, but it's an admin, so it's safer to give each of them their own under Admin --> Users. Then click on the new user and press Set permission, as they can't use anything until you do.
+
+  Messages only last through a restart if your app marks them as persistent and the queue as durable. Those, and your logins, are in the `rabbitmq-data` folder.
+
+  The connection isn't encrypted, passwords included, so keep both ports on your own network or a VPN.
+
+  Umbrel asks for your Umbrel password before it opens an app. To let other people or other apps in, right-click its icon, open Settings and turn off **Require Umbrel login**. Its environment variables are in there too, under Advanced.
+
+  Docs: https://www.rabbitmq.com/docs
+developer: rabbitmq
+website: https://selfhosted-templates.peng.ly/rabbitmq
+repo: https://github.com/rabbitmq/rabbitmq-server
+support: https://github.com/NotAFlightRisk/selfhosted-templates/issues
+gallery: []
+dependencies: []
+releaseNotes: ''
+defaultUsername: admin
+deterministicPassword: true
+storage:
+  dataRoot: data
+environment:
+  - name: RABBITMQ_DEFAULT_USER
+    services:
+      - rabbitmq
+    default: admin
+    note: Username. What you log in with, and what your apps connect with. You can add more in the dashboard.
+  - name: RABBITMQ_DEFAULT_PASS
+    services:
+      - rabbitmq
+    default: made by Umbrel
+    note: Password. Only used the first time it starts, so change it in the dashboard after that.

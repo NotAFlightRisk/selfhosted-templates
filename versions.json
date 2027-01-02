@@ -503,6 +503,10 @@
     "hash": "684d2b2198d1bf54d09506bb8f455a85cf5ee723155c0b1ede4e840b56efc977",
     "version": 4
   },
+  "rabbitmq": {
+    "hash": "7daacac6e2c3ef3e916b6683dc8d7c02d1d4f608fb336d87028481c8c69faf46",
+    "version": 1
+  },
   "radicale": {
     "hash": "e7f69cb850202973412bf86001be0b7f677148698f209096561e83227185f24c",
     "version": 1

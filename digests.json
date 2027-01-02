@@ -175,6 +175,7 @@
   "psitrax/psitransfer:v2": "sha256:36efbaa5b41154e2212a7035cd3f656ff2a74a15195fef0f2b0d1a8cdaa1a07c",
   "quay.io/hedgedoc/hedgedoc:latest": "sha256:f25066ac700801f96a8e73c7bcb963ade377ca93e0fd958b98a6b336991504bf",
   "quay.io/jupyter/scipy-notebook:latest": "sha256:c5cdf01d7c38c4b9aa4dc3e54055eaba348eacecbfb24115b3cdf981e45364ef",
+  "rabbitmq:4-management": "sha256:bd8ae0ca680050c08d3497cbb1a95b486257d3c1266baf0f67cbbf42c3742f14",
   "rajnandan1/kener:latest": "sha256:1547cab554bda8773d1ceeec6efad32cb50f7300805245c4323e6b5721b0573b",
   "rcourtman/pulse:6": "sha256:31571c65f479726000aeaffcf1ae17f881f4f79b1d9b71766471a4e93e02bbf4",
   "redis:7-alpine": "sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe",

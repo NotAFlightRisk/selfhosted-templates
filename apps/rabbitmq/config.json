@@ -1,0 +1,50 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "rabbitmq",
+  "available": true,
+  "name": "RabbitMQ",
+  "tipi_version": 1,
+  "version": "4-management",
+  "short_desc": "Pass messages and jobs between your apps, without losing any",
+  "author": "rabbitmq",
+  "source": "https://github.com/rabbitmq/rabbitmq-server",
+  "website": "https://selfhosted-templates.peng.ly/rabbitmq",
+  "categories": [
+    "utilities",
+    "development"
+  ],
+  "port": 15672,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": [
+    {
+      "env_variable": "RABBITMQ_USER",
+      "label": "Username",
+      "type": "text",
+      "required": false,
+      "hint": "What you log in with, and what your apps connect with. You can add more in the dashboard.",
+      "default": "admin"
+    },
+    {
+      "env_variable": "RABBITMQ_PASSWORD",
+      "label": "Password",
+      "type": "password",
+      "required": true,
+      "hint": "Only used the first time it starts, so change it in the dashboard after that. Pick a long one, or generate it with: openssl rand -hex 16"
+    },
+    {
+      "env_variable": "RABBITMQ_AMQP_PORT",
+      "label": "Host port for your apps",
+      "type": "text",
+      "required": false,
+      "hint": "Most of them expect 5672.",
+      "default": "5672"
+    }
+  ]
+}

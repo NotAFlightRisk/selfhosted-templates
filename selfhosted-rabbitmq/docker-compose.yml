@@ -1,0 +1,37 @@
+services:
+  app_proxy:
+    environment:
+      APP_HOST: selfhosted-rabbitmq_rabbitmq_1
+      APP_PORT: 15672
+  rabbitmq:
+    image: rabbitmq:4-management@sha256:bd8ae0ca680050c08d3497cbb1a95b486257d3c1266baf0f67cbbf42c3742f14
+    restart: unless-stopped
+    command:
+      - bash
+      - -c
+      - |
+        [ -x /opt/rabbitmq/sbin/rabbitmq-server ] || exit 1
+        # this is left empty if the first start gets cut off, and then RabbitMQ won't start
+        find /var/lib/rabbitmq/mnesia -maxdepth 1 -name '*-feature_flags' -empty -delete 2>/dev/null
+        # Runtipi opens this up to everyone, which it won't start with either
+        chmod -f 600 /var/lib/rabbitmq/.erlang.cookie
+        exec docker-entrypoint.sh rabbitmq-server
+    environment:
+      RABBITMQ_NODENAME: rabbit@localhost
+      RABBITMQ_USE_LONGNAME: 'false'
+      RABBITMQ_DEFAULT_USER: admin
+      RABBITMQ_DEFAULT_PASS: ${APP_PASSWORD}
+    volumes:
+      - ${APP_DATA_DIR}/data/rabbitmq-data:/var/lib/rabbitmq
+    healthcheck:
+      test:
+        - CMD
+        - bash
+        - -c
+        - </dev/tcp/127.0.0.1/5672 && </dev/tcp/127.0.0.1/15672
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 2m
+    ports:
+      - 5672:5672
