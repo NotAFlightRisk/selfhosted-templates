@@ -1,0 +1,94 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "dawarich",
+  "available": true,
+  "name": "Dawarich",
+  "tipi_version": 1,
+  "version": "latest",
+  "short_desc": "See everywhere you've been, on your own private map",
+  "author": "Freika",
+  "source": "https://github.com/Freika/dawarich",
+  "website": "https://selfhosted-templates.peng.ly/dawarich",
+  "categories": [
+    "utilities",
+    "automation"
+  ],
+  "port": 8520,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": [
+    {
+      "env_variable": "DAWARICH_SECRET",
+      "label": "Secret key",
+      "type": "password",
+      "required": true,
+      "hint": "Signs logins, and encrypts two-factor codes and the logins to other apps. Keep a copy, as it can't read those without it. Generate one with: openssl rand -hex 64"
+    },
+    {
+      "env_variable": "DAWARICH_DB_PASSWORD",
+      "label": "Database password",
+      "type": "random",
+      "encoding": "hex",
+      "min": 64
+    },
+    {
+      "env_variable": "DAWARICH_TZ",
+      "label": "Time zone",
+      "type": "text",
+      "required": false,
+      "hint": "Like Europe/London",
+      "default": "Etc/UTC"
+    },
+    {
+      "env_variable": "DAWARICH_MAIL_HOST",
+      "label": "Mail server",
+      "type": "text",
+      "required": false,
+      "hint": "Like mail.example.com This is DAWARICH_MAIL_HOST in the notes."
+    },
+    {
+      "env_variable": "DAWARICH_MAIL_PORT",
+      "label": "Mail server port",
+      "type": "text",
+      "required": false,
+      "hint": "587 for STARTTLS, or 465 for TLS. This is DAWARICH_MAIL_PORT in the notes.",
+      "default": "587"
+    },
+    {
+      "env_variable": "DAWARICH_MAIL_USER",
+      "label": "Mail username",
+      "type": "text",
+      "required": false,
+      "hint": "This is DAWARICH_MAIL_USER in the notes."
+    },
+    {
+      "env_variable": "DAWARICH_MAIL_PASSWORD",
+      "label": "Mail password",
+      "type": "password",
+      "required": false,
+      "hint": "This is DAWARICH_MAIL_PASSWORD in the notes."
+    },
+    {
+      "env_variable": "DAWARICH_MAIL_FROM",
+      "label": "Address it sends from",
+      "type": "text",
+      "required": false,
+      "hint": "This is DAWARICH_MAIL_FROM in the notes.",
+      "default": "dawarich@example.com"
+    },
+    {
+      "env_variable": "DAWARICH_DOMAIN",
+      "label": "Domain",
+      "type": "text",
+      "required": false,
+      "hint": "For the links in emails, like dawarich.example.com. They always start with https. This is DAWARICH_DOMAIN in the notes.",
+      "default": "localhost"
+    }
+  ]
+}
