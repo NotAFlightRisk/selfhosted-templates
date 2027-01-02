@@ -1,0 +1,34 @@
+services:
+  rabbitmq:
+    image: rabbitmq:4-management
+    restart: unless-stopped
+    command:
+      - bash
+      - -c
+      - |
+        [ -x /opt/rabbitmq/sbin/rabbitmq-server ] || exit 1
+        # this is left empty if the first start gets cut off, and then RabbitMQ won't start
+        find /var/lib/rabbitmq/mnesia -maxdepth 1 -name '*-feature_flags' -empty -delete 2>/dev/null
+        # Runtipi opens this up to everyone, which it won't start with either
+        chmod -f 600 /var/lib/rabbitmq/.erlang.cookie
+        exec docker-entrypoint.sh rabbitmq-server
+    ports:
+      - "${RABBITMQ_WEB_PORT:-15672}:15672"
+      - "${RABBITMQ_AMQP_PORT:-5672}:5672"
+    environment:
+      # the data folder is named after this
+      RABBITMQ_NODENAME: rabbit@localhost
+      RABBITMQ_USE_LONGNAME: "false"
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER:-admin}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD:?Set a password}
+    volumes:
+      - rabbitmq-data:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD", "bash", "-c", "</dev/tcp/127.0.0.1/5672 && </dev/tcp/127.0.0.1/15672"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 2m
+
+volumes:
+  rabbitmq-data:
