@@ -18,13 +18,13 @@ Find your platform, paste in the URL, and the apps show up in its list. If you n
 <!-- platforms -->
 | Platform | Apps | Where to go | What to paste |
 | --- | --- | --- | --- |
-| [Portainer](https://selfhosted-templates.peng.ly/portainer) | 181 | Settings --> App Templates | `https://selfhosted-templates.peng.ly/templates.json` |
-| [Dockhand](https://selfhosted-templates.peng.ly/dockhand) | 181 | Templates --> Sources --> Add source | `https://selfhosted-templates.peng.ly/templates.json` |
-| [Arcane](https://selfhosted-templates.peng.ly/arcane) | 181 | Templates --> Registries --> Add Registry | `https://selfhosted-templates.peng.ly/arcane.json` |
-| [Dokploy](https://selfhosted-templates.peng.ly/dokploy) | 181 | Create --> Template --> Template source | `https://selfhosted-templates.peng.ly/dokploy` |
-| [CapRover](https://selfhosted-templates.peng.ly/caprover) | 173 | Apps --> Create App --> One-Click App | `https://selfhosted-templates.peng.ly/caprover` |
-| [Runtipi](https://selfhosted-templates.peng.ly/runtipi) | 180 | Settings --> App Stores --> Add appstore | `https://selfhosted-templates.peng.ly/runtipi.git` |
-| [Umbrel](https://selfhosted-templates.peng.ly/umbrel) | 180 | App Store --> three dots --> Community App Stores | `https://selfhosted-templates.peng.ly/umbrel.git` |
+| [Portainer](https://selfhosted-templates.peng.ly/portainer) | 182 | Settings --> App Templates | `https://selfhosted-templates.peng.ly/templates.json` |
+| [Dockhand](https://selfhosted-templates.peng.ly/dockhand) | 182 | Templates --> Sources --> Add source | `https://selfhosted-templates.peng.ly/templates.json` |
+| [Arcane](https://selfhosted-templates.peng.ly/arcane) | 182 | Templates --> Registries --> Add Registry | `https://selfhosted-templates.peng.ly/arcane.json` |
+| [Dokploy](https://selfhosted-templates.peng.ly/dokploy) | 182 | Create --> Template --> Template source | `https://selfhosted-templates.peng.ly/dokploy` |
+| [CapRover](https://selfhosted-templates.peng.ly/caprover) | 174 | Apps --> Create App --> One-Click App | `https://selfhosted-templates.peng.ly/caprover` |
+| [Runtipi](https://selfhosted-templates.peng.ly/runtipi) | 181 | Settings --> App Stores --> Add appstore | `https://selfhosted-templates.peng.ly/runtipi.git` |
+| [Umbrel](https://selfhosted-templates.peng.ly/umbrel) | 181 | App Store --> three dots --> Community App Stores | `https://selfhosted-templates.peng.ly/umbrel.git` |
 | [ZimaOS](https://selfhosted-templates.peng.ly/zimaos) | 67 | App Store --> gear by Community store --> + | `https://selfhosted-templates.peng.ly/zimaos/store.json` |
 | [CasaOS](https://selfhosted-templates.peng.ly/casaos) | 67 | App Store --> number of apps (top right) --> More apps | `https://selfhosted-templates.peng.ly/casaos.zip` |
 <!-- /platforms -->
@@ -191,6 +191,7 @@ The `.env` starts with how to get going, then says what each setting is for. Fil
 | <img src="https://avatars.githubusercontent.com/u/5711322?s=256" width="16" alt="" /> [PlantUML Server](https://github.com/plantuml/plantuml-server) | Turn plain text into UML diagrams |  |
 | <img src="https://avatars.githubusercontent.com/u/1191572?s=256" width="16" alt="" /> [PsiTransfer](https://github.com/psi-4ward/psitransfer) | Send big files with a link that expires | ZimaOS, CasaOS |
 | <img src="https://raw.githubusercontent.com/rcourtman/Pulse/main/docs/images/pulse-logo.svg" width="16" alt="" /> [Pulse](https://github.com/rcourtman/Pulse) | Monitor Proxmox, Docker and servers on one page |  |
+| <img src="https://avatars.githubusercontent.com/u/96669?s=256" width="16" alt="" /> [RabbitMQ](https://github.com/rabbitmq/rabbitmq-server) | Pass messages and jobs between your apps, without losing any | ZimaOS, CasaOS |
 | <img src="https://raw.githubusercontent.com/Kozea/Radicale/master/radicale/web/internal_data/css/logo.svg" width="16" alt="" /> [Radicale](https://github.com/Kozea/Radicale) | Keep your calendars, contacts and to-do lists in sync on all your devices | ZimaOS, CasaOS |
 | <img src="https://raw.githubusercontent.com/reactive-resume/reactive-resume/main/apps/web/public/pwa-192x192.png" width="16" alt="" /> [Reactive Resume](https://github.com/reactive-resume/reactive-resume) | Make a CV that looks good, and share it or save it as a PDF | ZimaOS, CasaOS |
 | <img src="https://codeberg.org/readeck/readeck/raw/branch/main/web/media/logo-square.svg" width="16" alt="" /> [Readeck](https://codeberg.org/readeck/readeck) | Save web pages to read later |  |
